@@ -1,0 +1,80 @@
+import "server-only";
+import {
+  compactRegistryName,
+  hubSpotMatchLabels,
+  matchRegistryRecord,
+  normalizeRegistryName,
+} from "../client-registry/name-match";
+import { getRegistryVersion, getSacredRegistry } from "../client-registry/store";
+import type { ClientRegistryRecord } from "../types/client-registry";
+
+interface RegistryClientIndex {
+  version: string;
+  byNormalizedName: Map<string, string>;
+  byCompactName: Map<string, string>;
+  registry: ClientRegistryRecord[];
+}
+
+let cache: RegistryClientIndex | null = null;
+
+function buildIndex(registry: ClientRegistryRecord[]): RegistryClientIndex {
+  const byNormalizedName = new Map<string, string>();
+  const byCompactName = new Map<string, string>();
+
+  for (const record of registry) {
+    const names = [record.benefactor, record.beneficiary, ...record.aliases];
+    for (const name of names) {
+      const norm = normalizeRegistryName(name);
+      const compact = compactRegistryName(name);
+      if (norm && !byNormalizedName.has(norm)) {
+        byNormalizedName.set(norm, record.id);
+      }
+      if (compact && !byCompactName.has(compact)) {
+        byCompactName.set(compact, record.id);
+      }
+    }
+  }
+
+  return {
+    version: getRegistryVersion(),
+    byNormalizedName,
+    byCompactName,
+    registry,
+  };
+}
+
+function getIndex(): RegistryClientIndex {
+  const version = getRegistryVersion();
+  if (cache && cache.version === version) {
+    return cache;
+  }
+  const registry = getSacredRegistry();
+  cache = buildIndex(registry);
+  return cache;
+}
+
+/** Fast exact-name lookup, then fuzzy matchRegistryRecord fallback */
+export function resolveRegistryIdForClient(hubspotName: string): string | null {
+  const index = getIndex();
+  const labels = hubSpotMatchLabels(hubspotName);
+
+  for (const label of labels) {
+    const norm = normalizeRegistryName(label);
+    if (norm) {
+      const id = index.byNormalizedName.get(norm);
+      if (id) return id;
+    }
+    const compact = compactRegistryName(label);
+    if (compact) {
+      const id = index.byCompactName.get(compact);
+      if (id) return id;
+    }
+  }
+
+  const match = matchRegistryRecord(hubspotName, index.registry);
+  return match?.id ?? null;
+}
+
+export function invalidateRegistryClientIndex(): void {
+  cache = null;
+}
