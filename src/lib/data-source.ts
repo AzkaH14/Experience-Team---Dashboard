@@ -3,6 +3,7 @@ import analyticsJson from "@/data/analytics.json";
 import ticketsJson from "@/data/tickets.json";
 import type { AnalyticsData } from "./analytics-data";
 import { getRegistryVersion } from "./client-registry/store";
+import { isBundledHubSpotAnalytics } from "./analytics-build";
 import {
   isHubSpotConfigured,
   syncHubSpotData,
@@ -147,12 +148,20 @@ function ensureDerived(state: CacheState): void {
 
 export function getDataSyncMeta(): DataSyncMeta {
   const live = hasLiveCache();
+  const bundledHubSpot = !live && isBundledHubSpotAnalytics(staticAnalytics);
+
   return {
-    source: live ? "hubspot" : "static",
-    lastSyncedAt: store.cache ? new Date(store.cache.syncedAt).toISOString() : null,
+    source: live || bundledHubSpot ? "hubspot" : "static",
+    lastSyncedAt: live
+      ? new Date(store.cache!.syncedAt).toISOString()
+      : bundledHubSpot
+        ? staticAnalytics.exportedAt ?? null
+        : null,
     ticketCount: live
       ? store.cache!.tickets.length
-      : staticAnalytics.kpis.totalTickets,
+      : bundledHubSpot
+        ? staticTickets.length
+        : staticAnalytics.kpis.totalTickets,
     clientCount: live
       ? store.cache!.analytics.kpis.uniqueClients
       : staticAnalytics.kpis.uniqueClients,

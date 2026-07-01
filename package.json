@@ -10,6 +10,7 @@
     "sync:notes:api": "curl -sS -X POST http://localhost:3000/api/sync/notes",
     "sync:ticket-notes": "python3 scripts/sync-ticket-insight-notes.py --from-hubspot",
     "sync:ticket-notes:api": "curl -sS -X POST 'http://localhost:3000/api/sync/ticket-notes?refreshTickets=1'",
+    "rebuild:analytics": "node scripts/rebuild-analytics-from-tickets.mjs",
     "import:risk-docs": "python3 scripts/import-risk-assessment-birthdays.py",
     "sync:sheet": "python3 scripts/sync-sacred-sheet.py",
     "build": "next build",

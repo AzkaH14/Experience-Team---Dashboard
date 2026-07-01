@@ -48,9 +48,18 @@ export function DashboardLiveContent({ snapshot }: DashboardLiveContentProps) {
     <div className="space-y-6">
       {!isHubSpot && (
         <div className="rounded-md border border-amber-200 bg-amber-50/80 px-4 py-3 text-sm text-amber-950">
-          Showing static Excel report ({live.kpis.totalTickets.toLocaleString()} tickets,
-          Mar–May 2026). Click <strong>Sync</strong> below to load HubSpot live data (Nov 2025 –
-          present, ~5,200+ tickets). First sync takes ~40 seconds.
+          Showing legacy report data ({live.kpis.totalTickets.toLocaleString()} tickets
+          {live.period ? `, ${live.period}` : ""}). Click <strong>Sync</strong> below to refresh
+          from HubSpot, or redeploy after running{" "}
+          <code className="rounded bg-amber-100 px-1">npm run rebuild:analytics</code> locally.
+        </div>
+      )}
+
+      {isHubSpot && live.sync?.lastSyncedAt == null && (
+        <div className="rounded-md border border-sky-200 bg-sky-50/80 px-4 py-3 text-sm text-sky-950">
+          HubSpot snapshot bundled with this deploy ({live.kpis.totalTickets.toLocaleString()}{" "}
+          tickets{live.period ? ` · ${live.period}` : ""}). Click <strong>Sync</strong> for a live
+          refresh from HubSpot API.
         </div>
       )}
 

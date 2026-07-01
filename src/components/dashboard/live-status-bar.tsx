@@ -24,10 +24,12 @@ export function LiveStatusBar({
 
   const sourceLabel =
     source === "hubspot"
-      ? `HubSpot live${ticketCount != null ? ` · ${formatNumber(ticketCount)} tickets` : ""}`
+      ? lastUpdated
+        ? `HubSpot live${ticketCount != null ? ` · ${formatNumber(ticketCount)} tickets` : ""}`
+        : `HubSpot snapshot${ticketCount != null ? ` · ${formatNumber(ticketCount)} tickets` : ""}`
       : error
         ? "Static fallback — HubSpot sync failed"
-        : "Static report data (Mar–May 2026 Excel — not HubSpot)";
+        : "Legacy report data (not HubSpot)";
 
   return (
     <div className="flex items-center gap-3 rounded-md border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
@@ -39,8 +41,11 @@ export function LiveStatusBar({
       <span className="min-w-0 flex-1">
         {sourceLabel}
         {source === "hubspot" && lastUpdated && <> · Updated {formatted}</>}
+        {source === "hubspot" && !lastUpdated && (
+          <> · Bundled with deploy · Sync for live refresh</>
+        )}
         {source !== "hubspot" && !error && (
-          <> · Click Sync to load Nov 2025 – present from HubSpot</>
+          <> · Click Sync to load from HubSpot</>
         )}
         {source !== "hubspot" && error && (
           <span className="ml-1 text-red-500">· {error}</span>

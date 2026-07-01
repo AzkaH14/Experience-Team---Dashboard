@@ -23,6 +23,8 @@ export interface AnalyticsTopClient {
 export interface AnalyticsData {
   period: string;
   source: string;
+  /** ISO timestamp when analytics.json was exported from tickets (Vercel bundle) */
+  exportedAt?: string | null;
   kpis: {
     totalTickets: number;
     uniqueClients: number;

@@ -1,1915 +1,1721 @@
 {
-  "period": "01 Mar 2026 – 31 May 2026",
-  "source": "Mohsyn_Client_Utilization_Report_Mar-May2026.xlsx",
+  "period": "Nov 2025 – Jun 2026",
+  "source": "HubSpot CRM API (live sync)",
   "kpis": {
-    "totalTickets": 2572,
-    "uniqueClients": 148,
+    "totalTickets": 4486,
+    "uniqueClients": 115,
     "serviceCategories": 13,
-    "distinctSubServices": 53
+    "distinctSubServices": 54
   },
   "monthly": [
     {
+      "month": "Nov 2025",
+      "tickets": 98
+    },
+    {
+      "month": "Dec 2025",
+      "tickets": 106
+    },
+    {
+      "month": "Jan 2026",
+      "tickets": 502
+    },
+    {
+      "month": "Feb 2026",
+      "tickets": 537
+    },
+    {
       "month": "Mar 2026",
-      "tickets": 809
+      "tickets": 751
     },
     {
       "month": "Apr 2026",
-      "tickets": 903
+      "tickets": 826
     },
     {
       "month": "May 2026",
-      "tickets": 860
+      "tickets": 798
+    },
+    {
+      "month": "Jun 2026",
+      "tickets": 868
     }
   ],
   "cities": [
     {
       "city": "Karachi",
-      "tickets": 1113,
-      "pct": 43.27
+      "tickets": 1758,
+      "pct": 39.19
     },
     {
       "city": "Islamabad",
-      "tickets": 831,
-      "pct": 32.31
+      "tickets": 1525,
+      "pct": 33.99
     },
     {
       "city": "Lahore",
-      "tickets": 590,
-      "pct": 22.94
+      "tickets": 1146,
+      "pct": 25.55
+    },
+    {
+      "city": "Lodhran",
+      "tickets": 30,
+      "pct": 0.67
+    },
+    {
+      "city": "Gujranwala",
+      "tickets": 15,
+      "pct": 0.33
+    },
+    {
+      "city": "Rawalpindi",
+      "tickets": 9,
+      "pct": 0.2
     },
     {
       "city": "Other",
-      "tickets": 38,
-      "pct": 1.48
+      "tickets": 2,
+      "pct": 0.04
+    },
+    {
+      "city": "Bahawalpur",
+      "tickets": 1,
+      "pct": 0.02
     }
   ],
   "categories": [
     {
       "category": "Errand Services/Non-emergency services",
-      "tickets": 1144,
-      "pct": 44.48,
-      "clients": 104
+      "tickets": 2172,
+      "pct": 48.42,
+      "clients": 107
     },
     {
       "category": "Medical Errands (non-emergency)",
-      "tickets": 466,
-      "pct": 18.12,
-      "clients": 61
+      "tickets": 823,
+      "pct": 18.35,
+      "clients": 77
     },
     {
       "category": "Healthcare Services",
-      "tickets": 361,
-      "pct": 14.04,
-      "clients": 89
+      "tickets": 502,
+      "pct": 11.19,
+      "clients": 81
     },
     {
       "category": "Psychologist Call",
-      "tickets": 253,
-      "pct": 9.84,
+      "tickets": 333,
+      "pct": 7.42,
       "clients": 46
     },
     {
-      "category": "Experience",
-      "tickets": 95,
-      "pct": 3.69,
-      "clients": 54
+      "category": "Domestic Services",
+      "tickets": 182,
+      "pct": 4.06,
+      "clients": 65
     },
     {
-      "category": "Domestic Services",
-      "tickets": 89,
-      "pct": 3.46,
-      "clients": 49
+      "category": "Experience",
+      "tickets": 170,
+      "pct": 3.79,
+      "clients": 70
     },
     {
       "category": "Onboarding",
-      "tickets": 77,
-      "pct": 2.99,
-      "clients": 37
+      "tickets": 121,
+      "pct": 2.7,
+      "clients": 59
     },
     {
       "category": "Travel Services",
-      "tickets": 39,
-      "pct": 1.52,
-      "clients": 19
+      "tickets": 78,
+      "pct": 1.74,
+      "clients": 27
     },
     {
       "category": "Internal Information Request",
-      "tickets": 15,
-      "pct": 0.58,
-      "clients": 12
+      "tickets": 42,
+      "pct": 0.94,
+      "clients": 27
     },
     {
       "category": "Emergency Services",
-      "tickets": 15,
-      "pct": 0.58,
-      "clients": 10
+      "tickets": 35,
+      "pct": 0.78,
+      "clients": 22
     },
     {
       "category": "Customer Complaints",
-      "tickets": 11,
-      "pct": 0.43,
-      "clients": 9
+      "tickets": 16,
+      "pct": 0.36,
+      "clients": 12
     },
     {
       "category": "Offboarding",
-      "tickets": 5,
-      "pct": 0.19,
-      "clients": 5
+      "tickets": 6,
+      "pct": 0.13,
+      "clients": 6
     },
     {
       "category": "Unspecified",
-      "tickets": 2,
-      "pct": 0.08,
-      "clients": 2
+      "tickets": 6,
+      "pct": 0.13,
+      "clients": 1
     }
   ],
   "topClients": [
     {
       "client": "Javeria Fatima",
       "city": "Islamabad",
-      "tickets": 222,
-      "topServices": "Financial Assistance - Online (80); Physiotheraphy (Paid Visit) (31); General FSO Assistance (17)"
+      "tickets": 393,
+      "email": "jfzaidi@hotmail.com",
+      "topServices": "Financial Assistance - Online (145); General FSO Assistance (47); Grocery Purchasing & Delivery (42)"
     },
     {
       "client": "Durdana Farid",
       "city": "Islamabad",
-      "tickets": 145,
-      "topServices": "Financial Assistance - Online (77); Other (15); Grocery Purchasing & Delivery (12)"
+      "tickets": 276,
+      "email": "durdana.78@gmail.com",
+      "topServices": "Financial Assistance - Online (140); Other (31); Grocery Purchasing & Delivery (22)"
     },
     {
       "client": "Beenish Tariq/ Malik Azfar",
       "city": "Islamabad",
-      "tickets": 133,
-      "topServices": "General FSO Assistance (33); Grocery Purchasing & Delivery (26); Financial Assistance - Online (16)"
+      "tickets": 234,
+      "email": "beenish.tariq8@gmail.com",
+      "topServices": "General FSO Assistance (61); Grocery Purchasing & Delivery (45); Other (32)"
     },
     {
-      "client": "Mohammad Azhar Ratnani",
-      "city": "Karachi",
-      "tickets": 118,
-      "topServices": "Medicine Arrangement & Delivery (31); General FSO Assistance (13); Other (11)"
-    },
-    {
-      "client": "Syed Safeeullah Shah",
+      "client": "Maria Hasnie",
       "city": "Lahore",
-      "tickets": 79,
-      "topServices": "General FSO Assistance (20); Other (19); Medicine Arrangement & Delivery (8)"
+      "tickets": 193,
+      "email": "mariaomr@gmail.com",
+      "topServices": "General FSO Assistance (33); Other (30); Doctor Appointment Arrangement - In Person (21)"
     },
     {
-      "client": "Maria  Hasnie",
+      "client": "Syed Safee Ullah Shah",
       "city": "Lahore",
-      "tickets": 68,
-      "topServices": "General FSO Assistance (11); Other (10); Medicine Arrangement & Delivery (8)"
-    },
-    {
-      "client": "Mehpara (Para) Hunzai",
-      "city": "Karachi",
-      "tickets": 61,
-      "topServices": "General FSO Assistance (19); Other (7); Medicine Arrangement & Delivery (7)"
+      "tickets": 159,
+      "email": "safeeullah.shah@gmail.com",
+      "topServices": "General FSO Assistance (46); Other (33); Accessories Purchasing & Delivery (11)"
     },
     {
       "client": "Shahab Jaffrey",
       "city": "Karachi",
-      "tickets": 61,
-      "topServices": "Physiotheraphy (Paid Visit) (27); Engagement Calls - Online (12); General FSO Assistance (9)"
+      "tickets": 109,
+      "email": "shahab.jaffrey@gmail.com",
+      "topServices": "Physiotheraphy (Paid Visit) (40); General FSO Assistance (19); Engagement Calls - Online (16)"
+    },
+    {
+      "client": "Syeda Zehra Ali/Bilal",
+      "city": "Karachi",
+      "tickets": 107,
+      "email": "zehraali90@gmail.com",
+      "topServices": "Financial Assistance - Online (35); Grocery Purchasing & Delivery (27); General FSO Assistance (10)"
+    },
+    {
+      "client": "Mehpara Hunzai",
+      "city": "Karachi",
+      "tickets": 97,
+      "email": "para.hunzai@gmail.com",
+      "topServices": "General FSO Assistance (29); Medicine Arrangement & Delivery (10); Grocery Purchasing & Delivery (9)"
     },
     {
       "client": "Yasir Siddiqui",
       "city": "Karachi",
-      "tickets": 51,
-      "topServices": "General FSO Assistance (10); Engagement Calls - Online (10); Financial Assistance - In Person (8)"
+      "tickets": 93,
+      "email": "yasir0711@gmail.com",
+      "topServices": "General FSO Assistance (19); Financial Assistance - In Person (15); Engagement Calls - Online (13)"
     },
     {
-      "client": "Shazia Afzal",
+      "client": "Ahsan Yousufzai",
       "city": "Karachi",
-      "tickets": 47,
-      "topServices": "Physiotheraphy (Paid Visit) (15); General FSO Assistance (9); Other (5)"
-    },
-    {
-      "client": "Syeda Zehra Ali",
-      "city": "Karachi",
-      "tickets": 46,
-      "topServices": "Financial Assistance - Online (19); Grocery Purchasing & Delivery (15); Medicine Arrangement & Delivery (4)"
-    },
-    {
-      "client": "Aleya Salam",
-      "city": "Karachi",
-      "tickets": 43,
-      "topServices": "Medicine Arrangement & Delivery (12); General FSO Assistance (7); Doctor Appointment Arrangement - In Person (6)"
-    },
-    {
-      "client": "Umair Yar Khan",
-      "city": "Karachi",
-      "tickets": 42,
-      "topServices": "General FSO Assistance (10); Other (8); Doctor Appointment Arrangement - In Person (8)"
-    },
-    {
-      "client": "Umair Khan",
-      "city": "Karachi",
-      "tickets": 38,
-      "topServices": "Medicine Arrangement & Delivery (12); Accessories Purchasing & Delivery (10); General FSO Assistance (4)"
+      "tickets": 81,
+      "email": "ahsanafi@gmail.com",
+      "topServices": "Financial Assistance - Online (25); Other (10); General FSO Assistance (8)"
     },
     {
       "client": "Omar Mufti",
       "city": "Islamabad",
-      "tickets": 38,
-      "topServices": "Doctor Appointment Arrangement - In Person (12); Engagement Calls - Online (11); General FSO Assistance (7)"
+      "tickets": 81,
+      "email": "omarmufti83@icloud.com",
+      "topServices": "General FSO Assistance (22); Engagement Calls - Online (16); Doctor Appointment Arrangement - In Person (15)"
     },
     {
-      "client": "Irfan Haqqi",
+      "client": "Zohare Haider",
+      "city": "Islamabad",
+      "tickets": 78,
+      "email": "zoharehaider@gmail.com",
+      "topServices": "General FSO Assistance (39); Other (15); Mohsyn Doctor (Free Visit) (6)"
+    },
+    {
+      "client": "Shazia Afzal",
       "city": "Karachi",
-      "tickets": 38,
-      "topServices": "Physiotheraphy (Paid Visit) (25); Engagement Calls - Online (8); Gift / Flower Delivery Assistance (2)"
+      "tickets": 70,
+      "email": "drshaziasiddique@yahoo.com",
+      "topServices": "Physiotheraphy (Paid Visit) (27); General FSO Assistance (10); Grocery Purchasing & Delivery (6)"
     },
     {
       "client": "Danish Subzwari",
       "city": "Karachi",
-      "tickets": 37,
-      "topServices": "Engagement Calls - Online (14); General FSO Assistance (10); Medicine Arrangement & Delivery (2)"
+      "tickets": 70,
+      "email": "subzwari@gmail.com",
+      "topServices": "Engagement Calls - Online (19); General FSO Assistance (18); Medicine Arrangement & Delivery (6)"
     },
     {
-      "client": "Anny Adnan Rafiq",
+      "client": "Mamnoon Zaidi",
+      "city": "Lahore",
+      "tickets": 66,
+      "email": "mamnoon.raza1@gmail.com",
+      "topServices": "Engagement Calls - Online (14); General FSO Assistance (12); Medicine Arrangement & Delivery (9)"
+    },
+    {
+      "client": "Syed Muddassir Ghazanffar",
+      "city": "Lahore",
+      "tickets": 60,
+      "email": "mudassirsheikh@gmail.com",
+      "topServices": "Medicine Arrangement & Delivery (14); General FSO Assistance (10); Lab Test / Report Collection (7)"
+    },
+    {
+      "client": "Umair Khan",
       "city": "Karachi",
-      "tickets": 33,
-      "topServices": "General FSO Assistance (9); Medicine Arrangement & Delivery (6); Engagement Calls - Online (4)"
+      "tickets": 60,
+      "email": "umair@folio3.com",
+      "topServices": "Medicine Arrangement & Delivery (16); Accessories Purchasing & Delivery (10); General FSO Assistance (9)"
+    },
+    {
+      "client": "Irfan Haqqi",
+      "city": "Karachi",
+      "tickets": 59,
+      "email": "ihaqqi@gmail.com",
+      "topServices": "Physiotheraphy (Paid Visit) (36); Engagement Calls - Online (11); Gift / Flower Delivery Assistance (3)"
     },
     {
       "client": "Salma Bukhari",
       "city": "Islamabad",
-      "tickets": 31,
-      "topServices": "Engagement Calls - Online (11); Physiotheraphy (Paid Visit) (7); Mohsyn Doctor (Free Visit) (3)"
+      "tickets": 59,
+      "email": "salmabinterior@gmail.com",
+      "topServices": "Engagement Calls - Online (15); Physiotheraphy (Paid Visit) (10); Other (10)"
     },
     {
-      "client": "Affan Khan",
-      "city": "Lahore",
-      "tickets": 30,
-      "topServices": "Engagement Calls - Online (10); Financial Assistance - Online (4); General FSO Assistance (4)"
+      "client": "Umair Y Khan",
+      "city": "Karachi",
+      "tickets": 53,
+      "email": "khan.umairyar@gmail.com",
+      "topServices": "General FSO Assistance (13); Other (10); Lab Test / Report Collection (9)"
     }
   ],
   "topSubServices": [
     {
       "subService": "General FSO Assistance",
-      "tickets": 371
+      "tickets": 742
     },
     {
       "subService": "Financial Assistance - Online",
-      "tickets": 272
+      "tickets": 515
     },
     {
       "subService": "Other",
-      "tickets": 261
+      "tickets": 505
     },
     {
       "subService": "Engagement Calls - Online",
-      "tickets": 259
+      "tickets": 336
     },
     {
       "subService": "Physiotheraphy (Paid Visit)",
-      "tickets": 225
+      "tickets": 274
     },
     {
       "subService": "Medicine Arrangement & Delivery",
-      "tickets": 176
-    },
-    {
-      "subService": "Mohsyn Doctor (Free Visit)",
-      "tickets": 105
+      "tickets": 247
     },
     {
       "subService": "Grocery Purchasing & Delivery",
-      "tickets": 103
+      "tickets": 210
+    },
+    {
+      "subService": "Mohsyn Doctor (Free Visit)",
+      "tickets": 169
     },
     {
       "subService": "Doctor Appointment Arrangement - In Person",
-      "tickets": 89
+      "tickets": 165
     },
     {
       "subService": "Lab Test / Report Collection",
-      "tickets": 80
+      "tickets": 141
     },
     {
       "subService": "Accessories Purchasing & Delivery",
-      "tickets": 57
-    },
-    {
-      "subService": "House Maintenance",
-      "tickets": 55
-    },
-    {
-      "subService": "Financial Assistance - In Person",
-      "tickets": 50
+      "tickets": 96
     },
     {
       "subService": "Supervision",
-      "tickets": 47
+      "tickets": 91
     },
     {
-      "subService": "Gift / Flower Delivery Assistance",
-      "tickets": 44
+      "subService": "Financial Assistance - In Person",
+      "tickets": 87
     },
     {
-      "subService": "Market Information & Inquiry- In Person",
-      "tickets": 43
-    },
-    {
-      "subService": "Logistics Planning Exercise",
-      "tickets": 32
-    },
-    {
-      "subService": "Medical Equipment Procurement",
-      "tickets": 27
-    },
-    {
-      "subService": "Mohsyn Doctor (Paid Visit)",
-      "tickets": 27
-    },
-    {
-      "subService": "Market Information & Inquiry- Online",
-      "tickets": 26
-    },
-    {
-      "subService": "Logistics Services",
-      "tickets": 22
-    },
-    {
-      "subService": "Doctor Calls",
-      "tickets": 20
-    },
-    {
-      "subService": "City Owner Visit",
-      "tickets": 17
-    },
-    {
-      "subService": "Physiotherapy (Free Visit)",
-      "tickets": 17
-    },
-    {
-      "subService": "In House Nurse Visit",
-      "tickets": 15
-    }
-  ],
-  "categoryColumns": [
-    "Errand Services/Non-emergency services",
-    "Medical Errands (non-emergency)",
-    "Healthcare Services",
-    "Psychologist Call",
-    "Experience",
-    "Domestic Services",
-    "Onboarding",
-    "Travel Services",
-    "Internal Information Request",
-    "Emergency Services",
-    "Customer Complaints",
-    "Offboarding",
-    "Unspecified"
-  ],
-  "portfolioMix": [
-    1144,
-    466,
-    361,
-    253,
-    95,
-    89,
-    77,
-    39,
-    15,
-    15,
-    11,
-    5,
-    2
-  ],
-  "spiderClients": [
-    {
-      "client": "Javeria Fatima",
-      "values": [
-        154,
-        16,
-        32,
-        10,
-        2,
-        1,
-        0,
-        5,
-        1,
-        1,
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "client": "Durdana Farid",
-      "values": [
-        111,
-        20,
-        5,
-        0,
-        3,
-        3,
-        0,
-        2,
-        1,
-        0,
-        0,
-        0,
-        0
-      ]
-    },
-    {
-      "client": "Beenish Tariq/ Malik Azfar",
-      "values": [
-        108,
-        18,
-        3,
-        0,
-        0,
-        2,
-        0,
-        1,
-        1,
-        0,
-        0,
-        0,
-        0
-      ]
-    }
-  ],
-  "cityCategoryHeatmap": {
-    "cities": [
-      "Karachi",
-      "Islamabad",
-      "Lahore"
-    ],
-    "categories": [
-      "Customer Complaints",
-      "Domestic Services",
-      "Emergency Services",
-      "Errand Services/Non-emergency services",
-      "Experience",
-      "Healthcare Services",
-      "Internal Information Request",
-      "Medical Errands (non-emergency)",
-      "Offboarding",
-      "Onboarding",
-      "Psychologist Call",
-      "Travel Services",
-      "Unspecified"
-    ],
-    "z": [
-      [
-        11,
-        11,
-        11
-      ],
-      [
-        89,
-        89,
-        89
-      ],
-      [
-        15,
-        15,
-        15
-      ],
-      [
-        1144,
-        1144,
-        1144
-      ],
-      [
-        95,
-        95,
-        95
-      ],
-      [
-        361,
-        361,
-        361
-      ],
-      [
-        15,
-        15,
-        15
-      ],
-      [
-        466,
-        466,
-        466
-      ],
-      [
-        5,
-        5,
-        5
-      ],
-      [
-        77,
-        77,
-        77
-      ],
-      [
-        253,
-        253,
-        253
-      ],
-      [
-        39,
-        39,
-        39
-      ],
-      [
-        2,
-        2,
-        2
-      ]
-    ]
-  },
-  "pareto": [
-    {
-      "rank": 1,
-      "cumulativePct": 8.63,
-      "tickets": 222
-    },
-    {
-      "rank": 2,
-      "cumulativePct": 14.27,
-      "tickets": 145
-    },
-    {
-      "rank": 3,
-      "cumulativePct": 19.44,
-      "tickets": 133
-    },
-    {
-      "rank": 4,
-      "cumulativePct": 24.03,
-      "tickets": 118
-    },
-    {
-      "rank": 5,
-      "cumulativePct": 27.1,
+      "subService": "House Maintenance",
       "tickets": 79
     },
     {
-      "rank": 6,
-      "cumulativePct": 29.74,
-      "tickets": 68
+      "subService": "Gift / Flower Delivery Assistance",
+      "tickets": 72
     },
     {
-      "rank": 7,
-      "cumulativePct": 32.12,
-      "tickets": 61
+      "subService": "Market Information & Inquiry- In Person",
+      "tickets": 65
     },
     {
-      "rank": 8,
-      "cumulativePct": 34.49,
-      "tickets": 61
+      "subService": "Logistics Services",
+      "tickets": 63
     },
     {
-      "rank": 9,
-      "cumulativePct": 36.47,
-      "tickets": 51
+      "subService": "Logistics Planning Exercise",
+      "tickets": 54
     },
     {
-      "rank": 10,
-      "cumulativePct": 38.3,
-      "tickets": 47
+      "subService": "Market Information & Inquiry- Online",
+      "tickets": 41
     },
     {
-      "rank": 11,
-      "cumulativePct": 40.09,
-      "tickets": 46
-    },
-    {
-      "rank": 12,
-      "cumulativePct": 41.76,
-      "tickets": 43
-    },
-    {
-      "rank": 13,
-      "cumulativePct": 43.39,
-      "tickets": 42
-    },
-    {
-      "rank": 14,
-      "cumulativePct": 44.87,
+      "subService": "Doctor Calls",
       "tickets": 38
     },
     {
-      "rank": 15,
-      "cumulativePct": 46.35,
+      "subService": "Finance- Internal Information",
       "tickets": 38
     },
     {
-      "rank": 16,
-      "cumulativePct": 47.82,
-      "tickets": 38
-    },
-    {
-      "rank": 17,
-      "cumulativePct": 49.26,
+      "subService": "Medical Equipment Procurement",
       "tickets": 37
     },
     {
+      "subService": "Caretaker Arrangement",
+      "tickets": 34
+    },
+    {
+      "subService": "Travelling Assistance",
+      "tickets": 28
+    },
+    {
+      "subService": "Mohsyn Doctor (Paid Visit)",
+      "tickets": 26
+    }
+  ],
+  "pareto": [
+    {
+      "rank": 1,
+      "cumulativePct": 8.76,
+      "tickets": 393
+    },
+    {
+      "rank": 2,
+      "cumulativePct": 14.91,
+      "tickets": 276
+    },
+    {
+      "rank": 3,
+      "cumulativePct": 20.13,
+      "tickets": 234
+    },
+    {
+      "rank": 4,
+      "cumulativePct": 24.43,
+      "tickets": 193
+    },
+    {
+      "rank": 5,
+      "cumulativePct": 27.98,
+      "tickets": 159
+    },
+    {
+      "rank": 6,
+      "cumulativePct": 30.41,
+      "tickets": 109
+    },
+    {
+      "rank": 7,
+      "cumulativePct": 32.79,
+      "tickets": 107
+    },
+    {
+      "rank": 8,
+      "cumulativePct": 34.95,
+      "tickets": 97
+    },
+    {
+      "rank": 9,
+      "cumulativePct": 37.03,
+      "tickets": 93
+    },
+    {
+      "rank": 10,
+      "cumulativePct": 38.83,
+      "tickets": 81
+    },
+    {
+      "rank": 11,
+      "cumulativePct": 40.64,
+      "tickets": 81
+    },
+    {
+      "rank": 12,
+      "cumulativePct": 42.38,
+      "tickets": 78
+    },
+    {
+      "rank": 13,
+      "cumulativePct": 43.94,
+      "tickets": 70
+    },
+    {
+      "rank": 14,
+      "cumulativePct": 45.5,
+      "tickets": 70
+    },
+    {
+      "rank": 15,
+      "cumulativePct": 46.97,
+      "tickets": 66
+    },
+    {
+      "rank": 16,
+      "cumulativePct": 48.31,
+      "tickets": 60
+    },
+    {
+      "rank": 17,
+      "cumulativePct": 49.64,
+      "tickets": 60
+    },
+    {
       "rank": 18,
-      "cumulativePct": 50.54,
-      "tickets": 33
+      "cumulativePct": 50.96,
+      "tickets": 59
     },
     {
       "rank": 19,
-      "cumulativePct": 51.75,
-      "tickets": 31
+      "cumulativePct": 52.27,
+      "tickets": 59
     },
     {
       "rank": 20,
-      "cumulativePct": 52.92,
-      "tickets": 30
+      "cumulativePct": 53.46,
+      "tickets": 53
     },
     {
       "rank": 21,
-      "cumulativePct": 54.08,
-      "tickets": 30
+      "cumulativePct": 54.64,
+      "tickets": 53
     },
     {
       "rank": 22,
-      "cumulativePct": 55.21,
-      "tickets": 29
+      "cumulativePct": 55.8,
+      "tickets": 52
     },
     {
       "rank": 23,
-      "cumulativePct": 56.34,
-      "tickets": 29
+      "cumulativePct": 56.93,
+      "tickets": 51
     },
     {
       "rank": 24,
-      "cumulativePct": 57.35,
-      "tickets": 26
+      "cumulativePct": 58.07,
+      "tickets": 51
     },
     {
       "rank": 25,
-      "cumulativePct": 58.36,
-      "tickets": 26
+      "cumulativePct": 59.18,
+      "tickets": 50
     },
     {
       "rank": 26,
-      "cumulativePct": 59.37,
-      "tickets": 26
+      "cumulativePct": 60.3,
+      "tickets": 50
     },
     {
       "rank": 27,
-      "cumulativePct": 60.34,
-      "tickets": 25
+      "cumulativePct": 61.37,
+      "tickets": 48
     },
     {
       "rank": 28,
-      "cumulativePct": 61.31,
-      "tickets": 25
+      "cumulativePct": 62.44,
+      "tickets": 48
     },
     {
       "rank": 29,
-      "cumulativePct": 62.25,
-      "tickets": 24
+      "cumulativePct": 63.49,
+      "tickets": 47
     },
     {
       "rank": 30,
-      "cumulativePct": 63.14,
-      "tickets": 23
+      "cumulativePct": 64.47,
+      "tickets": 44
     },
     {
       "rank": 31,
-      "cumulativePct": 64,
-      "tickets": 22
+      "cumulativePct": 65.4,
+      "tickets": 42
     },
     {
       "rank": 32,
-      "cumulativePct": 64.85,
-      "tickets": 22
+      "cumulativePct": 66.3,
+      "tickets": 40
     },
     {
       "rank": 33,
-      "cumulativePct": 65.67,
-      "tickets": 21
+      "cumulativePct": 67.16,
+      "tickets": 39
     },
     {
       "rank": 34,
-      "cumulativePct": 66.45,
-      "tickets": 20
+      "cumulativePct": 68.01,
+      "tickets": 38
     },
     {
       "rank": 35,
-      "cumulativePct": 67.22,
-      "tickets": 20
+      "cumulativePct": 68.86,
+      "tickets": 38
     },
     {
       "rank": 36,
-      "cumulativePct": 68,
-      "tickets": 20
+      "cumulativePct": 69.68,
+      "tickets": 37
     },
     {
       "rank": 37,
-      "cumulativePct": 68.78,
-      "tickets": 20
+      "cumulativePct": 70.49,
+      "tickets": 36
     },
     {
       "rank": 38,
-      "cumulativePct": 69.52,
-      "tickets": 19
+      "cumulativePct": 71.29,
+      "tickets": 36
     },
     {
       "rank": 39,
-      "cumulativePct": 70.26,
-      "tickets": 19
+      "cumulativePct": 72.09,
+      "tickets": 36
     },
     {
       "rank": 40,
-      "cumulativePct": 71,
-      "tickets": 19
+      "cumulativePct": 72.83,
+      "tickets": 33
     },
     {
       "rank": 41,
-      "cumulativePct": 71.7,
-      "tickets": 18
+      "cumulativePct": 73.56,
+      "tickets": 33
     },
     {
       "rank": 42,
-      "cumulativePct": 72.4,
-      "tickets": 18
+      "cumulativePct": 74.25,
+      "tickets": 31
     },
     {
       "rank": 43,
-      "cumulativePct": 73.09,
-      "tickets": 18
+      "cumulativePct": 74.92,
+      "tickets": 30
     },
     {
       "rank": 44,
-      "cumulativePct": 73.76,
-      "tickets": 17
+      "cumulativePct": 75.57,
+      "tickets": 29
     },
     {
       "rank": 45,
-      "cumulativePct": 74.42,
-      "tickets": 17
+      "cumulativePct": 76.21,
+      "tickets": 29
     },
     {
       "rank": 46,
-      "cumulativePct": 75.04,
-      "tickets": 16
+      "cumulativePct": 76.86,
+      "tickets": 29
     },
     {
       "rank": 47,
-      "cumulativePct": 75.66,
-      "tickets": 16
+      "cumulativePct": 77.49,
+      "tickets": 28
     },
     {
       "rank": 48,
-      "cumulativePct": 76.28,
-      "tickets": 16
+      "cumulativePct": 78.11,
+      "tickets": 28
     },
     {
       "rank": 49,
-      "cumulativePct": 76.87,
-      "tickets": 15
+      "cumulativePct": 78.73,
+      "tickets": 28
     },
     {
       "rank": 50,
-      "cumulativePct": 77.45,
-      "tickets": 15
+      "cumulativePct": 79.34,
+      "tickets": 27
     },
     {
       "rank": 51,
-      "cumulativePct": 78.03,
-      "tickets": 15
+      "cumulativePct": 79.94,
+      "tickets": 27
     },
     {
       "rank": 52,
-      "cumulativePct": 78.62,
-      "tickets": 15
+      "cumulativePct": 80.54,
+      "tickets": 27
     },
     {
       "rank": 53,
-      "cumulativePct": 79.2,
-      "tickets": 15
+      "cumulativePct": 81.14,
+      "tickets": 27
     },
     {
       "rank": 54,
-      "cumulativePct": 79.74,
-      "tickets": 14
+      "cumulativePct": 81.74,
+      "tickets": 27
     },
     {
       "rank": 55,
-      "cumulativePct": 80.29,
-      "tickets": 14
+      "cumulativePct": 82.35,
+      "tickets": 27
     },
     {
       "rank": 56,
-      "cumulativePct": 80.79,
-      "tickets": 13
+      "cumulativePct": 82.92,
+      "tickets": 26
     },
     {
       "rank": 57,
-      "cumulativePct": 81.3,
-      "tickets": 13
+      "cumulativePct": 83.5,
+      "tickets": 26
     },
     {
       "rank": 58,
-      "cumulativePct": 81.8,
-      "tickets": 13
+      "cumulativePct": 84.08,
+      "tickets": 26
     },
     {
       "rank": 59,
-      "cumulativePct": 82.27,
-      "tickets": 12
+      "cumulativePct": 84.66,
+      "tickets": 26
     },
     {
       "rank": 60,
-      "cumulativePct": 82.74,
-      "tickets": 12
+      "cumulativePct": 85.22,
+      "tickets": 25
     },
     {
       "rank": 61,
-      "cumulativePct": 83.2,
-      "tickets": 12
+      "cumulativePct": 85.78,
+      "tickets": 25
     },
     {
       "rank": 62,
-      "cumulativePct": 83.63,
-      "tickets": 11
+      "cumulativePct": 86.31,
+      "tickets": 24
     },
     {
       "rank": 63,
-      "cumulativePct": 84.06,
-      "tickets": 11
+      "cumulativePct": 86.83,
+      "tickets": 23
     },
     {
       "rank": 64,
-      "cumulativePct": 84.49,
-      "tickets": 11
+      "cumulativePct": 87.32,
+      "tickets": 22
     },
     {
       "rank": 65,
-      "cumulativePct": 84.91,
-      "tickets": 11
+      "cumulativePct": 87.81,
+      "tickets": 22
     },
     {
       "rank": 66,
-      "cumulativePct": 85.34,
-      "tickets": 11
+      "cumulativePct": 88.3,
+      "tickets": 22
     },
     {
       "rank": 67,
-      "cumulativePct": 85.77,
-      "tickets": 11
+      "cumulativePct": 88.79,
+      "tickets": 22
     },
     {
       "rank": 68,
-      "cumulativePct": 86.2,
-      "tickets": 11
+      "cumulativePct": 89.26,
+      "tickets": 21
     },
     {
       "rank": 69,
-      "cumulativePct": 86.63,
-      "tickets": 11
+      "cumulativePct": 89.7,
+      "tickets": 20
     },
     {
       "rank": 70,
-      "cumulativePct": 87.05,
-      "tickets": 11
+      "cumulativePct": 90.15,
+      "tickets": 20
     },
     {
       "rank": 71,
-      "cumulativePct": 87.48,
-      "tickets": 11
+      "cumulativePct": 90.57,
+      "tickets": 19
     },
     {
       "rank": 72,
-      "cumulativePct": 87.91,
-      "tickets": 11
+      "cumulativePct": 90.99,
+      "tickets": 19
     },
     {
       "rank": 73,
-      "cumulativePct": 88.3,
-      "tickets": 10
+      "cumulativePct": 91.4,
+      "tickets": 18
     },
     {
       "rank": 74,
-      "cumulativePct": 88.69,
-      "tickets": 10
+      "cumulativePct": 91.77,
+      "tickets": 17
     },
     {
       "rank": 75,
-      "cumulativePct": 89.07,
-      "tickets": 10
+      "cumulativePct": 92.13,
+      "tickets": 16
     },
     {
       "rank": 76,
-      "cumulativePct": 89.46,
-      "tickets": 10
+      "cumulativePct": 92.47,
+      "tickets": 15
     },
     {
       "rank": 77,
-      "cumulativePct": 89.85,
-      "tickets": 10
+      "cumulativePct": 92.8,
+      "tickets": 15
     },
     {
       "rank": 78,
-      "cumulativePct": 90.24,
-      "tickets": 10
+      "cumulativePct": 93.13,
+      "tickets": 15
     },
     {
       "rank": 79,
-      "cumulativePct": 90.59,
-      "tickets": 9
+      "cumulativePct": 93.47,
+      "tickets": 15
     },
     {
       "rank": 80,
-      "cumulativePct": 90.94,
-      "tickets": 9
+      "cumulativePct": 93.78,
+      "tickets": 14
     },
     {
       "rank": 81,
-      "cumulativePct": 91.29,
-      "tickets": 9
+      "cumulativePct": 94.09,
+      "tickets": 14
     },
     {
       "rank": 82,
-      "cumulativePct": 91.64,
-      "tickets": 9
+      "cumulativePct": 94.38,
+      "tickets": 13
     },
     {
       "rank": 83,
-      "cumulativePct": 91.99,
-      "tickets": 9
+      "cumulativePct": 94.67,
+      "tickets": 13
     },
     {
       "rank": 84,
-      "cumulativePct": 92.3,
-      "tickets": 8
+      "cumulativePct": 94.94,
+      "tickets": 12
     },
     {
       "rank": 85,
-      "cumulativePct": 92.61,
-      "tickets": 8
+      "cumulativePct": 95.21,
+      "tickets": 12
     },
     {
       "rank": 86,
-      "cumulativePct": 92.92,
-      "tickets": 8
+      "cumulativePct": 95.47,
+      "tickets": 12
     },
     {
       "rank": 87,
-      "cumulativePct": 93.23,
-      "tickets": 8
+      "cumulativePct": 95.74,
+      "tickets": 12
     },
     {
       "rank": 88,
-      "cumulativePct": 93.55,
-      "tickets": 8
+      "cumulativePct": 95.99,
+      "tickets": 11
     },
     {
       "rank": 89,
-      "cumulativePct": 93.82,
-      "tickets": 7
+      "cumulativePct": 96.23,
+      "tickets": 11
     },
     {
       "rank": 90,
-      "cumulativePct": 94.09,
-      "tickets": 7
+      "cumulativePct": 96.46,
+      "tickets": 10
     },
     {
       "rank": 91,
-      "cumulativePct": 94.36,
-      "tickets": 7
+      "cumulativePct": 96.68,
+      "tickets": 10
     },
     {
       "rank": 92,
-      "cumulativePct": 94.63,
-      "tickets": 7
+      "cumulativePct": 96.9,
+      "tickets": 10
     },
     {
       "rank": 93,
-      "cumulativePct": 94.91,
-      "tickets": 7
+      "cumulativePct": 97.1,
+      "tickets": 9
     },
     {
       "rank": 94,
-      "cumulativePct": 95.18,
-      "tickets": 7
+      "cumulativePct": 97.3,
+      "tickets": 9
     },
     {
       "rank": 95,
-      "cumulativePct": 95.41,
-      "tickets": 6
+      "cumulativePct": 97.5,
+      "tickets": 9
     },
     {
       "rank": 96,
-      "cumulativePct": 95.61,
-      "tickets": 5
+      "cumulativePct": 97.7,
+      "tickets": 9
     },
     {
       "rank": 97,
-      "cumulativePct": 95.8,
-      "tickets": 5
+      "cumulativePct": 97.88,
+      "tickets": 8
     },
     {
       "rank": 98,
-      "cumulativePct": 96,
-      "tickets": 5
+      "cumulativePct": 98.06,
+      "tickets": 8
     },
     {
       "rank": 99,
-      "cumulativePct": 96.19,
-      "tickets": 5
+      "cumulativePct": 98.22,
+      "tickets": 7
     },
     {
       "rank": 100,
-      "cumulativePct": 96.38,
-      "tickets": 5
+      "cumulativePct": 98.37,
+      "tickets": 7
     },
     {
       "rank": 101,
-      "cumulativePct": 96.58,
-      "tickets": 5
+      "cumulativePct": 98.53,
+      "tickets": 7
     },
     {
       "rank": 102,
-      "cumulativePct": 96.77,
-      "tickets": 5
+      "cumulativePct": 98.68,
+      "tickets": 7
     },
     {
       "rank": 103,
-      "cumulativePct": 96.93,
-      "tickets": 4
+      "cumulativePct": 98.82,
+      "tickets": 6
     },
     {
       "rank": 104,
-      "cumulativePct": 97.08,
-      "tickets": 4
+      "cumulativePct": 98.95,
+      "tickets": 6
     },
     {
       "rank": 105,
-      "cumulativePct": 97.24,
-      "tickets": 4
+      "cumulativePct": 99.09,
+      "tickets": 6
     },
     {
       "rank": 106,
-      "cumulativePct": 97.4,
-      "tickets": 4
+      "cumulativePct": 99.22,
+      "tickets": 6
     },
     {
       "rank": 107,
-      "cumulativePct": 97.51,
-      "tickets": 3
+      "cumulativePct": 99.33,
+      "tickets": 5
     },
     {
       "rank": 108,
-      "cumulativePct": 97.63,
-      "tickets": 3
+      "cumulativePct": 99.44,
+      "tickets": 5
     },
     {
       "rank": 109,
-      "cumulativePct": 97.74,
-      "tickets": 3
+      "cumulativePct": 99.55,
+      "tickets": 5
     },
     {
       "rank": 110,
-      "cumulativePct": 97.86,
-      "tickets": 3
+      "cumulativePct": 99.67,
+      "tickets": 5
     },
     {
       "rank": 111,
-      "cumulativePct": 97.98,
-      "tickets": 3
+      "cumulativePct": 99.75,
+      "tickets": 4
     },
     {
       "rank": 112,
-      "cumulativePct": 98.06,
-      "tickets": 2
+      "cumulativePct": 99.82,
+      "tickets": 3
     },
     {
       "rank": 113,
-      "cumulativePct": 98.13,
-      "tickets": 2
+      "cumulativePct": 99.89,
+      "tickets": 3
     },
     {
       "rank": 114,
-      "cumulativePct": 98.21,
-      "tickets": 2
+      "cumulativePct": 99.96,
+      "tickets": 3
     },
     {
       "rank": 115,
-      "cumulativePct": 98.29,
-      "tickets": 2
-    },
-    {
-      "rank": 116,
-      "cumulativePct": 98.37,
-      "tickets": 2
-    },
-    {
-      "rank": 117,
-      "cumulativePct": 98.44,
-      "tickets": 2
-    },
-    {
-      "rank": 118,
-      "cumulativePct": 98.52,
-      "tickets": 2
-    },
-    {
-      "rank": 119,
-      "cumulativePct": 98.6,
-      "tickets": 2
-    },
-    {
-      "rank": 120,
-      "cumulativePct": 98.68,
-      "tickets": 2
-    },
-    {
-      "rank": 121,
-      "cumulativePct": 98.72,
-      "tickets": 1
-    },
-    {
-      "rank": 122,
-      "cumulativePct": 98.76,
-      "tickets": 1
-    },
-    {
-      "rank": 123,
-      "cumulativePct": 98.79,
-      "tickets": 1
-    },
-    {
-      "rank": 124,
-      "cumulativePct": 98.83,
-      "tickets": 1
-    },
-    {
-      "rank": 125,
-      "cumulativePct": 98.87,
-      "tickets": 1
-    },
-    {
-      "rank": 126,
-      "cumulativePct": 98.91,
-      "tickets": 1
-    },
-    {
-      "rank": 127,
-      "cumulativePct": 98.95,
-      "tickets": 1
-    },
-    {
-      "rank": 128,
-      "cumulativePct": 98.99,
-      "tickets": 1
-    },
-    {
-      "rank": 129,
-      "cumulativePct": 99.03,
-      "tickets": 1
-    },
-    {
-      "rank": 130,
-      "cumulativePct": 99.07,
-      "tickets": 1
-    },
-    {
-      "rank": 131,
-      "cumulativePct": 99.11,
-      "tickets": 1
-    },
-    {
-      "rank": 132,
-      "cumulativePct": 99.14,
-      "tickets": 1
-    },
-    {
-      "rank": 133,
-      "cumulativePct": 99.18,
-      "tickets": 1
-    },
-    {
-      "rank": 134,
-      "cumulativePct": 99.22,
-      "tickets": 1
-    },
-    {
-      "rank": 135,
-      "cumulativePct": 99.26,
-      "tickets": 1
-    },
-    {
-      "rank": 136,
-      "cumulativePct": 99.3,
-      "tickets": 1
-    },
-    {
-      "rank": 137,
-      "cumulativePct": 99.34,
-      "tickets": 1
-    },
-    {
-      "rank": 138,
-      "cumulativePct": 99.38,
-      "tickets": 1
-    },
-    {
-      "rank": 139,
-      "cumulativePct": 99.42,
-      "tickets": 1
-    },
-    {
-      "rank": 140,
-      "cumulativePct": 99.46,
-      "tickets": 1
-    },
-    {
-      "rank": 141,
-      "cumulativePct": 99.49,
-      "tickets": 1
-    },
-    {
-      "rank": 142,
-      "cumulativePct": 99.53,
-      "tickets": 1
-    },
-    {
-      "rank": 143,
-      "cumulativePct": 99.57,
-      "tickets": 1
-    },
-    {
-      "rank": 144,
-      "cumulativePct": 99.61,
-      "tickets": 1
-    },
-    {
-      "rank": 145,
-      "cumulativePct": 99.65,
-      "tickets": 1
-    },
-    {
-      "rank": 146,
-      "cumulativePct": 99.69,
-      "tickets": 1
-    },
-    {
-      "rank": 147,
-      "cumulativePct": 99.73,
-      "tickets": 1
-    },
-    {
-      "rank": 148,
-      "cumulativePct": 99.77,
-      "tickets": 1
-    },
-    {
-      "rank": 149,
-      "cumulativePct": 99.81,
-      "tickets": 1
-    },
-    {
-      "rank": 150,
-      "cumulativePct": 99.84,
-      "tickets": 1
-    },
-    {
-      "rank": 151,
-      "cumulativePct": 99.88,
-      "tickets": 1
-    },
-    {
-      "rank": 152,
-      "cumulativePct": 99.92,
-      "tickets": 1
-    },
-    {
-      "rank": 153,
-      "cumulativePct": 99.96,
-      "tickets": 1
-    },
-    {
-      "rank": 154,
       "cumulativePct": 100,
-      "tickets": 1
+      "tickets": 2
     }
   ],
   "forecast": {
-    "jun2026": 908,
-    "slopePerMonth": 25.5,
+    "jun2026": 1098,
+    "slopePerMonth": 119.5,
     "historical": [
       {
+        "month": "Nov 2025",
+        "tickets": 98
+      },
+      {
+        "month": "Dec 2025",
+        "tickets": 106
+      },
+      {
+        "month": "Jan 2026",
+        "tickets": 502
+      },
+      {
+        "month": "Feb 2026",
+        "tickets": 537
+      },
+      {
         "month": "Mar 2026",
-        "tickets": 809
+        "tickets": 751
       },
       {
         "month": "Apr 2026",
-        "tickets": 903
+        "tickets": 826
       },
       {
         "month": "May 2026",
-        "tickets": 860
+        "tickets": 798
+      },
+      {
+        "month": "Jun 2026",
+        "tickets": 868
       }
     ]
   },
   "cityMonth": {
-    "Apr 2026": {
-      "Islamabad": 287,
-      "Karachi": 397,
-      "Lahore": 212,
-      "Lodhran": 5,
-      "Gujranwala": 1,
-      "Unspecified": 1
-    },
-    "Mar 2026": {
-      "Islamabad": 264,
-      "Lahore": 185,
-      "Karachi": 336,
-      "Rawalpindi": 5,
-      "Gujranwala": 10,
-      "Lodhran": 8,
-      "Unspecified": 1
+    "Jun 2026": {
+      "Gujranwala": 3,
+      "Lahore": 232,
+      "Islamabad": 251,
+      "Karachi": 380,
+      "Lodhran": 2
     },
     "May 2026": {
-      "Islamabad": 280,
-      "Karachi": 380,
-      "Lahore": 193,
+      "Islamabad": 272,
+      "Karachi": 326,
+      "Lahore": 192,
+      "Lodhran": 7,
+      "Rawalpindi": 1
+    },
+    "Apr 2026": {
+      "Karachi": 328,
+      "Lahore": 216,
+      "Islamabad": 275,
+      "Lodhran": 5,
       "Rawalpindi": 1,
-      "Lodhran": 6
+      "Gujranwala": 1
+    },
+    "Mar 2026": {
+      "Karachi": 274,
+      "Islamabad": 265,
+      "Lahore": 189,
+      "Lodhran": 8,
+      "Rawalpindi": 5,
+      "Gujranwala": 10
+    },
+    "Feb 2026": {
+      "Karachi": 217,
+      "Lahore": 138,
+      "Islamabad": 175,
+      "Gujranwala": 1,
+      "Lodhran": 2,
+      "Other": 2,
+      "Rawalpindi": 2
+    },
+    "Jan 2026": {
+      "Islamabad": 197,
+      "Lahore": 125,
+      "Karachi": 177,
+      "Lodhran": 3
+    },
+    "Dec 2025": {
+      "Karachi": 37,
+      "Islamabad": 46,
+      "Lahore": 22,
+      "Lodhran": 1
+    },
+    "Nov 2025": {
+      "Islamabad": 44,
+      "Karachi": 19,
+      "Lahore": 32,
+      "Lodhran": 2,
+      "Bahawalpur": 1
     }
   },
+  "monteCarlo": {
+    "simulations": 500,
+    "mean": 560.8,
+    "std": 292,
+    "p10": 477,
+    "p50": 561,
+    "p90": 633
+  },
   "insights": [
-    "Processed 2,572 tickets across 154 clients in Mar–May 2026.",
-    "Errand / non-emergency services dominate at 44.48% of volume (1,144 tickets, 104 clients).",
-    "Geographic split: Karachi 43.27%, Islamabad 32.31%, Lahore 22.94% — operations are tri-city weighted.",
-    "Top 10 clients account for 38.3% of all tickets; Javeria Fatima alone represents 8.6%.",
-    "April peaked at 903 tickets (+94 vs March); May eased to 860 (-43 vs April).",
-    "Mean 16.7 tickets per client (median 10); long-tail clients drive diversification.",
-    "Most-used sub-service: General FSO Assistance (371 ticket-rows in Service Breakdown).",
-    "Monte Carlo (2,000 runs, Mar–May mean/std): June median ~857 tickets (P10–P90: 829–886)."
+    "Live sync: 4,486 tickets across 115 clients (Nov 2025 – Jun 2026).",
+    "Errand / non-emergency services: 48.42% of volume.",
+    "Top city: Karachi (39.19% of tickets).",
+    "Top client: Javeria Fatima (393 tickets).",
+    "Top 10 clients: 38.8% of total volume.",
+    "Latest month Jun 2026: 868 tickets."
   ],
   "recommendations": [
-    "Capacity planning: Model June staffing using P90 Monte Carlo ceiling (~886 tickets) while targeting median (~857).",
-    "Concentration risk: Introduce proactive engagement for the top 10 clients (38.3% of volume) to avoid single-point overload.",
-    "Service mix: Errand/non-emergency is nearly half of demand — standardize SLAs and FSO playbooks for General FSO Assistance and Financial Assistance flows.",
-    "City ops: Align Karachi field resources with 1113 tickets; cross-train Islamabad/Lahore for April-style surges (+94 vs March).",
-    "Healthcare depth: Healthcare + Medical errands = 827 tickets — bundle medicine delivery with doctor visit scheduling.",
-    "Quality: 11 customer complaint tickets — root-cause by sub-service (see Category Analysis) and close loop within 48h.",
-    "Psychologist / engagement: 253 Psychologist Call tickets across 46 clients — monitor counselor utilization in Islamabad-heavy accounts.",
-    "Data hygiene: Resolve 'Unspecified' and sparse email records; enforce HubSpot category on ticket create."
+    "Staff to P90 forecast (~633 tickets/month) while targeting median (~561).",
+    "Proactive engagement for top 10 clients (38.8% concentration).",
+    "Review underutilising clients (no ticket in 28+ days) in Engagement Hub.",
+    "Enforce ticket_category on create — reduces Unspecified/QA volume."
   ],
   "clients": [
     {
       "client": "Javeria Fatima",
       "city": "Islamabad",
-      "tickets": 222,
-      "email": null
+      "tickets": 393,
+      "email": "jfzaidi@hotmail.com"
     },
     {
       "client": "Durdana Farid",
       "city": "Islamabad",
-      "tickets": 145,
+      "tickets": 276,
       "email": "durdana.78@gmail.com"
     },
     {
       "client": "Beenish Tariq/ Malik Azfar",
       "city": "Islamabad",
-      "tickets": 133,
+      "tickets": 234,
       "email": "beenish.tariq8@gmail.com"
     },
     {
-      "client": "Mohammad Azhar Ratnani",
-      "city": "Karachi",
-      "tickets": 118,
-      "email": "azherratnani1@gmail.com"
-    },
-    {
-      "client": "Syed Safeeullah Shah",
+      "client": "Maria Hasnie",
       "city": "Lahore",
-      "tickets": 79,
-      "email": "safeeullah.shah@gmail.com"
-    },
-    {
-      "client": "Maria  Hasnie",
-      "city": "Lahore",
-      "tickets": 68,
+      "tickets": 193,
       "email": "mariaomr@gmail.com"
     },
     {
-      "client": "Mehpara (Para) Hunzai",
-      "city": "Karachi",
-      "tickets": 61,
-      "email": "para.hunzai@gmail.com"
+      "client": "Syed Safee Ullah Shah",
+      "city": "Lahore",
+      "tickets": 159,
+      "email": "safeeullah.shah@gmail.com"
     },
     {
       "client": "Shahab Jaffrey",
       "city": "Karachi",
-      "tickets": 61,
+      "tickets": 109,
       "email": "shahab.jaffrey@gmail.com"
+    },
+    {
+      "client": "Syeda Zehra Ali/Bilal",
+      "city": "Karachi",
+      "tickets": 107,
+      "email": "zehraali90@gmail.com"
+    },
+    {
+      "client": "Mehpara Hunzai",
+      "city": "Karachi",
+      "tickets": 97,
+      "email": "para.hunzai@gmail.com"
     },
     {
       "client": "Yasir Siddiqui",
       "city": "Karachi",
-      "tickets": 51,
+      "tickets": 93,
       "email": "yasir0711@gmail.com"
-    },
-    {
-      "client": "Shazia Afzal",
-      "city": "Karachi",
-      "tickets": 47,
-      "email": "drshaziasiddique@yahoo.com"
-    },
-    {
-      "client": "Syeda Zehra Ali",
-      "city": "Karachi",
-      "tickets": 46,
-      "email": "zehraali90@gmail.com"
-    },
-    {
-      "client": "Aleya Salam",
-      "city": "Karachi",
-      "tickets": 43,
-      "email": "aleyasalam41@msn.com"
-    },
-    {
-      "client": "Umair Yar Khan",
-      "city": "Karachi",
-      "tickets": 42,
-      "email": "khan.umairyar@gmail.com"
-    },
-    {
-      "client": "Umair Khan",
-      "city": "Karachi",
-      "tickets": 38,
-      "email": "umair@folio3.com"
-    },
-    {
-      "client": "Omar Mufti",
-      "city": "Islamabad",
-      "tickets": 38,
-      "email": "omarmufti83@icloud.com"
-    },
-    {
-      "client": "Irfan Haqqi",
-      "city": "Karachi",
-      "tickets": 38,
-      "email": "ihaqqi@gmail.com"
-    },
-    {
-      "client": "Danish Subzwari",
-      "city": "Karachi",
-      "tickets": 37,
-      "email": "subzwari@gmail.com"
-    },
-    {
-      "client": "Anny Adnan Rafiq",
-      "city": "Karachi",
-      "tickets": 33,
-      "email": "annyadnan@hotmail.ca"
-    },
-    {
-      "client": "Salma Bukhari",
-      "city": "Islamabad",
-      "tickets": 31,
-      "email": "salmabinterior@gmail.com"
-    },
-    {
-      "client": "Affan Khan",
-      "city": "Lahore",
-      "tickets": 30,
-      "email": "affanahmedkhan@gmail.com"
-    },
-    {
-      "client": "Mamnoon Zaidi",
-      "city": "Lahore",
-      "tickets": 30,
-      "email": "mamnoon.raza1@gmail.com"
-    },
-    {
-      "client": "Zohare Haider",
-      "city": "Islamabad",
-      "tickets": 29,
-      "email": "zoharehaider@gmail.com"
-    },
-    {
-      "client": "Syed Muddassir Ghazanfar",
-      "city": "Karachi",
-      "tickets": 29,
-      "email": "syedmudi78@gmail.com"
-    },
-    {
-      "client": "Saad Ali Khan",
-      "city": "Karachi",
-      "tickets": 26,
-      "email": "saad.ali.khan75@gmail.com"
-    },
-    {
-      "client": "Muhammad Umar Habib",
-      "city": "Lodhran",
-      "tickets": 26,
-      "email": "muhammadumarhabib@gmail.com"
-    },
-    {
-      "client": "Uzma Lakhani",
-      "city": "Karachi",
-      "tickets": 26,
-      "email": "uzmalakhani@hotmail.com"
-    },
-    {
-      "client": "Hina Guezmir",
-      "city": "Lahore",
-      "tickets": 25,
-      "email": "lymphnode@live.com"
-    },
-    {
-      "client": "Muneer Usman",
-      "city": "Karachi",
-      "tickets": 25,
-      "email": "muneer.usman@gmail.com"
-    },
-    {
-      "client": "Khurram Zia",
-      "city": "Islamabad",
-      "tickets": 24,
-      "email": "khurram.zia@gmail.com"
-    },
-    {
-      "client": "Wajiha Khan",
-      "city": "Karachi",
-      "tickets": 23,
-      "email": "wajiha.khan008@gmail.com"
-    },
-    {
-      "client": "Madiha Ahsan",
-      "city": "Karachi",
-      "tickets": 22,
-      "email": "madihaahsan01@gmail.com"
-    },
-    {
-      "client": "Tauseef  Ali",
-      "city": "Lahore",
-      "tickets": 22,
-      "email": "drtauseef@yahoo.com"
-    },
-    {
-      "client": "Ziad Asghar",
-      "city": "Islamabad",
-      "tickets": 21,
-      "email": "ziad24@yahoo.com"
-    },
-    {
-      "client": "Atif Kazmi",
-      "city": "Karachi",
-      "tickets": 20,
-      "email": "aakazmi@gmail.com"
-    },
-    {
-      "client": "Yousaf Majid",
-      "city": "Islamabad",
-      "tickets": 20,
-      "email": "yousaf.majid@gmail.com"
-    },
-    {
-      "client": "Syed Ahsan Baqi",
-      "city": "Karachi",
-      "tickets": 20,
-      "email": "syedahsanbaqi@gmail.com"
-    },
-    {
-      "client": "Muhammad Ahsan Iqbal",
-      "city": "Lahore",
-      "tickets": 20,
-      "email": "ahsan.iqbal@hotmail.com"
-    },
-    {
-      "client": "Sobia Khalid",
-      "city": "Lahore",
-      "tickets": 19,
-      "email": "asrasamad@gmail.com"
-    },
-    {
-      "client": "Tarim Wasim",
-      "city": "Islamabad",
-      "tickets": 19,
-      "email": "twasim@gmail.com"
-    },
-    {
-      "client": "Shahzad Jamal",
-      "city": "Islamabad",
-      "tickets": 19,
-      "email": "shehzadj@hotmail.com"
-    },
-    {
-      "client": "Sharmeen Suri",
-      "city": "Karachi",
-      "tickets": 18,
-      "email": "sharmeen@gmail.com"
-    },
-    {
-      "client": "Amir Muhammad",
-      "city": "Lahore",
-      "tickets": 18,
-      "email": "amirshake2@gmail.com"
-    },
-    {
-      "client": "Arif Kamruddin",
-      "city": "Karachi",
-      "tickets": 18,
-      "email": "arifkamruddin@gmail.com"
-    },
-    {
-      "client": "Ibrahim Masood",
-      "city": "Lahore",
-      "tickets": 17,
-      "email": "ibrahim.masood@gmail.com"
-    },
-    {
-      "client": "Azeem Waqar",
-      "city": "Lahore",
-      "tickets": 17,
-      "email": "azeemwaqar84@gmail.com"
-    },
-    {
-      "client": "A Nisar Akbar",
-      "city": "Islamabad",
-      "tickets": 16,
-      "email": "anakbarmd@aol.com"
-    },
-    {
-      "client": "Fahd Saghir",
-      "city": "Islamabad",
-      "tickets": 16,
-      "email": "fahd.m.saghir@gmail.com"
-    },
-    {
-      "client": "Syed Masood Ahmed",
-      "city": "Karachi",
-      "tickets": 16,
-      "email": "s.masoodahmed@yahoo.com"
-    },
-    {
-      "client": "Adeel Fahim",
-      "city": "Karachi",
-      "tickets": 15,
-      "email": "adeel.fahim96@gmail.com"
     },
     {
       "client": "Ahsan Yousufzai",
       "city": "Karachi",
-      "tickets": 15,
+      "tickets": 81,
       "email": "ahsanafi@gmail.com"
     },
     {
-      "client": "Shamaila Siddiqi",
+      "client": "Omar Mufti",
+      "city": "Islamabad",
+      "tickets": 81,
+      "email": "omarmufti83@icloud.com"
+    },
+    {
+      "client": "Zohare Haider",
+      "city": "Islamabad",
+      "tickets": 78,
+      "email": "zoharehaider@gmail.com"
+    },
+    {
+      "client": "Shazia Afzal",
       "city": "Karachi",
-      "tickets": 15,
+      "tickets": 70,
+      "email": "drshaziasiddique@yahoo.com"
+    },
+    {
+      "client": "Danish Subzwari",
+      "city": "Karachi",
+      "tickets": 70,
+      "email": "subzwari@gmail.com"
+    },
+    {
+      "client": "Mamnoon Zaidi",
+      "city": "Lahore",
+      "tickets": 66,
+      "email": "mamnoon.raza1@gmail.com"
+    },
+    {
+      "client": "Syed Muddassir Ghazanffar",
+      "city": "Lahore",
+      "tickets": 60,
+      "email": "mudassirsheikh@gmail.com"
+    },
+    {
+      "client": "Umair Khan",
+      "city": "Karachi",
+      "tickets": 60,
+      "email": "umair@folio3.com"
+    },
+    {
+      "client": "Irfan Haqqi",
+      "city": "Karachi",
+      "tickets": 59,
+      "email": "ihaqqi@gmail.com"
+    },
+    {
+      "client": "Salma Bukhari",
+      "city": "Islamabad",
+      "tickets": 59,
+      "email": "salmabinterior@gmail.com"
+    },
+    {
+      "client": "Umair Y Khan",
+      "city": "Karachi",
+      "tickets": 53,
+      "email": "khan.umairyar@gmail.com"
+    },
+    {
+      "client": "Saad Ali Khan",
+      "city": "Karachi",
+      "tickets": 53,
+      "email": "saad.ali.khan75@gmail.com"
+    },
+    {
+      "client": "Shamaila Siddiqui",
+      "city": "Karachi",
+      "tickets": 52,
       "email": "shamailasiddiqi@gmail.com"
     },
     {
-      "client": "Muhammad Ijaz Rehman",
+      "client": "Sobia Khalid",
       "city": "Lahore",
-      "tickets": 15,
-      "email": "drmijaz@yahoo.com"
+      "tickets": 51,
+      "email": "asrasamad@gmail.com"
     },
     {
-      "client": "Waqas Raja",
+      "client": "Ibrahim Masood",
+      "city": "Lahore",
+      "tickets": 51,
+      "email": "ibrahim.masood@gmail.com"
+    },
+    {
+      "client": "Affan Ahmed",
+      "city": "Lahore",
+      "tickets": 50,
+      "email": "affanahmedkhan@gmail.com"
+    },
+    {
+      "client": "Anny Adnan Rafiq",
       "city": "Karachi",
-      "tickets": 15,
-      "email": "w.a.raja@outlook.com"
+      "tickets": 50,
+      "email": "annyadnan@hotmail.ca"
     },
     {
-      "client": "Mohammad Azher Ratnani",
-      "city": "Karachi",
-      "tickets": 14,
-      "email": "azherratnani@gmail.com"
-    },
-    {
-      "client": "Sarah Mirza",
+      "client": "Hina Guzmair",
       "city": "Lahore",
-      "tickets": 14,
-      "email": "swmirza@gmail.com"
-    },
-    {
-      "client": "Qurratulain Chundriger",
-      "city": "Karachi",
-      "tickets": 13,
-      "email": "chundriger_86@hotmail.com"
-    },
-    {
-      "client": "Mansoora Sajjad",
-      "city": "Lahore",
-      "tickets": 13,
-      "email": "manssajjad@gmail.com"
-    },
-    {
-      "client": "Kalsoom Saleem",
-      "city": "Lahore",
-      "tickets": 13,
-      "email": "kaysalee@gmail.com"
-    },
-    {
-      "client": "Shahzad Akbar",
-      "city": "Islamabad",
-      "tickets": 12,
-      "email": "shahzadakbar6160@gmail.com"
-    },
-    {
-      "client": "Humeraa Qamar",
-      "city": "Lahore",
-      "tickets": 12,
-      "email": "humeraaqamar@aol.com"
-    },
-    {
-      "client": "Syeda Mehreen Tahir",
-      "city": "Islamabad",
-      "tickets": 12,
-      "email": "smtahir2@asu.edu"
-    },
-    {
-      "client": "Rabia Irfan Rauf",
-      "city": "Gujranwala",
-      "tickets": 11,
-      "email": "rabia.i90@gmail.com"
-    },
-    {
-      "client": "Neha Mashhood Temuri",
-      "city": "Karachi",
-      "tickets": 11,
-      "email": "neha.temuri@gmail.com"
+      "tickets": 48,
+      "email": "lymphnode@live.com"
     },
     {
       "client": "Omar Biabani",
       "city": "Islamabad",
-      "tickets": 11,
+      "tickets": 48,
       "email": "obiabani@gmail.com"
     },
     {
-      "client": "Muhammad Salman Khan",
-      "city": "Lahore",
-      "tickets": 11,
-      "email": "mkhan@kidsdocs.net"
-    },
-    {
-      "client": "Fatima  Naeem",
-      "city": "Lahore",
-      "tickets": 11,
-      "email": "fats85@gmail.com"
-    },
-    {
-      "client": "Ensherah Khan",
+      "client": "Syed Ahsan Baqi",
       "city": "Karachi",
-      "tickets": 11,
-      "email": "ensherah.khan@gmail.com"
+      "tickets": 47,
+      "email": "syedahsanbaqi@gmail.com"
     },
     {
-      "client": "Dr. Faisal Khan",
+      "client": "Arif Kamruddin",
+      "city": "Karachi",
+      "tickets": 44,
+      "email": "arifkamruddin@gmail.com"
+    },
+    {
+      "client": "Muhammad Umar Habib",
+      "city": "Lodhran",
+      "tickets": 42,
+      "email": "muhammadumarhabib@gmail.com"
+    },
+    {
+      "client": "Muneer Usman",
+      "city": "Karachi",
+      "tickets": 40,
+      "email": "muneer.usman@gmail.com"
+    },
+    {
+      "client": "Shahzad Jamal",
       "city": "Islamabad",
-      "tickets": 11,
-      "email": "faisalrk22@gmail.com"
-    },
-    {
-      "client": "Shoaib   Sadiq",
-      "city": "Lahore",
-      "tickets": 11,
-      "email": "rmss415@gmail.com"
-    },
-    {
-      "client": "Anas Athar",
-      "city": "Karachi",
-      "tickets": 11,
-      "email": "anas.athar@yahoo.com"
-    },
-    {
-      "client": "Abdul Rehman Nazar",
-      "city": "Lahore",
-      "tickets": 11,
-      "email": "abdulrehmannazar14@gmail.com"
-    },
-    {
-      "client": "Asif Janjua",
-      "city": "Islamabad",
-      "tickets": 11,
-      "email": "jasiftx@gmail.com"
-    },
-    {
-      "client": "Ambassador Ahmad Farooq",
-      "city": "Islamabad",
-      "tickets": 10,
-      "email": null
-    },
-    {
-      "client": "Saqib Javed",
-      "city": "Lahore",
-      "tickets": 10,
-      "email": "sakebjaved@gmail.com"
-    },
-    {
-      "client": "Syed Shehryar Salam",
-      "city": "Lahore",
-      "tickets": 10,
-      "email": "shehryar.salam@gmail.com"
-    },
-    {
-      "client": "Raazi Hassan",
-      "city": "Karachi",
-      "tickets": 10,
-      "email": "raazih@gmail.com"
-    },
-    {
-      "client": "Saima  Jamshed",
-      "city": "Karachi",
-      "tickets": 10,
-      "email": "samreenjamshed@gmail.com"
+      "tickets": 39,
+      "email": "shehzadj@hotmail.com"
     },
     {
       "client": "Talha Aquil",
       "city": "Karachi",
-      "tickets": 10,
+      "tickets": 38,
       "email": "talhaka@gmail.com"
     },
     {
-      "client": "Osama Ali",
+      "client": "Madiha Ahsan",
       "city": "Karachi",
-      "tickets": 9,
-      "email": "mohd.osamaali@gmail.com"
+      "tickets": 38,
+      "email": "madihaahsan01@gmail.com"
+    },
+    {
+      "client": "Shahzad Akbar",
+      "city": "Islamabad",
+      "tickets": 37,
+      "email": "shahzadakbar6160@gmail.com"
+    },
+    {
+      "client": "Uzma Lakhani",
+      "city": "Karachi",
+      "tickets": 36,
+      "email": "uzmalakhani@hotmail.com"
+    },
+    {
+      "client": "Khurram Zia",
+      "city": "Islamabad",
+      "tickets": 36,
+      "email": "khurram.zia@gmail.com"
+    },
+    {
+      "client": "Sarah Mirza",
+      "city": "Lahore",
+      "tickets": 36,
+      "email": "swmirza@gmail.com"
+    },
+    {
+      "client": "Atif Khan",
+      "city": "Karachi",
+      "tickets": 33,
+      "email": "atif.khan83@gmail.com"
+    },
+    {
+      "client": "Tauseef Ali",
+      "city": "Lahore",
+      "tickets": 33,
+      "email": "drtauseef@yahoo.com"
+    },
+    {
+      "client": "Shahzada Azam",
+      "city": "Lahore",
+      "tickets": 31,
+      "email": "azuspace@gmail.com"
+    },
+    {
+      "client": "Wajiha Khan",
+      "city": "Karachi",
+      "tickets": 30,
+      "email": "wajiha.khan008@gmail.com"
+    },
+    {
+      "client": "Fahd Saghir",
+      "city": "Islamabad",
+      "tickets": 29,
+      "email": "fahd.m.saghir@gmail.com"
+    },
+    {
+      "client": "Mohammad Salman Khan",
+      "city": "Lahore",
+      "tickets": 29,
+      "email": "mskhan18@hotmail.com"
+    },
+    {
+      "client": "Yousaf Majid",
+      "city": "Islamabad",
+      "tickets": 29,
+      "email": "yousaf.majid@gmail.com"
+    },
+    {
+      "client": "Muhammad Ahsan Iqbal",
+      "city": "Lahore",
+      "tickets": 28,
+      "email": "ahsan.iqbal@hotmail.com"
+    },
+    {
+      "client": "Nisar Akbar",
+      "city": "Islamabad",
+      "tickets": 28,
+      "email": "anakbarmd@aol.com"
+    },
+    {
+      "client": "Kalsoom Saleem/ Mahrukh",
+      "city": "Lahore",
+      "tickets": 28,
+      "email": "kaysalee@gmail.com"
+    },
+    {
+      "client": "Noor Noman",
+      "city": "Karachi",
+      "tickets": 27,
+      "email": "noorxnomanx@gmail.com"
+    },
+    {
+      "client": "Azeem Waqar/Jamal Waqar",
+      "city": "Lahore",
+      "tickets": 27,
+      "email": "azeemwaqar84@gmail.com"
+    },
+    {
+      "client": "Mohammed Azhar Ratnani",
+      "city": "Karachi",
+      "tickets": 27,
+      "email": "azherratnani@gmail.com"
+    },
+    {
+      "client": "Amir Muhammad",
+      "city": "Lahore",
+      "tickets": 27,
+      "email": "amirshake2@gmail.com"
+    },
+    {
+      "client": "Waqas Raja",
+      "city": "Karachi",
+      "tickets": 27,
+      "email": "w.a.raja@outlook.com"
+    },
+    {
+      "client": "Bilal Iqbal Hameed",
+      "city": "Karachi",
+      "tickets": 27,
+      "email": "bihameed@gmail.com"
+    },
+    {
+      "client": "Mansoora Sajjad",
+      "city": "Lahore",
+      "tickets": 26,
+      "email": "manssajjad@gmail.com"
+    },
+    {
+      "client": "Tarim Wasim",
+      "city": "Islamabad",
+      "tickets": 26,
+      "email": "twasim@gmail.com"
+    },
+    {
+      "client": "Sharmeen Suri",
+      "city": "Karachi",
+      "tickets": 26,
+      "email": "sharmeen@gmail.com"
+    },
+    {
+      "client": "Adeel Fahim",
+      "city": "Karachi",
+      "tickets": 26,
+      "email": "adeel.fahim96@gmail.com"
+    },
+    {
+      "client": "Ziad Asghar",
+      "city": "Islamabad",
+      "tickets": 25,
+      "email": "ziad24@yahoo.com"
+    },
+    {
+      "client": "Asif Janjua",
+      "city": "Islamabad",
+      "tickets": 25,
+      "email": "jasiftx@gmail.com"
+    },
+    {
+      "client": "Atif Kazmi",
+      "city": "Karachi",
+      "tickets": 24,
+      "email": "aakazmi@gmail.com"
+    },
+    {
+      "client": "Humeraa Qamar",
+      "city": "Lahore",
+      "tickets": 23,
+      "email": "humeraaqamar@aol.com"
+    },
+    {
+      "client": "Dr Faisal Khan",
+      "city": "Islamabad",
+      "tickets": 22,
+      "email": "faisalrk22@gmail.com"
+    },
+    {
+      "client": "Muhammad Ijaz Rehman",
+      "city": "Lahore",
+      "tickets": 22,
+      "email": "drmijaz@yahoo.com"
+    },
+    {
+      "client": "Kashif Janjua",
+      "city": "Islamabad",
+      "tickets": 22,
+      "email": "knjanjua@gmail.com"
+    },
+    {
+      "client": "Syed Faraz Ali",
+      "city": "Lahore",
+      "tickets": 22,
+      "email": "syedfarazali.90@gmail.com"
+    },
+    {
+      "client": "Anas Athar",
+      "city": "Karachi",
+      "tickets": 21,
+      "email": "anas.athar@yahoo.com"
+    },
+    {
+      "client": "Mehreen Tahir",
+      "city": "Islamabad",
+      "tickets": 20,
+      "email": "smtahir2@asu.edu"
+    },
+    {
+      "client": "Shehryar Salam",
+      "city": "Lahore",
+      "tickets": 20,
+      "email": "shehryar.salam@gmail.com"
+    },
+    {
+      "client": "Abdul Rehman",
+      "city": "Karachi",
+      "tickets": 19,
+      "email": "abdul.rehman8810@yahoo.com"
+    },
+    {
+      "client": "Shoaib S/O Rana S Sadiq",
+      "city": "Lahore",
+      "tickets": 19,
+      "email": "rmss415@gmail.com"
+    },
+    {
+      "client": "Ghazi Khan/Ensherah",
+      "city": "Karachi",
+      "tickets": 18,
+      "email": "ensherah.khan@gmail.com"
     },
     {
       "client": "Faiza Amin",
       "city": "Lahore",
-      "tickets": 9,
-      "email": "famk0104@gmail.com"
+      "tickets": 17,
+      "email": "faizaamin88@yahoo.com"
     },
     {
-      "client": "Syed Shazib Ali Sarwar",
+      "client": "Abdul Rehman Nazar",
+      "city": "Lahore",
+      "tickets": 16,
+      "email": "abdulrehmannazar14@gmail.com"
+    },
+    {
+      "client": "Rabia Rauf",
+      "city": "Gujranwala",
+      "tickets": 15,
+      "email": "rabia.i90@gmail.com"
+    },
+    {
+      "client": "Hisham Hasan",
+      "city": "Lahore",
+      "tickets": 15,
+      "email": "hisham.hasan@gmail.com"
+    },
+    {
+      "client": "Osama Ali",
+      "city": "Karachi",
+      "tickets": 15,
+      "email": "mohd.osamaali@gmail.com"
+    },
+    {
+      "client": "Saqib Javed",
+      "city": "Lahore",
+      "tickets": 15,
+      "email": "sakebjaved@gmail.com"
+    },
+    {
+      "client": "Javaria Waqar",
+      "city": "Lahore",
+      "tickets": 14,
+      "email": "javaria.waqar@gmail.com"
+    },
+    {
+      "client": "Neha Temuri",
+      "city": "Karachi",
+      "tickets": 14,
+      "email": "neha.temuri@gmail.com"
+    },
+    {
+      "client": "Hafiz Talha Javed",
+      "city": "Karachi",
+      "tickets": 13,
+      "email": "psafall17@gmail.com"
+    },
+    {
+      "client": "Fatima Naeem",
+      "city": "Lahore",
+      "tickets": 13,
+      "email": "fats85@gmail.com"
+    },
+    {
+      "client": "Ambassador Ahmed Farooq",
+      "city": "Islamabad",
+      "tickets": 12,
+      "email": "required@clientassessment.com"
+    },
+    {
+      "client": "Qurratulain Chundigar",
+      "city": "Karachi",
+      "tickets": 12,
+      "email": "chundriger_86@hotmail.com"
+    },
+    {
+      "client": "Naeem Tahirkheli",
+      "city": "Lahore",
+      "tickets": 12,
+      "email": "ntahirkheli@icloud.com"
+    },
+    {
+      "client": "Raazi Hassan",
+      "city": "Karachi",
+      "tickets": 12,
+      "email": "raazih@gmail.com"
+    },
+    {
+      "client": "Harris Matin",
+      "city": "Karachi",
+      "tickets": 11,
+      "email": "harrismatin@gmail.com"
+    },
+    {
+      "client": "Dr. Najeeb Ahmed",
+      "city": "Karachi",
+      "tickets": 11,
+      "email": "ahmed.najeeb@gmail.com"
+    },
+    {
+      "client": "Ali Wahab",
+      "city": "Islamabad",
+      "tickets": 10,
+      "email": "aliwahab_1979@yahoo.com"
+    },
+    {
+      "client": "Natasha Najmi- Kazmi",
+      "city": "Karachi",
+      "tickets": 10,
+      "email": "natashamft@gmail.com"
+    },
+    {
+      "client": "Wahaj Tahir",
+      "city": "Karachi",
+      "tickets": 10,
+      "email": "wahajtahir@gmail.com"
+    },
+    {
+      "client": "Salman Hamid",
+      "city": "Lahore",
+      "tickets": 9,
+      "email": "salman.hamid@live.com"
+    },
+    {
+      "client": "Faheem Yousaf",
+      "city": "Karachi",
+      "tickets": 9,
+      "email": "faheemy@gmail.com"
+    },
+    {
+      "client": "Saima Amin",
+      "city": "Lahore",
+      "tickets": 9,
+      "email": "saimakshf@yahoo.co.uk"
+    },
+    {
+      "client": "Syed Shazib Sarwar",
       "city": "Lahore",
       "tickets": 9,
       "email": "ssasz72@gmail.com"
     },
     {
-      "client": "Syed Faraz Ali",
-      "city": "Lahore",
-      "tickets": 9,
-      "email": "syedfarazali.90@gmail.com"
-    },
-    {
-      "client": "Mohammad Salman Khan (Deactivated)",
-      "city": "Lahore",
-      "tickets": 9,
-      "email": "mskhan18@hotmail.com"
-    },
-    {
-      "client": "Saima Amin",
-      "city": "Lahore",
-      "tickets": 8,
-      "email": "saimakshf@yahoo.co.uk"
-    },
-    {
-      "client": "Atif Khan",
+      "client": "Sameer Ul Haq",
       "city": "Karachi",
       "tickets": 8,
-      "email": "atif.khan83@gmail.com"
+      "email": "sameer.uh@gmail.com"
     },
     {
-      "client": "Hisham Hasan",
+      "client": "Umar Farooq",
       "city": "Lahore",
       "tickets": 8,
-      "email": "hisham.hasan@gmail.com"
+      "email": "umar10@gmail.com"
     },
     {
-      "client": "Kashif Janjua",
-      "city": "Islamabad",
-      "tickets": 8,
-      "email": "knjanjua@gmail.com"
-    },
-    {
-      "client": "Hafiz Talha Javed",
+      "client": "Naila Makhdumi",
       "city": "Karachi",
       "tickets": 7,
-      "email": "psafall17@gmail.com"
+      "email": "nailamak@gmail.com"
     },
     {
-      "client": "Omar Ali",
+      "client": "Ayesha Faheem",
+      "city": "Karachi",
+      "tickets": 7,
+      "email": "ayeshaf@gmail.com"
+    },
+    {
+      "client": "Shamoon Atique",
+      "city": "Karachi",
+      "tickets": 7,
+      "email": "shamoon.atique@gmail.com"
+    },
+    {
+      "client": "Omar A Ali",
       "city": "Karachi",
       "tickets": 7,
       "email": "omaraali1995@gmail.com"
-    },
-    {
-      "client": "Naeem Tahirkheli",
-      "city": "Lahore",
-      "tickets": 7,
-      "email": "ntahirkheli@icloud.com"
-    },
-    {
-      "client": "Shahzada Azam",
-      "city": "Lahore",
-      "tickets": 7,
-      "email": "azuspace@gmail.com"
-    },
-    {
-      "client": "Najeeb Ahmed",
-      "city": "Karachi",
-      "tickets": 7,
-      "email": "ahmed.najeeb@gmail.com"
     },
     {
       "client": "Nabeel Mian",
@@ -1918,342 +1724,77 @@
       "email": "nabeel.mian@gmail.com"
     },
     {
+      "client": "Ameer Anis Gul",
+      "city": "Lahore",
+      "tickets": 6,
+      "email": "ameer.anis@yahoo.com"
+    },
+    {
+      "client": "Sarwat Waseem",
+      "city": "Karachi",
+      "tickets": 6,
+      "email": "sarwat_mw@hotmail.com"
+    },
+    {
+      "client": "Soban Jalil",
+      "city": "Islamabad",
+      "tickets": 6,
+      "email": "soban.jalil@gmail.com"
+    },
+    {
+      "client": "Adnan Leghari",
+      "city": "Karachi",
+      "tickets": 5,
+      "email": "adnanleghari@live.com"
+    },
+    {
+      "client": "Sardar Shahmir Ali",
+      "city": "Karachi",
+      "tickets": 5,
+      "email": "sardar.shahmir@outlook.com"
+    },
+    {
+      "client": "Umer Farooq Hussain",
+      "city": "Lahore",
+      "tickets": 5,
+      "email": "umerfhussain@hotmail.com"
+    },
+    {
       "client": "Mujtaba Mahmood",
       "city": "Lahore",
       "tickets": 5,
       "email": "mujtabamrana@hotmail.com"
     },
     {
-      "client": "Bilal Iqbal Hameed",
-      "city": "Karachi",
-      "tickets": 5,
-      "email": "bihameed@gmail.com"
-    },
-    {
-      "client": "Sameer Ul Haque",
-      "city": "Karachi",
-      "tickets": 5,
-      "email": "sameer.uh@gmail.com"
-    },
-    {
-      "client": "Wahaj Tahir",
-      "city": "Karachi",
-      "tickets": 5,
-      "email": "wahajtahir@gmail.com"
-    },
-    {
-      "client": "Harris Matin",
-      "city": "Karachi",
-      "tickets": 5,
-      "email": "harrismatin@gmail.com"
-    },
-    {
-      "client": "Sardar Shahmir Ali",
+      "client": "Faisal Zaman",
       "city": "Karachi",
       "tickets": 4,
-      "email": "sardar.shahmir@outlook.com"
+      "email": "zamanov@gmail.com"
     },
     {
-      "client": "Umer Farooq Hussain",
+      "client": "Ali Almakky",
       "city": "Lahore",
-      "tickets": 4,
-      "email": "umerfhussain@hotmail.com"
+      "tickets": 3,
+      "email": "ali.almakky@gmail.com"
     },
     {
-      "client": "Soban Jalil",
-      "city": "Islamabad",
-      "tickets": 4,
-      "email": "soban.jalil@gmail.com"
-    },
-    {
-      "client": "Shamoon  Atique",
-      "city": "Karachi",
-      "tickets": 4,
-      "email": "shamoon.atique@gmail.com"
-    },
-    {
-      "client": "Ambassador Mr. Ahmed Farooq",
+      "client": "Azhar Biabani",
       "city": "Islamabad",
       "tickets": 3,
-      "email": "required@clientassessment.com"
+      "email": "azharbiabani@gmail.com"
     },
     {
-      "client": "Ali Wahab",
-      "city": "Islamabad",
-      "tickets": 3,
-      "email": "aliwahab_1979@yahoo.com"
-    },
-    {
-      "client": "Mohsyn X Yousaf Majid",
-      "city": "Islamabad",
-      "tickets": 3,
-      "email": null
-    },
-    {
-      "client": "Zaheer Waheed",
+      "client": "Zaheer Ahmed Waheed",
       "city": "Karachi",
       "tickets": 3,
       "email": "zaheerwah@gmail.com"
     },
     {
-      "client": "aleyasalam41@gmail.com",
-      "city": "Karachi",
-      "tickets": 3,
-      "email": null
-    },
-    {
-      "client": "Abdul Rehman (KHI) S/O Abdul Hameed",
+      "client": "Saima Jamshed/Samreen Jamshed",
       "city": "Karachi",
       "tickets": 2,
-      "email": "abdul.rehman8810@yahoo.com"
-    },
-    {
-      "client": "Adnan Leghari",
-      "city": "Karachi",
-      "tickets": 2,
-      "email": "adnanleghari@live.com"
-    },
-    {
-      "client": "Ali Almakky",
-      "city": "Lahore",
-      "tickets": 2,
-      "email": "ali.almakky@gmail.com"
-    },
-    {
-      "client": "Faisal Zaman",
-      "city": "Karachi",
-      "tickets": 2,
-      "email": "zamanov@gmail.com"
-    },
-    {
-      "client": "Umar Farooq",
-      "city": "Lahore",
-      "tickets": 2,
-      "email": "umar10@gmail.com"
-    },
-    {
-      "client": "Salman Hamid",
-      "city": "Lahore",
-      "tickets": 2,
-      "email": "salman.hamid@live.com"
-    },
-    {
-      "client": "Beenish Tariq",
-      "city": "Islamabad",
-      "tickets": 2,
-      "email": null
-    },
-    {
-      "client": "Mohsyn x Mudassir/Shafaq",
-      "city": "Karachi",
-      "tickets": 2,
-      "email": null
-    },
-    {
-      "client": "A Nisar Akbar (anakbarmd@aol.com);Mohsyn X Dr Najeeb/Samreen",
-      "city": "Karachi",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Affan Khan (affanahmedkhan@gmail.com);Samina Shamim  Ahmed Khan",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": "affanahmedkhan.ben1@gmail.com"
-    },
-    {
-      "client": "Azra Parveen",
-      "city": "Islamabad",
-      "tickets": 1,
-      "email": "fahd.m.saghirben1@gmail.com"
-    },
-    {
-      "client": "Amir Muhammad (amirshake2@gmail.com);Adnan - Brother of Amir Muhammad",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Ameer Anis Gul",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": "ameer.anis@yahoo.com"
-    },
-    {
-      "client": "Mohsyn x Maria Hasnie",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Muhammad Jamal ud din",
-      "city": "Islamabad",
-      "tickets": 1,
-      "email": "shehzadj.ben1@hotmail.com"
-    },
-    {
-      "client": "Mohsyn x Sobia Khalid",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Mohsyn x Mohammad Salman Khan",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Mohsyn X Shoaib",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Mohsyn X Dr Najeeb/Samreen",
-      "city": "Karachi",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Maria  Hasnie (mariaomr@gmail.com);Kabir Omar (mariaomr.ben1@gmail.com);Nadira Omar",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": "mariaomr.ben2@gmail.com"
-    },
-    {
-      "client": "Misbah Javed Sheikh",
-      "city": "Islamabad",
-      "tickets": 1,
-      "email": "misbahjaved@gmail.com"
-    },
-    {
-      "client": "Mohammad Irshad Hussain",
-      "city": "Islamabad",
-      "tickets": 1,
-      "email": "salmabinterior.ben1@gmail.com"
-    },
-    {
-      "client": "Mohsyn X Samreen/Saima.",
-      "city": "Karachi",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Mohsyn X Salman Hamid",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Kishwar  Mian",
-      "city": "Islamabad",
-      "tickets": 1,
-      "email": "nabeel.mian.ben1@gmail.com"
-    },
-    {
-      "client": "Kiran Fatima",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": "saimakshf@yahoo.com"
-    },
-    {
-      "client": "Khalida Jaffrey",
-      "city": "Karachi",
-      "tickets": 1,
-      "email": "shahab.jaffrey.ben2@gmail.com"
-    },
-    {
-      "client": "Irfan  Rauf",
-      "city": "Gujranwala",
-      "tickets": 1,
-      "email": "rabia.i90.ben2@gmail.com"
-    },
-    {
-      "client": "Hisham Hasan (hisham.hasan@gmail.com);Hasan Sarmad",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": "hisham.hasan.ben1@gmail.com"
-    },
-    {
-      "client": "Mohsyn x Sarah Mirza",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Muhammad Ahsan Iqbal (ahsan.iqbal@hotmail.com); Haider  Iqbal (ahsan.iqbalben2@hotmail.com);Salma  Shaheen",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": "ahsan.iqbalben1@hotmail.com"
-    },
-    {
-      "client": "Mohsyn x Ziad Asghar",
-      "city": "Islamabad",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Naeem Tahirkheli (ntahirkheli@icloud.com);Mohsyn x Naeem Tahirkheli",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Shazia Afzal (drshaziasiddique@yahoo.com);Shazia Afzal",
-      "city": "Karachi",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Salma Shahnaz Janjua",
-      "city": "Islamabad",
-      "tickets": 1,
-      "email": "knjanjua.ben2@gmail.com"
-    },
-    {
-      "client": "Samra Atiq",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": "safeeullah.shahben2@gmail.com"
-    },
-    {
-      "client": "Rana M. Sadiq Father Of Shoaib Ireland",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Riaz Ahmed Father Of Shamaila Saddiquee",
-      "city": "Karachi",
-      "tickets": 1,
-      "email": null
-    },
-    {
-      "client": "Syed Muhammad Salman Jaffrey",
-      "city": "Karachi",
-      "tickets": 1,
-      "email": "shahab.jaffrey.ben1@gmail.com"
-    },
-    {
-      "client": "Syed Shehryar  Salam (Duplicate)",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": "sssalam111@hotmail.com"
-    },
-    {
-      "client": "Umair - City Owner (Lahore) - Mohsyn Official",
-      "city": "Lahore",
-      "tickets": 1,
-      "email": null
+      "email": "samreenjamshed@gmail.com"
     }
   ],
-  "monteCarlo": {
-    "simulations": 2000,
-    "mean": 857.3,
-    "std": 38.4,
-    "p10": 829,
-    "p50": 857,
-    "p90": 886
-  }
+  "exportedAt": "2026-07-01T10:53:32.857Z"
 }

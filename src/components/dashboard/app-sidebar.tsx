@@ -69,7 +69,11 @@ export function AppSidebar({ period, syncSource, lastSyncedAt }: AppSidebarProps
       <div className="border-t p-4 text-xs text-muted-foreground">
         <p className="font-medium text-foreground">{period}</p>
         <p className="mt-0.5">
-          {syncSource === "hubspot" ? "HubSpot live" : "Static fallback"}
+          {syncSource === "hubspot"
+            ? lastSyncedAt
+              ? "HubSpot live"
+              : "HubSpot snapshot"
+            : "Static fallback"}
           {lastSyncedAt && (
             <>
               <br />
