@@ -35,6 +35,12 @@ All future dashboard work: commit and push **here**, not in the parent `Mohsin` 
 5. Add environment variables from `.env.example` (at minimum `HUBSPOT_ACCESS_TOKEN`)
 6. Deploy — every push to `main` triggers a new deployment
 
+### Vercel (Hobby plan)
+
+Page loads use **bundled static data** (`src/data/*.json`) so the site stays under serverless time limits. HubSpot live sync is **manual only** on Vercel — use the **Sync** button (calls `POST /api/sync/hubspot`). Full ticket + notes sync can exceed Hobby timeouts; run heavy syncs locally and commit updated JSON, or upgrade Vercel for longer function duration.
+
+Required Vercel env vars: copy from `.env.example`. You do **not** need `HUBSPOT_ACCESS_TOKEN` for the dashboard to load — only for live sync from the UI.
+
 ## Stack
 
 - Next.js 15 (App Router)

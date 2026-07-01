@@ -32,10 +32,10 @@ function loadFromDisk(): Map<string, string[]> {
 }
 
 export function getTicketInsightNotesMap(): Map<string, string[]> {
-  const file = readNotesFile();
-  if (!runtimeMap || (file.syncedAt && file.syncedAt !== runtimeSyncedAt)) {
-    runtimeMap = loadFromDisk();
+  if (runtimeMap && runtimeSyncedAt !== null) {
+    return runtimeMap;
   }
+  runtimeMap = loadFromDisk();
   return runtimeMap;
 }
 

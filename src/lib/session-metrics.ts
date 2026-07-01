@@ -1,6 +1,7 @@
 import "server-only";
 import type { AnalyticsData } from "./analytics-data";
-import { computeQoLForClient } from "./qol-engine";
+import { computeQoLFromTicketStats } from "./qol-engine";
+import { buildTicketsByClientIndex, clientKey, ticketStatsFromList } from "./tickets-data";
 import type { ClientQoLListItem } from "./types/client-list";
 import type {
   ClientQoLProfile,
@@ -43,7 +44,7 @@ export function rebuildSessionMetrics(
   analytics: AnalyticsData,
   tickets: Ticket[]
 ): SessionDerived {
-  void tickets; // ticket index is built via tickets-data on read
+  const byClient = buildTicketsByClientIndex(tickets);
   const topMap = new Map(
     analytics.topClients.map((c) => [c.client, c.topServices])
   );
@@ -53,7 +54,9 @@ export function rebuildSessionMetrics(
   const profilesBySlug = new Map<string, ClientQoLProfile>();
 
   for (const c of analytics.clients) {
-    const qol = computeQoLForClient(c.client, c.tickets);
+    const clientTickets = byClient.get(clientKey(c.client)) ?? [];
+    const { categories, urgentCount } = ticketStatsFromList(clientTickets);
+    const qol = computeQoLFromTicketStats(c.tickets, categories, urgentCount);
     qolByClient.set(c.client, qol);
 
     const slug = slugify(c.client);

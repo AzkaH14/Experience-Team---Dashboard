@@ -10,11 +10,10 @@ export const dynamic = "force-dynamic";
 export default async function EngagementPage() {
   await ensureSession();
   if (isUnderutilisingSheetConfigured()) {
-    try {
-      await refreshUnderutilisingSheetCache();
-    } catch (e) {
+    const refresh = refreshUnderutilisingSheetCache().catch((e) => {
       console.warn("Underutilising sheet refresh failed:", e);
-    }
+    });
+    if (!process.env.VERCEL) await refresh;
   }
   const initial = getEngagementClientsPage("underutilising", "all", 1);
 

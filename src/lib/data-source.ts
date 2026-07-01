@@ -89,15 +89,37 @@ const store = globalStore.__mohsynStore;
 const staticTickets = ticketsJson as Ticket[];
 const staticAnalytics = analyticsJson as AnalyticsData;
 
+/** On Vercel, skip merging 5k+ ticket insight notes into every request (reports load notes separately). */
+function shouldMergeTicketInsightNotes(): boolean {
+  if (process.env.MOHSYN_MERGE_TICKET_NOTES === "true") return true;
+  if (process.env.MOHSYN_MERGE_TICKET_NOTES === "false") return false;
+  return !process.env.VERCEL;
+}
+
+let mergedTicketsCache: { source: Ticket[]; merged: Ticket[] } | null = null;
+
+function invalidateMergedTicketsCache(): void {
+  mergedTicketsCache = null;
+}
+
 function hasLiveCache(): boolean {
   return Boolean(store.cache && isHubSpotConfigured());
 }
 
 function cachedTickets(): Ticket[] {
   const raw = store.cache ? store.cache.tickets : staticTickets;
-  return mergeInsightNotesOntoTickets(
-    normalizeTicketsByRegistry(filterExcludedTickets(raw))
-  );
+  const filtered = filterExcludedTickets(raw);
+  if (mergedTicketsCache?.source === filtered) {
+    return mergedTicketsCache.merged;
+  }
+
+  let merged = normalizeTicketsByRegistry(filtered);
+  if (shouldMergeTicketInsightNotes()) {
+    merged = mergeInsightNotesOntoTickets(merged);
+  }
+
+  mergedTicketsCache = { source: filtered, merged };
+  return merged;
 }
 
 function cachedAnalytics(): AnalyticsData {
@@ -118,7 +140,8 @@ function ensureDerived(state: CacheState): void {
   if (!getSessionDerived()) {
     invalidateTicketIndex();
     invalidateTicketsQueryCache();
-    rebuildSessionMetrics(filterAnalyticsData(state.analytics), filterExcludedTickets(state.tickets));
+    const tickets = normalizeTicketsByRegistry(filterExcludedTickets(state.tickets));
+    rebuildSessionMetrics(filterAnalyticsData(state.analytics), tickets);
   }
 }
 
@@ -146,6 +169,14 @@ export async function warmSession(
   options: WarmSessionOptions = {}
 ): Promise<DataSyncMeta> {
   const force = options.force ?? false;
+
+  // Serverless: never pull thousands of HubSpot tickets during a page render.
+  // Use bundled static JSON; manual sync via POST /api/sync/hubspot only.
+  if (process.env.VERCEL && !force) {
+    const state = getStaticFallback();
+    ensureDerived(state);
+    return getDataSyncMeta();
+  }
 
   if (!isHubSpotConfigured()) {
     const state = getStaticFallback();
@@ -227,6 +258,7 @@ export async function warmSession(
       };
       store.lastError = null;
       clearSessionDerived();
+      invalidateMergedTicketsCache();
       invalidateMergedClientProfilesCache();
       invalidateReconcileCache();
       invalidateDashboardSnapshotCache();

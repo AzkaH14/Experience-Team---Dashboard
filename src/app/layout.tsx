@@ -13,7 +13,6 @@ export const metadata: Metadata = {
 };
 
 export const dynamic = "force-dynamic";
-export const maxDuration = 120;
 
 export default async function RootLayout({
   children,

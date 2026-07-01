@@ -127,11 +127,11 @@ function buildUrgentFlags(
   return flags;
 }
 
-export function computeQoLForClient(client: string, ticketCount: number): QoLScore {
-  const cached = getSessionDerived()?.qolByClient.get(client);
-  if (cached) return cached;
-
-  const { categories, urgentCount } = getClientTicketStats(client);
+export function computeQoLFromTicketStats(
+  ticketCount: number,
+  categories: Record<string, number>,
+  urgentCount: number
+): QoLScore {
   const total = ticketCount;
   const dimensions = computeDimensions(categories, total, urgentCount);
 
@@ -166,6 +166,14 @@ export function computeQoLForClient(client: string, ticketCount: number): QoLSco
     urgentFlags,
     prediction: { nextMonthTickets, riskLevel, narrative },
   };
+}
+
+export function computeQoLForClient(client: string, ticketCount: number): QoLScore {
+  const cached = getSessionDerived()?.qolByClient.get(client);
+  if (cached) return cached;
+
+  const { categories, urgentCount } = getClientTicketStats(client);
+  return computeQoLFromTicketStats(ticketCount, categories, urgentCount);
 }
 
 export function getQoLDistribution(): QoLDistributionBucket[] {
