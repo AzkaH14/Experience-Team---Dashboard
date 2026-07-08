@@ -7,6 +7,7 @@ import {
 } from "../client-registry/name-match";
 import { getRegistryVersion, getSacredRegistry } from "../client-registry/store";
 import type { ClientRegistryRecord } from "../types/client-registry";
+import type { Ticket } from "../types/ticket";
 
 interface RegistryClientIndex {
   version: string;
@@ -73,6 +74,18 @@ export function resolveRegistryIdForClient(hubspotName: string): string | null {
 
   const match = matchRegistryRecord(hubspotName, index.registry);
   return match?.id ?? null;
+}
+
+/** Match benefactor on ticket.client; fall back to ticket title when client is blank */
+export function resolveRegistryIdForTicket(ticket: Ticket): string | null {
+  const client = ticket.client?.trim();
+  if (client) {
+    const id = resolveRegistryIdForClient(client);
+    if (id) return id;
+  }
+  const title = ticket.name?.trim();
+  if (title) return resolveRegistryIdForClient(title);
+  return null;
 }
 
 export function invalidateRegistryClientIndex(): void {

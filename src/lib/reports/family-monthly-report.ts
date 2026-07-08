@@ -1,10 +1,9 @@
 import "server-only";
-import { namesMatch } from "../client-registry/name-match";
 import { getSacredRegistry } from "../client-registry/store";
 import { canonicalRegistryId } from "../client-registry/registry-id-aliases";
 import type { ClientRegistryRecord } from "../types/client-registry";
 import type { Ticket } from "../types/ticket";
-import { parseBeneficiaryNames, ticketMentionsPerson } from "./tickets-for-client";
+import { parseBeneficiaryNames, ticketMatchesBeneficiaryFocus, ticketMentionsPerson } from "./tickets-for-client";
 import { getReportTicketIndex } from "./ticket-index";
 import type {
   FamilyMonthlyReport,
@@ -208,11 +207,9 @@ export function buildFamilyReport(
   const focus = beneficiaryFocus?.trim() || null;
 
   const tickets =
-    focus && beneficiaries.some((b) => namesMatch(b, focus))
-      ? familyTickets.filter((t) => ticketMentionsPerson(t, focus))
-      : focus
-        ? familyTickets.filter((t) => ticketMentionsPerson(t, focus))
-        : familyTickets;
+    focus
+      ? familyTickets.filter((t) => ticketMatchesBeneficiaryFocus(t, focus, beneficiaries, record))
+      : familyTickets;
 
   let displayTickets = tickets;
   let coverageNote = COVERAGE_NOTE;

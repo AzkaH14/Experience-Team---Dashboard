@@ -45,7 +45,7 @@
         "TarimWasim",
         "Faisal Wasim"
       ],
-      "beneficiary": "Cdre. Wasim Ahmad / Shahnaz Wasim",
+      "beneficiary": "Cdre. Wasim Ahmad / Shahnaz Wasim (Shehnaz)",
       "city": "Islamabad"
     },
     "Tarim/ Faisal (POC)": {
@@ -57,7 +57,7 @@
         "TarimWasim",
         "Faisal Wasim"
       ],
-      "beneficiary": "Cdre. Wasim Ahmad / Shahnaz Wasim",
+      "beneficiary": "Cdre. Wasim Ahmad / Shahnaz Wasim (Shehnaz)",
       "city": "Islamabad"
     },
     "Soban Jalil": {
@@ -322,6 +322,17 @@
       "status": "cancelled",
       "aliases": [
         "SyedFaraz Ali"
+      ]
+    },
+    {
+      "id": "romaisa",
+      "benefactor": "Romaisa",
+      "beneficiary": "TBC",
+      "city": "Lahore",
+      "signupDate": "2026-07-01",
+      "status": "active",
+      "aliases": [
+        "Romaisa"
       ]
     }
   ]

@@ -5,7 +5,7 @@ import type { Ticket } from "../types/ticket";
 import { ticketMonthKey } from "./family-monthly-report";
 import {
   invalidateRegistryClientIndex,
-  resolveRegistryIdForClient,
+  resolveRegistryIdForTicket,
 } from "./registry-client-index";
 
 interface ReportTicketIndex {
@@ -41,7 +41,7 @@ export function getReportTicketIndex(): ReportTicketIndex {
   }
 
   for (const ticket of tickets) {
-    const registryId = resolveRegistryIdForClient(ticket.client);
+    const registryId = resolveRegistryIdForTicket(ticket);
     if (!registryId) continue;
 
     byRegistryId.get(registryId)!.push(ticket);

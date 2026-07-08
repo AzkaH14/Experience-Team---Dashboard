@@ -2,7 +2,7 @@ import "server-only";
 import { createSign } from "crypto";
 import { readFileSync } from "fs";
 
-const SHEETS_API = "https://sheets.googleapis.com/v4/spreadsheets";
+export const SHEETS_API = "https://sheets.googleapis.com/v4/spreadsheets";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 
 export const DEFAULT_SACRED_SHEET_ID = "1pTj0G-cXt30Vx2A_qiLwIA9M2rQ4tqZPe60AGnUwcis";
@@ -12,22 +12,36 @@ export const DEFAULT_UNDERUTILISING_SHEET_GID = 1728088364;
 export const DEFAULT_UNDERUTILISING_SHEET_PUBLISH_CSV_URL =
   "https://docs.google.com/spreadsheets/d/e/2PACX-1vQycuglKCuM7kowqEJffiFr9WqcuyqCxh98RK8l48yUoAtLMBcRaSKe1p_TKBTHnKIgo2PbVhcRu_ve/pub?gid=1728088364&single=true&output=csv";
 
-interface ServiceAccount {
+export interface ServiceAccount {
   client_email: string;
   private_key: string;
 }
+
+const READONLY_SCOPE = "https://www.googleapis.com/auth/spreadsheets.readonly";
+export const SHEETS_RW_SCOPE = "https://www.googleapis.com/auth/spreadsheets";
 
 function base64url(input: string | Buffer): string {
   return Buffer.from(input).toString("base64url");
 }
 
-async function getServiceAccountToken(sa: ServiceAccount): Promise<string> {
+// Cache access tokens per scope until shortly before they expire.
+const tokenCache = new Map<string, { token: string; expiresAt: number }>();
+
+export async function getServiceAccountToken(
+  sa: ServiceAccount,
+  scope: string = READONLY_SCOPE
+): Promise<string> {
+  const cached = tokenCache.get(scope);
+  if (cached && cached.expiresAt > Date.now() + 60_000) {
+    return cached.token;
+  }
+
   const header = base64url(JSON.stringify({ alg: "RS256", typ: "JWT" }));
   const now = Math.floor(Date.now() / 1000);
   const payload = base64url(
     JSON.stringify({
       iss: sa.client_email,
-      scope: "https://www.googleapis.com/auth/spreadsheets.readonly",
+      scope,
       aud: TOKEN_URL,
       iat: now,
       exp: now + 3600,
@@ -53,12 +67,16 @@ async function getServiceAccountToken(sa: ServiceAccount): Promise<string> {
     throw new Error(`Google auth failed: ${res.status} ${err}`);
   }
 
-  const data = (await res.json()) as { access_token?: string };
+  const data = (await res.json()) as { access_token?: string; expires_in?: number };
   if (!data.access_token) throw new Error("Google auth: no access_token");
+  tokenCache.set(scope, {
+    token: data.access_token,
+    expiresAt: Date.now() + (data.expires_in ?? 3600) * 1000,
+  });
   return data.access_token;
 }
 
-function loadServiceAccount(): ServiceAccount | null {
+export function loadServiceAccount(): ServiceAccount | null {
   const inline = process.env.GOOGLE_SERVICE_ACCOUNT_JSON?.trim();
   if (inline) {
     try {

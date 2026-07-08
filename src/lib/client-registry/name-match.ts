@@ -33,8 +33,8 @@ export function compactRegistryName(name: string): string {
 }
 
 export function namesMatch(a: string, b: string): boolean {
-  const na = normalizeRegistryName(a);
-  const nb = normalizeRegistryName(b);
+  const na = normalizeBeneficiarySpelling(a);
+  const nb = normalizeBeneficiarySpelling(b);
   if (!na || !nb) return false;
   if (na === nb) return true;
   if (na.includes(nb) || nb.includes(na)) return true;
@@ -50,6 +50,30 @@ export function namesMatch(a: string, b: string): boolean {
   }
   const minSize = Math.min(ta.size, tb.size);
   return overlap >= Math.max(2, minSize - 1);
+}
+
+/** HubSpot vs sacred-registry spelling drift (e.g. Shahnaz / Shehnaz) */
+function normalizeBeneficiarySpelling(name: string): string {
+  return normalizeRegistryName(name)
+    .replace(/\bshahnaz\b/g, "shehnaz")
+    .replace(/\bshehnaz\b/g, "shehnaz");
+}
+
+export function expandBeneficiaryNameVariants(name: string): string[] {
+  const base = name.trim();
+  if (!base) return [];
+  const variants = new Set<string>([base]);
+  const norm = normalizeBeneficiarySpelling(base);
+  variants.add(norm);
+  if (/shahnaz|shehnaz/i.test(base)) {
+    variants.add(base.replace(/shahnaz/gi, "Shehnaz"));
+    variants.add(base.replace(/shehnaz/gi, "Shahnaz"));
+    variants.add("Ms Shehnaz");
+    variants.add("Ms Shahnaz");
+    variants.add("Shehnaz Wasim");
+    variants.add("Shahnaz Wasim");
+  }
+  return [...variants];
 }
 
 export function slugFromBenefactor(name: string): string {

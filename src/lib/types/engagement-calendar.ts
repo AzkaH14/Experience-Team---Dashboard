@@ -1,0 +1,108 @@
+export type EngagementEventType =
+  | "doctor_call"
+  | "checkin_call"
+  | "visit"
+  | "outing"
+  | "other";
+
+export type EngagementEventStatus =
+  | "planned"
+  | "completed"
+  | "rescheduled"
+  | "cancelled";
+
+export const ENGAGEMENT_EVENT_TYPE_LABELS: Record<EngagementEventType, string> = {
+  doctor_call: "Doctor call check-in",
+  checkin_call: "Regular call check-in",
+  visit: "Visit check-in",
+  outing: "Outing",
+  other: "Other",
+};
+
+export const ENGAGEMENT_EVENT_STATUS_LABELS: Record<EngagementEventStatus, string> = {
+  planned: "Planned",
+  completed: "Completed",
+  rescheduled: "Rescheduled",
+  cancelled: "Cancelled",
+};
+
+/** A scheduled or logged coordinator touchpoint with a client */
+export interface EngagementEvent {
+  id: string;
+  registryId: string;
+  clientLabel: string;
+  city: string;
+  /** Team lead responsible (Laiba / Seemab / Labeba) */
+  lead: string;
+  type: EngagementEventType;
+  /** Optional free-text detail of the visit/call */
+  title: string;
+  notes: string;
+  /** Scheduled date, YYYY-MM-DD */
+  date: string;
+  /** Optional time of day, HH:MM (24h) */
+  time: string | null;
+  status: EngagementEventStatus;
+  /** Original date if this event has been rescheduled */
+  rescheduledFrom: string | null;
+  createdBy: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface EngagementEventInput {
+  registryId: string;
+  type: EngagementEventType;
+  title?: string;
+  notes?: string;
+  date: string;
+  time?: string | null;
+  status?: EngagementEventStatus;
+  createdBy?: string;
+}
+
+/** A client row in the calendar's coverage view */
+export interface CalendarClientRow {
+  registryId: string;
+  label: string;
+  beneficiary: string;
+  city: string;
+  lead: string;
+  status: string;
+  /** ISO date of most recent touch (HubSpot ticket or logged event), or null */
+  lastTouch: string | null;
+  lastTouchSource: "ticket" | "engagement" | null;
+  daysSinceTouch: number | null;
+  touchedThisMonth: boolean;
+  openTicketCount: number;
+  /** Events for the currently selected week */
+  weekEvents: EngagementEvent[];
+}
+
+export interface CalendarCitySummary {
+  city: string;
+  lead: string;
+  totalClients: number;
+  touchedThisMonth: number;
+  untouchedThisMonth: number;
+  clientsWithOpenTickets: number;
+}
+
+export interface EngagementCalendarData {
+  city: string;
+  weekStart: string;
+  weekEnd: string;
+  monthLabel: string;
+  /** "sheet" = durable Google Sheet; "memory" = ephemeral local/in-memory store */
+  storageMode: "sheet" | "memory";
+  cities: CalendarCitySummary[];
+  clients: CalendarClientRow[];
+  weekEvents: EngagementEvent[];
+  summary: {
+    interactionsYesterday: number;
+    eventsYesterday: number;
+    ticketsYesterday: number;
+    totalOpenTickets: number;
+    totalClients: number;
+  };
+}
