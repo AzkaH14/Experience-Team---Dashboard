@@ -1,10 +1,8 @@
 import "server-only";
 import { getSacredRegistry } from "../client-registry/store";
-import { getLiveTickets } from "../data-source";
-import { resolveRegistryIdForClient } from "../reports/registry-client-index";
 import { parseTicketDate } from "../reports/ticket-match";
 import { isTicketOpen } from "../ticket-queue-intelligence";
-import { buildLastTicketByRegistryId } from "./last-activity";
+import { getReportTicketIndex } from "../reports/ticket-index";
 import { getAllEvents, getCalendarStorageMode } from "./calendar-store";
 import { CITY_LEADS, ENGAGEMENT_CITIES, getCityLead } from "./team";
 import type {
@@ -67,26 +65,43 @@ function aggregateTickets(now: Date): TicketAggregates {
   const yesterdayKey = toDateKey(new Date(now.getTime() - MS_PER_DAY));
   let ticketsYesterday = 0;
 
-  for (const ticket of getLiveTickets()) {
-    const registryId = resolveRegistryIdForClient(ticket.client);
+  const index = getReportTicketIndex();
+  for (const [registryId, tickets] of index.byRegistryId) {
+    for (const ticket of tickets) {
+      if (isTicketOpen(ticket)) {
+        openByRegistry.set(registryId, (openByRegistry.get(registryId) ?? 0) + 1);
+      }
 
-    if (registryId && isTicketOpen(ticket)) {
-      openByRegistry.set(registryId, (openByRegistry.get(registryId) ?? 0) + 1);
-    }
+      const created = parseTicketDate(ticket.created);
+      const closed = parseTicketDate(ticket.closed);
+      const activityDate =
+        closed && created && closed > created ? closed : created ?? closed;
 
-    const created = parseTicketDate(ticket.created);
-    const closed = parseTicketDate(ticket.closed);
-    const activityDate = closed && closed > (created ?? closed) ? closed : created;
-
-    if (registryId && activityDate && toDateKey(activityDate).slice(0, 7) === thisMonth) {
-      ticketThisMonthByRegistry.add(registryId);
-    }
-    if (created && toDateKey(created) === yesterdayKey) {
-      ticketsYesterday++;
+      if (activityDate && toDateKey(activityDate).slice(0, 7) === thisMonth) {
+        ticketThisMonthByRegistry.add(registryId);
+      }
+      if (created && toDateKey(created) === yesterdayKey) {
+        ticketsYesterday++;
+      }
     }
   }
 
   return { openByRegistry, ticketThisMonthByRegistry, ticketsYesterday };
+}
+
+/** Latest HubSpot ticket date per family (uses pre-built ticket index). */
+function buildLastTicketByRegistryId(): Map<string, Date> {
+  const map = new Map<string, Date>();
+  const index = getReportTicketIndex();
+  for (const [registryId, tickets] of index.byRegistryId) {
+    for (const ticket of tickets) {
+      const d = parseTicketDate(ticket.closed) ?? parseTicketDate(ticket.created);
+      if (!d) continue;
+      const prev = map.get(registryId);
+      if (!prev || d > prev) map.set(registryId, d);
+    }
+  }
+  return map;
 }
 
 /** Latest engagement event date per registry (excluding cancelled). */

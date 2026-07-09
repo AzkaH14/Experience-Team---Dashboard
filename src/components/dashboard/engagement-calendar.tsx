@@ -112,8 +112,8 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
     }
   }, []);
 
-  const fetchData = useCallback(async () => {
-    setLoading(true);
+  const fetchData = useCallback(async (opts?: { silent?: boolean }) => {
+    if (!opts?.silent) setLoading(true);
     try {
       const params = new URLSearchParams({ city, week });
       const res = await fetch(`/api/engagement-calendar?${params}`);
@@ -122,7 +122,7 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
     } catch {
       // keep last good data
     } finally {
-      setLoading(false);
+      if (!opts?.silent) setLoading(false);
     }
   }, [city, week]);
 
@@ -212,7 +212,7 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
         throw new Error(body.error ?? "Could not save");
       }
       setForm(null);
-      await fetchData();
+      void fetchData({ silent: true });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not save");
     } finally {
@@ -226,7 +226,7 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: event.id, status }),
     });
-    await fetchData();
+    void fetchData({ silent: true });
   }
 
   async function removeEvent(event: EngagementEvent) {
@@ -237,7 +237,7 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
       method: "DELETE",
     });
     if (form?.id === event.id) setForm(null);
-    await fetchData();
+    void fetchData({ silent: true });
   }
 
   const weekDays = useMemo(

@@ -34,7 +34,7 @@ const COLUMNS = [
 ] as const;
 
 const LAST_COL = "O"; // 15 columns -> A..O
-const READ_CACHE_TTL_MS = 15_000;
+const READ_CACHE_TTL_MS = 120_000;
 
 function getSheetId(): string {
   return process.env.ENGAGEMENT_CALENDAR_SHEET_ID?.trim() ?? "";

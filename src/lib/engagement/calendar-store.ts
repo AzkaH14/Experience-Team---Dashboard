@@ -24,6 +24,9 @@ interface CalendarFile {
 
 export type CalendarStorageMode = "sheet" | "memory";
 
+/** How long we reuse sheet events in memory before re-fetching Google (ms). */
+const SHEET_EVENTS_TTL_MS = 120_000;
+
 export function getCalendarStorageMode(): CalendarStorageMode {
   return isCalendarSheetConfigured() ? "sheet" : "memory";
 }
@@ -33,9 +36,9 @@ const CALENDAR_JSON_PATH = path.join(
   "src/data/engagement-calendar.json"
 );
 
-// Persist across HMR / route invocations within a single server instance.
 const globalStore = globalThis as unknown as {
   __mohsynCalendarEvents?: EngagementEvent[];
+  __mohsynSheetEventsCache?: { events: EngagementEvent[]; loadedAt: number };
 };
 
 function loadLocalEvents(): EngagementEvent[] {
@@ -46,7 +49,6 @@ function loadLocalEvents(): EngagementEvent[] {
   return globalStore.__mohsynCalendarEvents;
 }
 
-/** Best-effort disk persistence — silently no-ops on read-only hosts (Vercel). */
 function persistLocal(events: EngagementEvent[]): void {
   const payload: CalendarFile = {
     version: (calendarJson as CalendarFile).version ?? 1,
@@ -64,7 +66,6 @@ function makeId(): string {
   return `evt_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
 }
 
-/** Build a full event record from raw input (shared by all backends). */
 function buildEvent(input: EngagementEventInput): EngagementEvent {
   const record = getSacredRegistry().find((r) => r.id === input.registryId);
   if (!record) throw new Error(`Unknown client: ${input.registryId}`);
@@ -130,11 +131,28 @@ function sortEvents(events: EngagementEvent[]): EngagementEvent[] {
   });
 }
 
-// ---- Public async API (Sheets when configured, else in-memory/JSON) ----
+function setSheetEventsCache(events: EngagementEvent[]): EngagementEvent[] {
+  const sorted = sortEvents(events);
+  globalStore.__mohsynSheetEventsCache = { events: sorted, loadedAt: Date.now() };
+  return sorted;
+}
+
+function invalidateSheetEventsCache(): void {
+  globalStore.__mohsynSheetEventsCache = undefined;
+}
+
+/** Sheet events: memory cache first, Google fetch only when stale. */
+async function loadSheetEvents(force = false): Promise<EngagementEvent[]> {
+  const cache = globalStore.__mohsynSheetEventsCache;
+  if (!force && cache && Date.now() - cache.loadedAt < SHEET_EVENTS_TTL_MS) {
+    return cache.events;
+  }
+  return setSheetEventsCache(await listSheetEvents());
+}
 
 export async function getAllEvents(): Promise<EngagementEvent[]> {
   if (isCalendarSheetConfigured()) {
-    return sortEvents(await listSheetEvents());
+    return loadSheetEvents();
   }
   return sortEvents(loadLocalEvents());
 }
@@ -143,6 +161,8 @@ export async function addEvent(input: EngagementEventInput): Promise<EngagementE
   const event = buildEvent(input);
   if (isCalendarSheetConfigured()) {
     await appendSheetEvent(event);
+    const cached = globalStore.__mohsynSheetEventsCache?.events ?? (await loadSheetEvents());
+    setSheetEventsCache([...cached, event]);
     return event;
   }
   const events = loadLocalEvents();
@@ -156,12 +176,14 @@ export async function updateEvent(
   patch: EngagementEventPatch
 ): Promise<EngagementEvent | null> {
   if (isCalendarSheetConfigured()) {
-    const all = await listSheetEvents();
+    const all = await loadSheetEvents();
     const existing = all.find((e) => e.id === id);
     if (!existing) return null;
     const updated = applyPatch(existing, patch);
     const ok = await updateSheetEvent(updated);
-    return ok ? updated : null;
+    if (!ok) return null;
+    setSheetEventsCache(all.map((e) => (e.id === id ? updated : e)));
+    return updated;
   }
 
   const events = loadLocalEvents();
@@ -175,7 +197,15 @@ export async function updateEvent(
 
 export async function deleteEvent(id: string): Promise<boolean> {
   if (isCalendarSheetConfigured()) {
-    return deleteSheetEvent(id);
+    const removed = await deleteSheetEvent(id);
+    if (!removed) return false;
+    const all = globalStore.__mohsynSheetEventsCache?.events;
+    if (all) {
+      setSheetEventsCache(all.filter((e) => e.id !== id));
+    } else {
+      invalidateSheetEventsCache();
+    }
+    return true;
   }
   const events = loadLocalEvents();
   const idx = events.findIndex((e) => e.id === id);
