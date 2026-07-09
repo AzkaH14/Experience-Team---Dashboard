@@ -255,7 +255,7 @@ const CLIENTS = [
   { benefactor: "Uzma Lakhani", beneficiary: "Zakaria Lakhani / Maimoona Lakhani", city: "Karachi", signupDate: "2026-01-15" },
   { benefactor: "Sharmeen Suri", beneficiary: "Musheer Ahmad Suri / Shahida Suri", city: "Karachi", signupDate: "2026-01-22" },
   { benefactor: "Irfan Haqqi", beneficiary: "Tanzim Ul Haq Haqqi / Yasmin Haqqi", city: "Karachi", signupDate: "2026-01-23" },
-  { benefactor: "Aleya Salam", beneficiary: "Salam Khan / Farhat Salam", city: "Karachi", signupDate: "2026-02-16" },
+  { benefactor: "Aleya Salam", beneficiary: "Muhammad Salam / Farhat Salam", city: "Karachi", signupDate: "2026-02-16" },
   { benefactor: "Madiha Ahsan", beneficiary: "Ghazala Siddiqi", city: "Karachi", signupDate: "2026-02-18" },
   {
     benefactor: "Umair Y Khan",

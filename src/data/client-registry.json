@@ -124,7 +124,7 @@
     },
     {
       "benefactor": "Ali Asghar Moiz",
-      "beneficiary": "TBC",
+      "beneficiary": "Farzana Salehboy",
       "city": "Karachi",
       "signupDate": "2026-06-15",
       "serviceTier": "premium",
@@ -282,7 +282,7 @@
     },
     {
       "benefactor": "Ayesha Faheem",
-      "beneficiary": "TBC",
+      "beneficiary": "Abdul Aziz / Khadija Aziz",
       "city": "Karachi",
       "signupDate": "2026-06-03",
       "serviceTier": "premium",
@@ -531,7 +531,7 @@
       "city": "Karachi",
       "signupDate": "2026-05-21",
       "serviceTier": "premium",
-      "status": "active",
+      "status": "cancelled",
       "country": null,
       "linkedin": null,
       "biraUrl": null,
@@ -605,7 +605,7 @@
     },
     {
       "benefactor": "Irfan Haqqi",
-      "beneficiary": "Tanzim Ul Haq Haqqi / Yasmin Haqqi / Farhat Salam",
+      "beneficiary": "Tanzim Ul Haq Haqqi / Yasmin Haqqi",
       "city": "Karachi",
       "signupDate": "2026-01-23",
       "serviceTier": "premium",
@@ -930,7 +930,7 @@
     },
     {
       "benefactor": "Naila Makhdumi",
-      "beneficiary": "TBC",
+      "beneficiary": "Parveen Makhdumi",
       "city": "Karachi",
       "signupDate": "2026-06-21",
       "serviceTier": "premium",
@@ -992,7 +992,7 @@
     },
     {
       "benefactor": "Noor Noman",
-      "beneficiary": "TBC",
+      "beneficiary": "Akbar Noman",
       "city": "Karachi",
       "signupDate": null,
       "serviceTier": "premium",
@@ -1239,7 +1239,7 @@
     },
     {
       "benefactor": "Sardar Shahmir Ali",
-      "beneficiary": "Sardar Abdul Qayyum / Rukhsana Shah",
+      "beneficiary": "Sardar Abdul Qayyum / Rukhsana Shah / Nabigha Qayyum",
       "city": "Karachi",
       "signupDate": "2026-05-01",
       "serviceTier": "premium",
@@ -1650,7 +1650,7 @@
     },
     {
       "benefactor": "Uzma Lakhani",
-      "beneficiary": "Zakaria Lakhani / Maimoona Lakhani / Nasreen Lakhani",
+      "beneficiary": "Zakaria Lakhani / Maimoona Lakhani",
       "city": "Karachi",
       "signupDate": "2026-01-15",
       "serviceTier": "premium",

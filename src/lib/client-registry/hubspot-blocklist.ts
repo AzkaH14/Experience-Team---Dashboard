@@ -4,7 +4,7 @@ import type { AnalyticsData } from "../analytics-data";
 import type { Ticket } from "../types/ticket";
 
 /** Bump when blocklist changes — invalidates HubSpot session cache */
-export const REGISTRY_BLOCKLIST_VERSION = 8;
+export const REGISTRY_BLOCKLIST_VERSION = 9;
 
 const EXCLUDED_EXACT_LABELS = new Set(
   (excludedContactsJson.exactLabels ?? []).map((label) => label.trim().toLowerCase())
@@ -58,7 +58,7 @@ const REMOVED_CLIENT_PHRASES = [
   "labeba saya",
   "mohsyn official",
   "city owner",
-  "aleyasalam",
+  // aleyasalam removed — blocks legitimate client Aleya Salam (emails still excluded below)
 ].map((n) => normalizeRegistryName(n));
 
 const REMOVED_HUBSPOT_KEYS = new Set(

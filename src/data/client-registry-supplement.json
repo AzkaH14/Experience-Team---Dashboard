@@ -250,7 +250,11 @@
       "aliases": [
         "Harris Matin",
         "HarrisMatin"
-      ]
+      ],
+      "status": "cancelled"
+    },
+    "Harris Matin": {
+      "status": "cancelled"
     },
     "Faheem Yousaf": {
       "aliases": [
@@ -261,14 +265,6 @@
     "Natasha Kazmi": {
       "aliases": [
         "NatashaKazmi"
-      ]
-    },
-    "Noor Noman": {
-      "aliases": [
-        "Natasha Noman",
-        "NatashaNoman",
-        "Noor (Natasha) Noman",
-        "Mohsyn X Noor Noman"
       ]
     },
     "Ensherah Khan": {
@@ -302,6 +298,9 @@
         "Muhammad Ahsan"
       ]
     },
+    "Irfan Haqqi": {
+      "beneficiary": "Tanzim Ul Haq Haqqi / Yasmin Haqqi"
+    },
     "Khurram Zia": {
       "aliases": [
         "Kiran Fatima",
@@ -313,17 +312,39 @@
         "Lahore"
       ]
     },
+    "Ayesha Faheem": {
+      "beneficiary": "Abdul Aziz / Khadija Aziz"
+    },
+    "Naila Makhdumi": {
+      "beneficiary": "Parveen Makhdumi"
+    },
     "Ali Asghar Moiz": {
+      "beneficiary": "Farzana Salehboy",
       "aliases": [
         "AliAsghar Moiz"
       ]
+    },
+    "Noor Noman": {
+      "beneficiary": "Akbar Noman",
+      "aliases": [
+        "Natasha Noman",
+        "NatashaNoman",
+        "Noor (Natasha) Noman",
+        "Mohsyn X Noor Noman"
+      ]
+    },
+    "Sardar Shahmir Ali": {
+      "beneficiary": "Sardar Abdul Qayyum / Rukhsana Shah / Nabigha Qayyum"
+    },
+    "Uzma Lakhani": {
+      "beneficiary": "Zakaria Lakhani / Maimoona Lakhani"
     }
   },
   "additionalClients": [
     {
       "id": "aleya-salam",
       "benefactor": "Aleya Salam",
-      "beneficiary": "Salam Khan / Farhat Salam",
+      "beneficiary": "Muhammad Salam / Farhat Salam",
       "city": "Karachi",
       "signupDate": "2026-02-16",
       "status": "active",
