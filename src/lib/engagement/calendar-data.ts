@@ -4,6 +4,7 @@ import { parseTicketDate } from "../reports/ticket-match";
 import { isTicketOpen } from "../ticket-queue-intelligence";
 import { getReportTicketIndex } from "../reports/ticket-index";
 import { getAllEvents, getCalendarStorageMode } from "./calendar-store";
+import { isHubSpotTicketCreateEnabled } from "../integrations/hubspot-ticket-create";
 import { CITY_LEADS, ENGAGEMENT_CITIES, getCityLead } from "./team";
 import type {
   CalendarCitySummary,
@@ -270,6 +271,8 @@ export async function getEngagementCalendarData(
     clients,
     weekEvents,
     storageMode: getCalendarStorageMode(),
+    hubspotAutoCreate: isHubSpotTicketCreateEnabled(),
+    hubSpotPortalId: process.env.HUBSPOT_PORTAL_ID?.trim() || null,
     summary: {
       interactionsYesterday: eventsYesterday + ticketsYesterday,
       eventsYesterday,

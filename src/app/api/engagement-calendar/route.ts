@@ -89,6 +89,12 @@ export async function POST(request: NextRequest) {
         ? (body.status as EngagementEventStatus)
         : undefined,
       createdBy: typeof body.createdBy === "string" ? body.createdBy : undefined,
+      assignedDoctor:
+        body.assignedDoctor === null
+          ? null
+          : typeof body.assignedDoctor === "string"
+            ? body.assignedDoctor
+            : undefined,
     });
     return NextResponse.json({ ok: true, event }, { status: 201 });
   } catch (e) {
@@ -129,6 +135,12 @@ export async function PATCH(request: NextRequest) {
     date: typeof body.date === "string" ? body.date : undefined,
     time: body.time === null ? null : typeof body.time === "string" ? body.time : undefined,
     status: body.status as EngagementEventStatus | undefined,
+    assignedDoctor:
+      body.assignedDoctor === null
+        ? null
+        : typeof body.assignedDoctor === "string"
+          ? body.assignedDoctor
+          : undefined,
   });
 
   if (!updated) {

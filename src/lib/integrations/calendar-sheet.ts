@@ -28,12 +28,14 @@ const COLUMNS = [
   "time",
   "status",
   "rescheduledFrom",
+  "assignedDoctor",
+  "hubspotTicketId",
   "createdBy",
   "createdAt",
   "updatedAt",
 ] as const;
 
-const LAST_COL = "O"; // 15 columns -> A..O
+const LAST_COL = "Q"; // 17 columns -> A..Q
 const READ_CACHE_TTL_MS = 120_000;
 
 function getSheetId(): string {
@@ -72,6 +74,8 @@ function rowToEvent(row: string[]): EngagementEvent | null {
     time,
     status,
     rescheduledFrom,
+    assignedDoctor,
+    hubspotTicketId,
     createdBy,
     createdAt,
     updatedAt,
@@ -90,6 +94,8 @@ function rowToEvent(row: string[]): EngagementEvent | null {
     time: time ? time : null,
     status: (status || "planned") as EngagementEvent["status"],
     rescheduledFrom: rescheduledFrom ? rescheduledFrom : null,
+    assignedDoctor: assignedDoctor?.trim() ? assignedDoctor.trim() : null,
+    hubspotTicketId: hubspotTicketId?.trim() ? hubspotTicketId.trim() : null,
     createdBy: createdBy ?? "",
     createdAt: createdAt ?? "",
     updatedAt: updatedAt ?? "",
@@ -110,6 +116,8 @@ function eventToRow(e: EngagementEvent): string[] {
     e.time ?? "",
     e.status,
     e.rescheduledFrom ?? "",
+    e.assignedDoctor ?? "",
+    e.hubspotTicketId ?? "",
     e.createdBy,
     e.createdAt,
     e.updatedAt,

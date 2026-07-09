@@ -15,6 +15,11 @@ import {
   listSheetEvents,
   updateSheetEvent,
 } from "../integrations/calendar-sheet";
+import {
+  createHubSpotTicketFromEngagementEvent,
+  updateHubSpotTicketFromEngagementEvent,
+} from "../integrations/hubspot-ticket-create";
+import { defaultDoctorForCity } from "./doctors";
 
 interface CalendarFile {
   version: number;
@@ -84,6 +89,10 @@ function buildEvent(input: EngagementEventInput): EngagementEvent {
     time: input.time?.trim() ? input.time.trim() : null,
     status: input.status ?? "planned",
     rescheduledFrom: null,
+    assignedDoctor:
+      input.assignedDoctor?.trim() ||
+      (input.type === "doctor_call" ? defaultDoctorForCity(record.city) : null),
+    hubspotTicketId: null,
     createdBy: input.createdBy?.trim() || getCityLead(record.city),
     createdAt: now,
     updatedAt: now,
@@ -97,6 +106,7 @@ export interface EngagementEventPatch {
   date?: string;
   time?: string | null;
   status?: EngagementEvent["status"];
+  assignedDoctor?: string | null;
 }
 
 function applyPatch(existing: EngagementEvent, patch: EngagementEventPatch): EngagementEvent {
@@ -119,6 +129,12 @@ function applyPatch(existing: EngagementEvent, patch: EngagementEventPatch): Eng
     rescheduledFrom: dateChanged
       ? existing.rescheduledFrom ?? existing.date
       : existing.rescheduledFrom,
+    assignedDoctor:
+      patch.assignedDoctor !== undefined
+        ? patch.assignedDoctor?.trim()
+          ? patch.assignedDoctor.trim()
+          : null
+        : existing.assignedDoctor,
     updatedAt: new Date().toISOString(),
   };
 }
@@ -158,7 +174,20 @@ export async function getAllEvents(): Promise<EngagementEvent[]> {
 }
 
 export async function addEvent(input: EngagementEventInput): Promise<EngagementEvent> {
-  const event = buildEvent(input);
+  const record = getSacredRegistry().find((r) => r.id === input.registryId);
+  if (!record) throw new Error(`Unknown client: ${input.registryId}`);
+
+  let event = buildEvent(input);
+
+  try {
+    const hs = await createHubSpotTicketFromEngagementEvent(event, record);
+    if (hs) {
+      event = { ...event, hubspotTicketId: hs.id };
+    }
+  } catch (e) {
+    console.warn("HubSpot ticket create failed (calendar entry still saved):", e);
+  }
+
   if (isCalendarSheetConfigured()) {
     await appendSheetEvent(event);
     const cached = globalStore.__mohsynSheetEventsCache?.events ?? (await loadSheetEvents());
@@ -175,11 +204,33 @@ export async function updateEvent(
   id: string,
   patch: EngagementEventPatch
 ): Promise<EngagementEvent | null> {
+  const recordFor = (event: EngagementEvent) =>
+    getSacredRegistry().find((r) => r.id === event.registryId);
+
   if (isCalendarSheetConfigured()) {
     const all = await loadSheetEvents();
     const existing = all.find((e) => e.id === id);
     if (!existing) return null;
     const updated = applyPatch(existing, patch);
+    const record = recordFor(updated);
+
+    if (record) {
+      try {
+        if (updated.hubspotTicketId) {
+          await updateHubSpotTicketFromEngagementEvent(
+            updated.hubspotTicketId,
+            updated,
+            record
+          );
+        } else {
+          const hs = await createHubSpotTicketFromEngagementEvent(updated, record);
+          if (hs) updated.hubspotTicketId = hs.id;
+        }
+      } catch (e) {
+        console.warn("HubSpot ticket update failed:", e);
+      }
+    }
+
     const ok = await updateSheetEvent(updated);
     if (!ok) return null;
     setSheetEventsCache(all.map((e) => (e.id === id ? updated : e)));
@@ -190,6 +241,20 @@ export async function updateEvent(
   const idx = events.findIndex((e) => e.id === id);
   if (idx === -1) return null;
   const updated = applyPatch(events[idx], patch);
+  const record = recordFor(updated);
+  if (record) {
+    try {
+      if (updated.hubspotTicketId) {
+        await updateHubSpotTicketFromEngagementEvent(
+          updated.hubspotTicketId,
+          updated,
+          record
+        );
+      }
+    } catch (e) {
+      console.warn("HubSpot ticket update failed:", e);
+    }
+  }
   events[idx] = updated;
   persistLocal(events);
   return updated;

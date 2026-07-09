@@ -12,6 +12,7 @@ import {
   type EngagementEventStatus,
   type EngagementEventType,
 } from "@/lib/types/engagement-calendar";
+import { defaultDoctorForCity, listDoctorsForPicker } from "@/lib/engagement/doctors";
 
 const CITIES = ["all", "Islamabad", "Lahore", "Karachi"] as const;
 type CityFilter = (typeof CITIES)[number];
@@ -81,12 +82,15 @@ interface FormState {
   id: string | null;
   registryId: string;
   clientLabel: string;
+  clientCity: string;
   type: EngagementEventType;
   date: string;
   time: string;
   title: string;
   notes: string;
   status: EngagementEventStatus;
+  assignedDoctor: string;
+  hubspotTicketId: string | null;
 }
 
 interface EngagementCalendarProps {
@@ -152,18 +156,21 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
     return data.weekStart;
   }, [data.weekStart, data.weekEnd]);
 
-  function openAdd(client: { registryId: string; label: string }) {
+  function openAdd(client: { registryId: string; label: string; city: string }) {
     setError(null);
     setForm({
       id: null,
       registryId: client.registryId,
       clientLabel: client.label,
+      clientCity: client.city,
       type: "checkin_call",
       date: defaultDate,
       time: "",
       title: "",
       notes: "",
       status: "planned",
+      assignedDoctor: defaultDoctorForCity(client.city),
+      hubspotTicketId: null,
     });
   }
 
@@ -173,12 +180,15 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
       id: event.id,
       registryId: event.registryId,
       clientLabel: event.clientLabel,
+      clientCity: event.city,
       type: event.type,
       date: event.date,
       time: event.time ?? "",
       title: event.title,
       notes: event.notes,
       status: event.status,
+      assignedDoctor: event.assignedDoctor ?? defaultDoctorForCity(event.city),
+      hubspotTicketId: event.hubspotTicketId,
     });
   }
 
@@ -205,6 +215,8 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
           notes: form.notes,
           status: form.status,
           createdBy: actingAs,
+          assignedDoctor:
+            form.type === "doctor_call" ? form.assignedDoctor || null : null,
         }),
       });
       if (!res.ok) {
@@ -277,6 +289,11 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
           <Badge variant={data.storageMode === "sheet" ? "secondary" : "outline"}>
             {data.storageMode === "sheet" ? "Saved to Google Sheet" : "Local only (not saved)"}
           </Badge>
+          {data.hubspotAutoCreate && (
+            <Badge variant="outline" className="text-[10px]">
+              + HubSpot ticket on save
+            </Badge>
+          )}
           <span className="text-muted-foreground">Acting as</span>
           <select
             className="rounded-md border bg-background px-2 py-1.5 text-sm"
@@ -508,7 +525,7 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
                           ? "Add entry"
                           : `Only ${c.lead} can add for ${c.city}`
                       }
-                      onClick={() => openAdd(c)}
+                      onClick={() => openAdd({ registryId: c.registryId, label: c.label, city: c.city })}
                     >
                       + Add
                     </Button>
@@ -531,6 +548,8 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
         <EventModal
           form={form}
           setForm={setForm}
+          hubspotAutoCreate={data.hubspotAutoCreate}
+          hubSpotPortalId={data.hubSpotPortalId}
           onSubmit={submitForm}
           onClose={() => setForm(null)}
           onDelete={form.id ? () => removeEvent({ ...form, id: form.id! } as unknown as EngagementEvent) : undefined}
@@ -568,6 +587,8 @@ function SummaryCard({
 function EventModal({
   form,
   setForm,
+  hubspotAutoCreate,
+  hubSpotPortalId,
   onSubmit,
   onClose,
   onDelete,
@@ -577,6 +598,8 @@ function EventModal({
 }: {
   form: FormState;
   setForm: (f: FormState) => void;
+  hubspotAutoCreate: boolean;
+  hubSpotPortalId: string | null;
   onSubmit: () => void;
   onClose: () => void;
   onDelete?: () => void;
@@ -584,6 +607,8 @@ function EventModal({
   saving: boolean;
   error: string | null;
 }) {
+  const doctors = listDoctorsForPicker(form.clientCity);
+
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
@@ -606,9 +631,17 @@ function EventModal({
               <select
                 className="mt-1 w-full rounded-md border bg-background px-2 py-1.5 text-sm"
                 value={form.type}
-                onChange={(e) =>
-                  setForm({ ...form, type: e.target.value as EngagementEventType })
-                }
+                onChange={(e) => {
+                  const type = e.target.value as EngagementEventType;
+                  setForm({
+                    ...form,
+                    type,
+                    assignedDoctor:
+                      type === "doctor_call"
+                        ? form.assignedDoctor || defaultDoctorForCity(form.clientCity)
+                        : form.assignedDoctor,
+                  });
+                }}
               >
                 {EVENT_TYPES.map((t) => (
                   <option key={t} value={t}>
@@ -617,6 +650,28 @@ function EventModal({
                 ))}
               </select>
             </label>
+
+            {form.type === "doctor_call" && (
+              <label className="col-span-2 text-xs font-medium">
+                Assign doctor
+                <select
+                  className="mt-1 w-full rounded-md border bg-background px-2 py-1.5 text-sm"
+                  value={form.assignedDoctor}
+                  onChange={(e) => setForm({ ...form, assignedDoctor: e.target.value })}
+                >
+                  {doctors.map((d) => (
+                    <option key={d} value={d}>
+                      {d}
+                    </option>
+                  ))}
+                </select>
+                {hubspotAutoCreate && (
+                  <span className="mt-1 block text-[11px] text-muted-foreground">
+                    Saved to HubSpot ticket as Doctor Name
+                  </span>
+                )}
+              </label>
+            )}
 
             <label className="text-xs font-medium">
               Date
@@ -679,6 +734,24 @@ function EventModal({
                   )}
                 </select>
               </label>
+            )}
+
+            {form.hubspotTicketId && (
+              <p className="col-span-2 text-xs text-muted-foreground">
+                HubSpot ticket linked:{" "}
+                {hubSpotPortalId ? (
+                  <a
+                    href={`https://app.hubspot.com/contacts/${hubSpotPortalId}/ticket/${form.hubspotTicketId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary underline"
+                  >
+                    MOH-{form.hubspotTicketId.slice(-5)}
+                  </a>
+                ) : (
+                  <>MOH-{form.hubspotTicketId.slice(-5)}</>
+                )}
+              </p>
             )}
           </div>
 

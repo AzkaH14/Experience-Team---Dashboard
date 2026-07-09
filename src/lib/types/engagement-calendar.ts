@@ -45,6 +45,10 @@ export interface EngagementEvent {
   status: EngagementEventStatus;
   /** Original date if this event has been rescheduled */
   rescheduledFrom: string | null;
+  /** Assigned clinician for doctor_call events */
+  assignedDoctor: string | null;
+  /** Linked HubSpot ticket id when auto-created */
+  hubspotTicketId: string | null;
   createdBy: string;
   createdAt: string;
   updatedAt: string;
@@ -59,6 +63,7 @@ export interface EngagementEventInput {
   time?: string | null;
   status?: EngagementEventStatus;
   createdBy?: string;
+  assignedDoctor?: string | null;
 }
 
 /** A client row in the calendar's coverage view */
@@ -95,6 +100,10 @@ export interface EngagementCalendarData {
   monthLabel: string;
   /** "sheet" = durable Google Sheet; "memory" = ephemeral local/in-memory store */
   storageMode: "sheet" | "memory";
+  /** Whether new calendar entries auto-create HubSpot tickets */
+  hubspotAutoCreate: boolean;
+  /** HubSpot portal id for ticket links (when configured) */
+  hubSpotPortalId: string | null;
   cities: CalendarCitySummary[];
   clients: CalendarClientRow[];
   weekEvents: EngagementEvent[];
