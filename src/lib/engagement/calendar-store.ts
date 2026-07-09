@@ -17,6 +17,7 @@ import {
 } from "../integrations/calendar-sheet";
 import {
   createHubSpotTicketFromEngagementEvent,
+  isHubSpotTicketCreateEnabled,
   updateHubSpotTicketFromEngagementEvent,
 } from "../integrations/hubspot-ticket-create";
 import { defaultDoctorForCity } from "./doctors";
@@ -173,18 +174,26 @@ export async function getAllEvents(): Promise<EngagementEvent[]> {
   return sortEvents(loadLocalEvents());
 }
 
-export async function addEvent(input: EngagementEventInput): Promise<EngagementEvent> {
+export async function addEvent(
+  input: EngagementEventInput
+): Promise<{ event: EngagementEvent; hubspotWarning?: string }> {
   const record = getSacredRegistry().find((r) => r.id === input.registryId);
   if (!record) throw new Error(`Unknown client: ${input.registryId}`);
 
   let event = buildEvent(input);
+  let hubspotWarning: string | undefined;
 
   try {
     const hs = await createHubSpotTicketFromEngagementEvent(event, record);
     if (hs) {
       event = { ...event, hubspotTicketId: hs.id };
+    } else if (isHubSpotTicketCreateEnabled()) {
+      hubspotWarning =
+        "HubSpot ticket was not created (check event type or existing link).";
     }
   } catch (e) {
+    hubspotWarning =
+      e instanceof Error ? e.message : "HubSpot ticket create failed";
     console.warn("HubSpot ticket create failed (calendar entry still saved):", e);
   }
 
@@ -192,12 +201,12 @@ export async function addEvent(input: EngagementEventInput): Promise<EngagementE
     await appendSheetEvent(event);
     const cached = globalStore.__mohsynSheetEventsCache?.events ?? (await loadSheetEvents());
     setSheetEventsCache([...cached, event]);
-    return event;
+    return { event, hubspotWarning };
   }
   const events = loadLocalEvents();
   events.push(event);
   persistLocal(events);
-  return event;
+  return { event, hubspotWarning };
 }
 
 export async function updateEvent(
@@ -220,7 +229,8 @@ export async function updateEvent(
           await updateHubSpotTicketFromEngagementEvent(
             updated.hubspotTicketId,
             updated,
-            record
+            record,
+            { previousNotes: existing.notes, previousStatus: existing.status, previousAssignedDoctor: existing.assignedDoctor }
           );
         } else {
           const hs = await createHubSpotTicketFromEngagementEvent(updated, record);
@@ -248,8 +258,12 @@ export async function updateEvent(
         await updateHubSpotTicketFromEngagementEvent(
           updated.hubspotTicketId,
           updated,
-          record
+          record,
+          { previousNotes: events[idx].notes, previousStatus: events[idx].status, previousAssignedDoctor: events[idx].assignedDoctor }
         );
+      } else {
+        const hs = await createHubSpotTicketFromEngagementEvent(updated, record);
+        if (hs) updated.hubspotTicketId = hs.id;
       }
     } catch (e) {
       console.warn("HubSpot ticket update failed:", e);

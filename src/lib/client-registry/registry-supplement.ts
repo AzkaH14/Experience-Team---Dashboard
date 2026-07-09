@@ -9,6 +9,7 @@ type SupplementEntry = {
   tier?: ClientRegistryRecord["serviceTier"];
   beneficiary?: string;
   city?: ClientRegistryRecord["city"];
+  engagementCities?: ClientRegistryRecord["city"][];
 };
 
 interface SupplementFile {
@@ -47,7 +48,10 @@ export function applyRegistrySupplement(
       (sup.beneficiary && sup.beneficiary !== client.beneficiary) ||
       (sup.city && sup.city !== client.city) ||
       (sup.status && sup.status !== client.status) ||
-      (sup.tier && sup.tier !== client.serviceTier);
+      (sup.tier && sup.tier !== client.serviceTier) ||
+      (sup.engagementCities &&
+        JSON.stringify(sup.engagementCities) !==
+          JSON.stringify(client.engagementCities ?? []));
 
     if (!changed) return client;
 
@@ -58,6 +62,7 @@ export function applyRegistrySupplement(
       city: sup.city ?? client.city,
       status: sup.status ?? client.status,
       serviceTier: sup.tier ?? client.serviceTier,
+      engagementCities: sup.engagementCities ?? client.engagementCities,
       aliases,
     };
   });

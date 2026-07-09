@@ -91,7 +91,9 @@
     "Shoaib Rana Sadiq": {
       "aliases": [
         "Shoaib Sadiq",
-        "Shoaib   Sadiq"
+        "Shoaib   Sadiq",
+        "Rana Shoaib",
+        "Shoaib Rana"
       ]
     },
     "Hina Guzmair": {
@@ -125,7 +127,9 @@
       "status": "pause",
       "aliases": [
         "MujtabaRana",
-        "Mujtaba Rana"
+        "Mujtaba Rana",
+        "Mujtaba mehmood",
+        "Mujtaba Mehmood"
       ]
     },
     "Mohammad Salman Khan": {
@@ -164,7 +168,10 @@
       ]
     },
     "Saqib Javed": {
-      "status": "gratis"
+      "status": "gratis",
+      "aliases": [
+        "Saqib javed"
+      ]
     },
     "Syed Faraz Ali": {
       "aliases": [
@@ -288,12 +295,23 @@
         "Rabia Irfan Rauf"
       ]
     },
+    "Muhammad Ahsan Iqbal": {
+      "aliases": [
+        "Ahsan Iqbal",
+        "Ahsan iqbal",
+        "Muhammad Ahsan"
+      ]
+    },
     "Khurram Zia": {
       "aliases": [
         "Kiran Fatima",
         "KiranFatima"
       ],
-      "beneficiary": "Kiran Fatima"
+      "beneficiary": "Kiran Fatima (sister, Lahore) · property care (Islamabad)",
+      "engagementCities": [
+        "Islamabad",
+        "Lahore"
+      ]
     },
     "Ali Asghar Moiz": {
       "aliases": [

@@ -14,6 +14,8 @@ export interface ClientRegistryRecord {
   biraUrl: string | null;
   aliases: string[];
   source: "sacred";
+  /** When set, client appears on engagement calendar for each listed city (e.g. dual-city families) */
+  engagementCities?: ClientRegistryRecord["city"][];
 }
 
 export interface ClientEnrichment {

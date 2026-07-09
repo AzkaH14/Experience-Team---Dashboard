@@ -6,6 +6,11 @@ import { getReportTicketIndex } from "../reports/ticket-index";
 import { getAllEvents, getCalendarStorageMode } from "./calendar-store";
 import { isHubSpotTicketCreateEnabled } from "../integrations/hubspot-ticket-create";
 import { CITY_LEADS, ENGAGEMENT_CITIES, getCityLead } from "./team";
+import {
+  calendarRowCity,
+  engagementCitiesFor,
+  isCalendarEligibleClient,
+} from "./calendar-clients";
 import type {
   CalendarCitySummary,
   CalendarClientRow,
@@ -145,9 +150,7 @@ export async function getEngagementCalendarData(
     }
   }
 
-  const activeClients = registry.filter(
-    (r) => r.status === "active" && CALENDAR_CITIES.includes(r.city)
-  );
+  const calendarClients = registry.filter(isCalendarEligibleClient);
 
   const eventsByRegistry = new Map<string, EngagementEvent[]>();
   for (const e of events) {
@@ -156,8 +159,11 @@ export async function getEngagementCalendarData(
     eventsByRegistry.set(e.registryId, list);
   }
 
-  const clients: CalendarClientRow[] = activeClients
-    .filter((r) => city === "all" || r.city === city)
+  const clients: CalendarClientRow[] = calendarClients
+    .filter(
+      (r) =>
+        city === "all" || engagementCitiesFor(r).includes(city)
+    )
     .map((r) => {
       const lastTicket = lastTicketByRegistry.get(r.id) ?? null;
       const lastEvent = lastEventByRegistry.get(r.id) ?? null;
@@ -202,12 +208,19 @@ export async function getEngagementCalendarData(
             a.date.localeCompare(b.date) || (a.time ?? "").localeCompare(b.time ?? "")
         );
 
+      const rowCity = calendarRowCity(r, city);
+      const cityLabel =
+        city === "all" && engagementCitiesFor(r).length > 1
+          ? engagementCitiesFor(r).join(" / ")
+          : rowCity;
+
       return {
         registryId: r.id,
         label: r.benefactor,
         beneficiary: r.beneficiary,
-        city: r.city,
-        lead: getCityLead(r.city),
+        city: cityLabel,
+        scheduleCity: rowCity,
+        lead: getCityLead(rowCity),
         status: r.status,
         lastTouch,
         lastTouchSource,
@@ -229,7 +242,9 @@ export async function getEngagementCalendarData(
     });
 
   const cities: CalendarCitySummary[] = CALENDAR_CITIES.map((c) => {
-    const cityClients = activeClients.filter((r) => r.city === c);
+    const cityClients = calendarClients.filter((r) =>
+      engagementCitiesFor(r).includes(c)
+    );
     const touched = cityClients.filter(
       (r) =>
         eventThisMonthByRegistry.has(r.id) || ticketThisMonthByRegistry.has(r.id)
@@ -255,9 +270,11 @@ export async function getEngagementCalendarData(
         a.date.localeCompare(b.date) || (a.time ?? "").localeCompare(b.time ?? "")
     );
 
-  const scopedActive =
-    city === "all" ? activeClients : activeClients.filter((r) => r.city === city);
-  const totalOpenTickets = scopedActive.reduce(
+  const scopedClients =
+    city === "all"
+      ? calendarClients
+      : calendarClients.filter((r) => engagementCitiesFor(r).includes(city));
+  const totalOpenTickets = scopedClients.reduce(
     (sum, r) => sum + (openByRegistry.get(r.id) ?? 0),
     0
   );
@@ -278,7 +295,7 @@ export async function getEngagementCalendarData(
       eventsYesterday,
       ticketsYesterday,
       totalOpenTickets,
-      totalClients: scopedActive.length,
+      totalClients: scopedClients.length,
     },
   };
 }

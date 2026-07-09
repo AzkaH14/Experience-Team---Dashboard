@@ -72,6 +72,8 @@ export interface CalendarClientRow {
   label: string;
   beneficiary: string;
   city: string;
+  /** City used when scheduling (single city; for dual-city families) */
+  scheduleCity: string;
   lead: string;
   status: string;
   /** ISO date of most recent touch (HubSpot ticket or logged event), or null */

@@ -78,7 +78,7 @@ export async function POST(request: NextRequest) {
   }
 
   try {
-    const event = await addEvent({
+    const { event, hubspotWarning } = await addEvent({
       registryId,
       type,
       title: typeof body.title === "string" ? body.title : undefined,
@@ -96,7 +96,7 @@ export async function POST(request: NextRequest) {
             ? body.assignedDoctor
             : undefined,
     });
-    return NextResponse.json({ ok: true, event }, { status: 201 });
+    return NextResponse.json({ ok: true, event, hubspotWarning }, { status: 201 });
   } catch (e) {
     return NextResponse.json(
       { error: e instanceof Error ? e.message : "Could not add event" },

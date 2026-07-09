@@ -223,7 +223,12 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
         const body = await res.json().catch(() => ({}));
         throw new Error(body.error ?? "Could not save");
       }
-      setForm(null);
+      const body = (await res.json()) as { hubspotWarning?: string };
+      if (body.hubspotWarning) {
+        setError(`Saved to calendar, but HubSpot: ${body.hubspotWarning}`);
+      } else {
+        setForm(null);
+      }
       void fetchData({ silent: true });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Could not save");
@@ -266,7 +271,10 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
     return map;
   }, [data.weekEvents]);
 
-  const canAddFor = (clientCity: string) => Boolean(leadCity) && clientCity === leadCity;
+  const canAddFor = (client: { city: string; scheduleCity: string }) =>
+    Boolean(leadCity) &&
+    (client.scheduleCity === leadCity ||
+      client.city.split(" / ").includes(leadCity!));
 
   return (
     <div className="space-y-6">
@@ -463,7 +471,14 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
               {data.clients.map((c) => (
                 <tr key={c.registryId} className="border-t">
                   <td className="px-3 py-2">
-                    <div className="font-medium">{c.label}</div>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-medium">{c.label}</span>
+                      {c.status !== "active" && (
+                        <Badge variant="outline" className="text-[10px] capitalize">
+                          {c.status}
+                        </Badge>
+                      )}
+                    </div>
                     {c.beneficiary && c.beneficiary !== "TBC" && (
                       <div className="text-xs text-muted-foreground">{c.beneficiary}</div>
                     )}
@@ -519,13 +534,19 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
                     <Button
                       variant="outline"
                       size="sm"
-                      disabled={!canAddFor(c.city)}
+                      disabled={!canAddFor(c)}
                       title={
-                        canAddFor(c.city)
+                        canAddFor(c)
                           ? "Add entry"
                           : `Only ${c.lead} can add for ${c.city}`
                       }
-                      onClick={() => openAdd({ registryId: c.registryId, label: c.label, city: c.city })}
+                      onClick={() =>
+                        openAdd({
+                          registryId: c.registryId,
+                          label: c.label,
+                          city: c.scheduleCity,
+                        })
+                      }
                     >
                       + Add
                     </Button>
