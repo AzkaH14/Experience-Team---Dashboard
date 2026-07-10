@@ -5,6 +5,7 @@ import { ENGAGEMENT_EVENT_TYPE_LABELS } from "../types/engagement-calendar";
 import { getReportTicketIndex } from "../reports/ticket-index";
 import { normalizeCareCity } from "../reports/care-team";
 import { defaultDoctorForCity } from "../engagement/doctors";
+import { namesMatch } from "../client-registry/name-match";
 import {
   clinicalOwnerDisplayName,
   engagementCoordinatorLabel,
@@ -16,6 +17,10 @@ const HUBSPOT_API = "https://api.hubapi.com";
 
 /** HubSpot association: note → ticket */
 const NOTE_TO_TICKET_ASSOCIATION_TYPE_ID = 228;
+/** HubSpot-defined ticket → contact */
+const TICKET_TO_CONTACT_ASSOCIATION_TYPE_ID = 16;
+/** User-defined ticket → contact labeled "Benefactor" (Mohsyn portal) */
+const TICKET_TO_BENEFACTOR_ASSOCIATION_TYPE_ID = 23;
 
 interface PipelineCache {
   pipelineId: string;
@@ -23,6 +28,12 @@ interface PipelineCache {
   closedStageId: string;
   cancelledStageId: string;
   fetchedAt: number;
+}
+
+interface BenefactorContactMatch {
+  id: string;
+  benefactorName: string;
+  email: string | null;
 }
 
 const globalCache = globalThis as unknown as {
@@ -62,7 +73,9 @@ export function resolveHubSpotBenefactorName(record: ClientRegistryRecord): stri
     for (const t of tickets) {
       const key = t.client?.trim();
       if (!key) continue;
-      counts.set(key, (counts.get(key) ?? 0) + 1);
+      // HubSpot stores benefactor_name mostly without spaces (e.g. NailaMakhdumi)
+      const compact = key.replace(/\s+/g, "");
+      counts.set(compact, (counts.get(compact) ?? 0) + 1);
     }
     const best = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
     if (best) return best[0];
@@ -71,6 +84,173 @@ export function resolveHubSpotBenefactorName(record: ClientRegistryRecord): stri
     if (alias?.trim()) return alias.replace(/\s+/g, "");
   }
   return record.benefactor.replace(/\s+/g, "");
+}
+
+function benefactorNameCandidates(record: ClientRegistryRecord): string[] {
+  const keys = new Set<string>();
+  const add = (raw: string | null | undefined) => {
+    const s = raw?.trim();
+    if (!s) return;
+    keys.add(s);
+    keys.add(s.replace(/\s+/g, ""));
+  };
+  add(record.benefactor);
+  for (const alias of record.aliases) add(alias);
+  add(resolveHubSpotBenefactorName(record));
+  for (const t of getReportTicketIndex().byRegistryId.get(record.id) ?? []) {
+    add(t.client);
+  }
+  return [...keys].filter(Boolean);
+}
+
+function benefactorEmailCandidates(record: ClientRegistryRecord): string[] {
+  const emails = new Set<string>();
+  for (const t of getReportTicketIndex().byRegistryId.get(record.id) ?? []) {
+    const email = t.email?.trim().toLowerCase();
+    if (email?.includes("@")) emails.add(email);
+  }
+  return [...emails];
+}
+
+/** Find the HubSpot contact that is this family's benefactor profile. */
+export async function findHubSpotBenefactorContact(
+  record: ClientRegistryRecord
+): Promise<BenefactorContactMatch | null> {
+  if (!getToken()) return null;
+
+  // 1) Prefer contact already linked as Benefactor on a prior ticket for this family
+  const priorTickets = getReportTicketIndex().byRegistryId.get(record.id) ?? [];
+  for (const ticket of priorTickets.slice(0, 8)) {
+    try {
+      const assoc = await hubspotFetch<{
+        results?: Array<{
+          toObjectId?: string | number;
+          associationTypes?: Array<{ typeId?: number; label?: string | null }>;
+        }>;
+      }>(`/crm/v4/objects/tickets/${ticket.id}/associations/contacts`);
+
+      const rows = assoc.results ?? [];
+      const benefactorRow =
+        rows.find((r) =>
+          r.associationTypes?.some(
+            (t) =>
+              t.typeId === TICKET_TO_BENEFACTOR_ASSOCIATION_TYPE_ID ||
+              /^benefactor$/i.test(t.label ?? "")
+          )
+        ) ?? rows[0];
+      if (!benefactorRow?.toObjectId) continue;
+
+      const contactId = String(benefactorRow.toObjectId);
+      const contact = await hubspotFetch<{
+        id: string;
+        properties: Record<string, string | null>;
+      }>(
+        `/crm/v3/objects/contacts/${contactId}?properties=email,benefactor_name,is_benefactor,firstname,lastname`
+      );
+      return {
+        id: contact.id,
+        benefactorName:
+          (contact.properties.benefactor_name ?? "").trim() ||
+          resolveHubSpotBenefactorName(record),
+        email: (contact.properties.email ?? "").trim().toLowerCase() || null,
+      };
+    } catch (e) {
+      console.warn(`Contact lookup via ticket ${ticket.id} failed:`, e);
+    }
+  }
+
+  // 2) Search contacts by benefactor_name / email
+  const nameKeys = benefactorNameCandidates(record);
+  const emails = benefactorEmailCandidates(record);
+
+  const filterGroups: Array<{ filters: Array<Record<string, string>> }> = [];
+  for (const key of nameKeys.slice(0, 8)) {
+    filterGroups.push({
+      filters: [{ propertyName: "benefactor_name", operator: "EQ", value: key }],
+    });
+  }
+  for (const email of emails.slice(0, 4)) {
+    filterGroups.push({
+      filters: [{ propertyName: "email", operator: "EQ", value: email }],
+    });
+  }
+  if (filterGroups.length === 0) return null;
+
+  const data = await hubspotFetch<{
+    results?: Array<{ id: string; properties: Record<string, string | null> }>;
+  }>("/crm/v3/objects/contacts/search", {
+    method: "POST",
+    body: JSON.stringify({
+      filterGroups,
+      properties: [
+        "firstname",
+        "lastname",
+        "email",
+        "benefactor_name",
+        "is_benefactor",
+      ],
+      limit: 20,
+    }),
+  });
+
+  const results = data.results ?? [];
+  if (results.length === 0) return null;
+
+  const scored = results.map((row) => {
+    const p = row.properties;
+    const bn = (p.benefactor_name ?? "").trim();
+    const isBenefactor = /^(true|yes|1)$/i.test((p.is_benefactor ?? "").trim());
+    const email = (p.email ?? "").trim().toLowerCase() || null;
+    const fullName = `${p.firstname ?? ""} ${p.lastname ?? ""}`.trim();
+
+    let score = 0;
+    if (isBenefactor) score += 100;
+    if (
+      nameKeys.some(
+        (k) =>
+          k === bn || k.replace(/\s+/g, "") === bn.replace(/\s+/g, "")
+      )
+    ) {
+      score += 50;
+    }
+    if (bn && namesMatch(bn, record.benefactor)) score += 30;
+    if (fullName && namesMatch(fullName, record.benefactor)) score += 20;
+    if (email && emails.includes(email)) score += 40;
+
+    return {
+      id: row.id,
+      benefactorName: bn || resolveHubSpotBenefactorName(record),
+      email,
+      score,
+    };
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+  const best = scored[0];
+  if (!best || best.score < 20) return null;
+  return {
+    id: best.id,
+    benefactorName: best.benefactorName,
+    email: best.email,
+  };
+}
+
+function ticketContactAssociations(contactId: string) {
+  return [
+    {
+      to: { id: contactId },
+      types: [
+        {
+          associationCategory: "HUBSPOT_DEFINED",
+          associationTypeId: TICKET_TO_CONTACT_ASSOCIATION_TYPE_ID,
+        },
+        {
+          associationCategory: "USER_DEFINED",
+          associationTypeId: TICKET_TO_BENEFACTOR_ASSOCIATION_TYPE_ID,
+        },
+      ],
+    },
+  ];
 }
 
 function hubSpotCategoryForEvent(
@@ -260,7 +440,8 @@ function buildTicketProperties(
   record: ClientRegistryRecord,
   pipelineId: string,
   stageId: string,
-  ownerId?: string
+  ownerId?: string,
+  contact?: BenefactorContactMatch | null
 ): Record<string, string> {
   const { category, subCategory } = hubSpotCategoryForEvent(event.type);
   const doctor = resolveDoctorName(event, record);
@@ -273,11 +454,13 @@ function buildTicketProperties(
     hs_pipeline_stage: stageId,
     ticket_category: category,
     ticket_sub_category: subCategory,
-    benefactor_name: resolveHubSpotBenefactorName(record),
+    benefactor_name:
+      contact?.benefactorName || resolveHubSpotBenefactorName(record),
     serving_city: record.city,
     hs_ticket_priority: "MEDIUM",
   };
 
+  if (contact?.email) properties.benefactor_email = contact.email;
   if (resolvedOwner) properties.hubspot_owner_id = resolvedOwner;
   if (doctor) properties.doctor_name = doctor;
 
@@ -374,6 +557,8 @@ export async function syncCalendarNotesToHubSpot(
 export interface HubSpotTicketCreateResult {
   id: string;
   ticketNumber: string;
+  contactLinked: boolean;
+  contactWarning?: string;
 }
 
 export async function createHubSpotTicketFromEngagementEvent(
@@ -384,18 +569,72 @@ export async function createHubSpotTicketFromEngagementEvent(
 
   const { pipelineId, openStageId } = await resolvePipelineStages();
   const createOwner = resolveHubSpotEngagementCreateOwnerId();
+
+  let contact: BenefactorContactMatch | null = null;
+  let contactWarning: string | undefined;
+  try {
+    contact = await findHubSpotBenefactorContact(record);
+  } catch (e) {
+    contactWarning =
+      e instanceof Error
+        ? `Could not look up HubSpot contact: ${e.message}`
+        : "Could not look up HubSpot contact";
+    console.warn(contactWarning, e);
+  }
+  if (!contact && !contactWarning) {
+    contactWarning = `No HubSpot benefactor contact found for ${record.benefactor}`;
+  }
+
   const properties = buildTicketProperties(
     event,
     record,
     pipelineId,
     openStageId,
-    createOwner
+    createOwner,
+    contact
   );
 
   const created = await hubspotFetch<{ id: string }>("/crm/v3/objects/tickets", {
     method: "POST",
-    body: JSON.stringify({ properties }),
+    body: JSON.stringify({
+      properties,
+      ...(contact
+        ? { associations: ticketContactAssociations(contact.id) }
+        : {}),
+    }),
   });
+
+  // Belt-and-suspenders: ensure Benefactor association even if create associations were partial
+  if (contact) {
+    try {
+      await hubspotFetch(
+        `/crm/v4/associations/tickets/contacts/batch/create`,
+        {
+          method: "POST",
+          body: JSON.stringify({
+            inputs: [
+              {
+                from: { id: created.id },
+                to: { id: contact.id },
+                types: [
+                  {
+                    associationCategory: "HUBSPOT_DEFINED",
+                    associationTypeId: TICKET_TO_CONTACT_ASSOCIATION_TYPE_ID,
+                  },
+                  {
+                    associationCategory: "USER_DEFINED",
+                    associationTypeId: TICKET_TO_BENEFACTOR_ASSOCIATION_TYPE_ID,
+                  },
+                ],
+              },
+            ],
+          }),
+        }
+      );
+    } catch (e) {
+      console.warn("HubSpot ticket↔contact association reinforce failed:", e);
+    }
+  }
 
   try {
     await assignTicketClinicalOwner(created.id, event, record);
@@ -407,6 +646,8 @@ export async function createHubSpotTicketFromEngagementEvent(
   return {
     id: created.id,
     ticketNumber: `MOH-${created.id.slice(-5)}`,
+    contactLinked: Boolean(contact),
+    contactWarning,
   };
 }
 
