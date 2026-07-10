@@ -245,7 +245,7 @@ export function buildAnalyticsFromTickets(tickets: Ticket[]): AnalyticsData {
     recommendations: [
       `Staff to P90 forecast (~${sims[Math.floor(0.9 * n)]} tickets/month) while targeting median (~${sims[Math.floor(0.5 * n)]}).`,
       `Proactive engagement for top 10 clients (${top10Share}% concentration).`,
-      `Review underutilising clients (no ticket in ${UNDERUTILISING_INACTIVE_DAYS}+ days) in Engagement Hub.`,
+      `Review underutilising clients (no ticket in ${UNDERUTILISING_INACTIVE_DAYS}+ days) on Engagement Calendar.`,
       `Enforce ticket_category on create — reduces Unspecified/QA volume.`,
     ],
     clients,

@@ -283,6 +283,11 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
         <div className="flex flex-wrap gap-3">
           <SummaryCard label="Clients (scope)" value={data.summary.totalClients} />
           <SummaryCard
+            label="Underutilising"
+            value={data.summary.underutilisingCount}
+            hint="28+ days no touch, or on ops sheet"
+          />
+          <SummaryCard
             label="Interactions yesterday"
             value={data.summary.interactionsYesterday}
             hint={`${data.summary.eventsYesterday} logged · ${data.summary.ticketsYesterday} HubSpot`}
@@ -392,6 +397,20 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
         </p>
       )}
 
+      {data.observanceBanner && (
+        <p className="rounded-md border border-sky-200 bg-sky-50 px-3 py-2 text-xs text-sky-900">
+          Upcoming: {data.observanceBanner}
+        </p>
+      )}
+
+      {!data.hubspotAutoCreate && (
+        <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+          HubSpot auto-tickets are off. Set{" "}
+          <code className="rounded bg-amber-100 px-1">HUBSPOT_AUTO_CREATE_ENGAGEMENT_TICKETS=true</code>{" "}
+          on Vercel (and owner IDs) so new calendar entries create tickets.
+        </p>
+      )}
+
       {loading && <p className="text-sm text-muted-foreground">Loading…</p>}
 
       {/* Week schedule */}
@@ -469,10 +488,27 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
             </thead>
             <tbody>
               {data.clients.map((c) => (
-                <tr key={c.registryId} className="border-t">
+                <tr
+                  key={c.registryId}
+                  className={
+                    c.underutilising
+                      ? "border-t bg-amber-50/70"
+                      : "border-t"
+                  }
+                >
                   <td className="px-3 py-2">
                     <div className="flex flex-wrap items-center gap-1.5">
                       <span className="font-medium">{c.label}</span>
+                      {c.underutilising && (
+                        <Badge variant="destructive" className="text-[10px]">
+                          Underutilising
+                        </Badge>
+                      )}
+                      {c.onOpsSheet && (
+                        <Badge variant="outline" className="text-[10px]">
+                          Ops sheet
+                        </Badge>
+                      )}
                       {c.status !== "active" && (
                         <Badge variant="outline" className="text-[10px] capitalize">
                           {c.status}
@@ -481,6 +517,9 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
                     </div>
                     {c.beneficiary && c.beneficiary !== "TBC" && (
                       <div className="text-xs text-muted-foreground">{c.beneficiary}</div>
+                    )}
+                    {c.prompt && (
+                      <div className="mt-0.5 text-[11px] text-amber-800">{c.prompt}</div>
                     )}
                   </td>
                   <td className="px-3 py-2 text-xs">

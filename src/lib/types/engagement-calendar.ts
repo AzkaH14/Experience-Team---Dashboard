@@ -81,6 +81,12 @@ export interface CalendarClientRow {
   lastTouchSource: "ticket" | "engagement" | null;
   daysSinceTouch: number | null;
   touchedThisMonth: boolean;
+  /** 28+ days since last touch, or listed on ops non-utilizer sheet */
+  underutilising: boolean;
+  /** Present on the ops "28 day non utilizer" sheet */
+  onOpsSheet: boolean;
+  /** One short scheduling hint (birthday / re-engage) — null when nothing useful */
+  prompt: string | null;
   openTicketCount: number;
   /** Events for the currently selected week */
   weekEvents: EngagementEvent[];
@@ -109,11 +115,14 @@ export interface EngagementCalendarData {
   cities: CalendarCitySummary[];
   clients: CalendarClientRow[];
   weekEvents: EngagementEvent[];
+  /** Optional portfolio observance within ~7 days (e.g. Mother's Day) */
+  observanceBanner: string | null;
   summary: {
     interactionsYesterday: number;
     eventsYesterday: number;
     ticketsYesterday: number;
     totalOpenTickets: number;
     totalClients: number;
+    underutilisingCount: number;
   };
 }

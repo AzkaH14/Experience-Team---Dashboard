@@ -13,7 +13,7 @@ export default async function EngagementCalendarPage() {
     <>
       <AppHeader
         title="Engagement Calendar"
-        description="City-wise outreach planning — every client touched at least once a month"
+        description="Plan outreach by city — underutilising clients highlighted; every family touched monthly"
       />
       <EngagementCalendar initial={initial} />
     </>

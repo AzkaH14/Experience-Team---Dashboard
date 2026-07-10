@@ -74,13 +74,43 @@ function rowToEvent(row: string[]): EngagementEvent | null {
     time,
     status,
     rescheduledFrom,
-    assignedDoctor,
-    hubspotTicketId,
-    createdBy,
-    createdAt,
-    updatedAt,
   ] = row;
   if (!id || !registryId) return null;
+
+  // New schema (17 cols): … rescheduledFrom, assignedDoctor, hubspotTicketId, createdBy, createdAt, updatedAt
+  // Legacy (15 cols): … rescheduledFrom, createdBy, createdAt, updatedAt
+  const hasDoctorCols = row.length >= 17;
+
+  let assignedDoctor: string | null = null;
+  let hubspotTicketId: string | null = null;
+  let createdBy = "";
+  let createdAt = "";
+  let updatedAt = "";
+
+  const looksLikeLead = (s: string) => /^(Laiba|Seemab|Labeba)$/i.test(s);
+  const looksLikeTicketId = (s: string) => /^\d{8,}$/.test(s);
+
+  if (hasDoctorCols) {
+    const c12 = row[12]?.trim() ?? "";
+    const c13 = row[13]?.trim() ?? "";
+    // Some early writes padded legacy rows; lead name landed in doctor/ticket columns
+    if (looksLikeLead(c12) || looksLikeLead(c13)) {
+      createdBy = looksLikeLead(c12) ? c12 : c13;
+      createdAt = row[14] ?? "";
+      updatedAt = row[16] || row[15] || "";
+    } else {
+      assignedDoctor = c12 || null;
+      hubspotTicketId = looksLikeTicketId(c13) ? c13 : null;
+      createdBy = row[14] ?? "";
+      createdAt = row[15] ?? "";
+      updatedAt = row[16] ?? "";
+    }
+  } else {
+    createdBy = row[12] ?? "";
+    createdAt = row[13] ?? "";
+    updatedAt = row[14] ?? "";
+  }
+
   return {
     id,
     registryId,
@@ -94,11 +124,11 @@ function rowToEvent(row: string[]): EngagementEvent | null {
     time: time ? time : null,
     status: (status || "planned") as EngagementEvent["status"],
     rescheduledFrom: rescheduledFrom ? rescheduledFrom : null,
-    assignedDoctor: assignedDoctor?.trim() ? assignedDoctor.trim() : null,
-    hubspotTicketId: hubspotTicketId?.trim() ? hubspotTicketId.trim() : null,
-    createdBy: createdBy ?? "",
-    createdAt: createdAt ?? "",
-    updatedAt: updatedAt ?? "",
+    assignedDoctor,
+    hubspotTicketId,
+    createdBy,
+    createdAt,
+    updatedAt,
   };
 }
 
@@ -157,8 +187,14 @@ function hasHeader(rows: string[][]): boolean {
   return rows.length > 0 && rows[0][0]?.trim().toLowerCase() === "id";
 }
 
+function headerNeedsUpgrade(rows: string[][]): boolean {
+  if (!hasHeader(rows)) return true;
+  const header = rows[0].map((c) => String(c ?? "").trim());
+  return COLUMNS.some((col, i) => header[i] !== col);
+}
+
 async function ensureHeader(rows: string[][]): Promise<void> {
-  if (hasHeader(rows)) return;
+  if (!headerNeedsUpgrade(rows)) return;
   const range = encodeURIComponent(`${quotedTab()}!A1:${LAST_COL}1`);
   const res = await fetch(
     `${SHEETS_API}/${getSheetId()}/values/${range}?valueInputOption=RAW`,
@@ -179,10 +215,14 @@ async function ensureHeader(rows: string[][]): Promise<void> {
 
 /** Data rows only (excludes header), as parsed events. */
 export async function listSheetEvents(): Promise<EngagementEvent[]> {
-  const rows = await fetchRows();
+  let rows = await fetchRows();
+  if (headerNeedsUpgrade(rows)) {
+    await ensureHeader(rows);
+    rows = await fetchRows(true);
+  }
   const dataRows = hasHeader(rows) ? rows.slice(1) : rows;
   return dataRows
-    .map(rowToEvent)
+    .map((row) => rowToEvent(row))
     .filter((e): e is EngagementEvent => e !== null);
 }
 

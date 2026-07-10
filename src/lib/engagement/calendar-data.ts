@@ -11,6 +11,18 @@ import {
   engagementCitiesFor,
   isCalendarEligibleClient,
 } from "./calendar-clients";
+import {
+  calendarPromptForClient,
+  calendarWeekObservanceBanner,
+  isUnderutilisingByDays,
+} from "./calendar-prompts";
+import { resolveSheetEntryToRegistry } from "./underutilising-candidates";
+import {
+  getUnderutilisingSheetEntries,
+  refreshUnderutilisingSheetCache,
+} from "./underutilising-sheet";
+import { isUnderutilisingSheetConfigured } from "../integrations/google-sheets";
+import { getAnalyticsData } from "../analytics-data";
 import type {
   CalendarCitySummary,
   CalendarClientRow,
@@ -130,6 +142,24 @@ export async function getEngagementCalendarData(
   const events = await getAllEvents();
   const { start: weekStart, end: weekEnd } = getWeekBounds(weekRef);
 
+  if (isUnderutilisingSheetConfigured()) {
+    try {
+      await refreshUnderutilisingSheetCache();
+    } catch (e) {
+      console.warn("Underutilising sheet refresh failed:", e);
+    }
+  }
+
+  const sheetEntries = getUnderutilisingSheetEntries();
+  const opsSheetRegistryIds = new Set<string>();
+  if (sheetEntries?.length) {
+    const analyticsClients = getAnalyticsData().clients;
+    for (const entry of sheetEntries) {
+      const record = resolveSheetEntryToRegistry(entry, analyticsClients);
+      if (record) opsSheetRegistryIds.add(record.id);
+    }
+  }
+
   const lastTicketByRegistry = buildLastTicketByRegistryId();
   const lastEventByRegistry = buildLastEventByRegistry(events);
   const { openByRegistry, ticketThisMonthByRegistry, ticketsYesterday } =
@@ -201,6 +231,10 @@ export async function getEngagementCalendarData(
         eventThisMonthByRegistry.has(r.id) ||
         ticketThisMonthByRegistry.has(r.id);
 
+      const onOpsSheet = opsSheetRegistryIds.has(r.id);
+      const underutilising =
+        onOpsSheet || isUnderutilisingByDays(daysSinceTouch);
+
       const weekEvents = (eventsByRegistry.get(r.id) ?? [])
         .filter((e) => e.date >= weekStart && e.date <= weekEnd)
         .sort(
@@ -226,12 +260,22 @@ export async function getEngagementCalendarData(
         lastTouchSource,
         daysSinceTouch,
         touchedThisMonth,
+        underutilising,
+        onOpsSheet,
+        prompt: calendarPromptForClient({
+          registryId: r.id,
+          underutilising,
+          daysSinceTouch,
+        }),
         openTicketCount: openByRegistry.get(r.id) ?? 0,
         weekEvents,
       };
     })
     .sort((a, b) => {
-      // Untouched-this-month first, then longest since last touch
+      // Underutilising first, then untouched-this-month, then longest since last touch
+      if (a.underutilising !== b.underutilising) {
+        return a.underutilising ? -1 : 1;
+      }
       if (a.touchedThisMonth !== b.touchedThisMonth) {
         return a.touchedThisMonth ? 1 : -1;
       }
@@ -287,6 +331,7 @@ export async function getEngagementCalendarData(
     cities,
     clients,
     weekEvents,
+    observanceBanner: calendarWeekObservanceBanner(now),
     storageMode: getCalendarStorageMode(),
     hubspotAutoCreate: isHubSpotTicketCreateEnabled(),
     hubSpotPortalId: process.env.HUBSPOT_PORTAL_ID?.trim() || null,
@@ -296,6 +341,7 @@ export async function getEngagementCalendarData(
       ticketsYesterday,
       totalOpenTickets,
       totalClients: scopedClients.length,
+      underutilisingCount: clients.filter((c) => c.underutilising).length,
     },
   };
 }
