@@ -5,7 +5,6 @@ export const ENGAGEMENT_DOCTORS = [
   "Abdul Aziz",
   "Dr Wajeeha",
   "Dr Javeria",
-  "Dr Farwa",
   "Isha Ajmal",
   "Linta Ajmal",
   "Iqra Memon",
