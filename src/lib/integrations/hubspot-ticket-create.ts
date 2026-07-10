@@ -275,7 +275,7 @@ function buildTicketProperties(
     ticket_sub_category: subCategory,
     benefactor_name: resolveHubSpotBenefactorName(record),
     serving_city: record.city,
-    hs_ticket_priority: "normal",
+    hs_ticket_priority: "MEDIUM",
   };
 
   if (resolvedOwner) properties.hubspot_owner_id = resolvedOwner;
