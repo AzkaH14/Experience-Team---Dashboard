@@ -19,6 +19,7 @@ export const dynamic = "force-dynamic";
 const VALID_CITIES = ["all", "Islamabad", "Karachi", "Lahore"];
 const VALID_TYPES: EngagementEventType[] = [
   "doctor_call",
+  "psychologist_call",
   "checkin_call",
   "visit",
   "outing",

@@ -1,5 +1,6 @@
 export type EngagementEventType =
   | "doctor_call"
+  | "psychologist_call"
   | "checkin_call"
   | "visit"
   | "outing"
@@ -13,6 +14,7 @@ export type EngagementEventStatus =
 
 export const ENGAGEMENT_EVENT_TYPE_LABELS: Record<EngagementEventType, string> = {
   doctor_call: "Doctor call check-in",
+  psychologist_call: "Psychologist call",
   checkin_call: "Regular call check-in",
   visit: "Visit check-in",
   outing: "Outing",

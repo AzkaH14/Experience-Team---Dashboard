@@ -9,8 +9,8 @@ import { namesMatch } from "../client-registry/name-match";
 import {
   clinicalOwnerDisplayName,
   engagementCoordinatorLabel,
-  resolveHubSpotClinicalOwnerId,
-  resolveHubSpotEngagementCreateOwnerId,
+  isClinicalEngagementEvent,
+  resolveHubSpotTicketOwnerId,
 } from "./hubspot-engagement-owners";
 
 const HUBSPOT_API = "https://api.hubapi.com";
@@ -257,6 +257,11 @@ function hubSpotCategoryForEvent(
   type: EngagementEvent["type"]
 ): { category: string; subCategory: string } {
   switch (type) {
+    case "psychologist_call":
+      return {
+        category: "Psychologist Call",
+        subCategory: "Engagement Calls - Online",
+      };
     case "doctor_call":
       return {
         category: "Psychologist Call",
@@ -264,20 +269,13 @@ function hubSpotCategoryForEvent(
       };
     case "visit":
     case "outing":
-      return {
-        category: "Psychologist Call",
-        subCategory: "Engagement Calls - In Person",
-      };
     case "checkin_call":
-      return {
-        category: "Psychologist Call",
-        subCategory: "Engagement Calls - Online",
-      };
     case "other":
     default:
+      // Stays in Laiba's bucket — use Engagement Call (not Psychologist Call)
       return {
-        category: "Psychologist Call",
-        subCategory: "Engagement Calls - Online",
+        category: "Engagement Call",
+        subCategory: "Engagement Call",
       };
   }
 }
@@ -298,10 +296,12 @@ export function buildHubSpotTicketSubject(
   const who = displayPerson(record);
   const code = cityCode(record.city);
   switch (event.type) {
+    case "psychologist_call":
+      return `Psychologist call- ${who}`;
     case "doctor_call":
       return `Doctor call check-in- ${who}- ${code}`;
     case "checkin_call":
-      return `Psychologist call- ${who}`;
+      return `Check-in call- ${who}- ${code}`;
     case "visit":
       return `Engagement visit- ${who}- ${code}`;
     case "outing":
@@ -337,10 +337,15 @@ function resolveDoctorName(
   event: EngagementEvent,
   record: ClientRegistryRecord
 ): string | undefined {
-  const assigned =
-    event.assignedDoctor?.trim() ||
-    (event.type === "doctor_call" ? defaultDoctorForCity(record.city) : "");
-  return assigned || undefined;
+  if (event.type === "psychologist_call") {
+    return event.assignedDoctor?.trim() || "Dr Farwa";
+  }
+  if (event.type === "doctor_call") {
+    return (
+      event.assignedDoctor?.trim() || defaultDoctorForCity(record.city) || undefined
+    );
+  }
+  return event.assignedDoctor?.trim() || undefined;
 }
 
 async function hubspotFetch<T>(path: string, init?: RequestInit): Promise<T> {
@@ -445,7 +450,7 @@ function buildTicketProperties(
 ): Record<string, string> {
   const { category, subCategory } = hubSpotCategoryForEvent(event.type);
   const doctor = resolveDoctorName(event, record);
-  const resolvedOwner = ownerId ?? resolveHubSpotClinicalOwnerId(event);
+  const resolvedOwner = ownerId ?? resolveHubSpotTicketOwnerId(event);
 
   const properties: Record<string, string> = {
     subject: buildHubSpotTicketSubject(event, record),
@@ -472,30 +477,28 @@ async function assignTicketClinicalOwner(
   event: EngagementEvent,
   record: ClientRegistryRecord
 ): Promise<void> {
-  const createOwner = resolveHubSpotEngagementCreateOwnerId();
-  const clinicalOwner = resolveHubSpotClinicalOwnerId(event);
-  if (!clinicalOwner || clinicalOwner === createOwner) return;
+  // Engagement check-ins/visits stay in Laiba's bucket — no clinical reassignment
+  if (!isClinicalEngagementEvent(event)) return;
+
+  const ownerId = resolveHubSpotTicketOwnerId(event);
+  if (!ownerId) return;
 
   await hubspotFetch(`/crm/v3/objects/tickets/${ticketId}`, {
     method: "PATCH",
     body: JSON.stringify({
-      properties: { hubspot_owner_id: clinicalOwner },
+      properties: { hubspot_owner_id: ownerId },
     }),
   });
 
   const doctor = resolveDoctorName(event, record);
   const lines = [
-    `[Engagement Calendar] Scheduled by ${engagementCoordinatorLabel(event)} via Laiba's HubSpot.`,
+    `[Engagement Calendar] Scheduled by ${engagementCoordinatorLabel(event)}.`,
     `Assigned to ${clinicalOwnerDisplayName(event)}.`,
   ];
-  if (doctor && !isFarwaDoctorName(doctor)) {
+  if (doctor) {
     lines.push(`City clinician (doctor_name): ${doctor}`);
   }
   await appendHubSpotTicketNote(ticketId, lines.join("\n"));
-}
-
-function isFarwaDoctorName(name: string): boolean {
-  return /\bfarwa\b/i.test(name);
 }
 
 export async function appendHubSpotTicketNote(
@@ -568,7 +571,7 @@ export async function createHubSpotTicketFromEngagementEvent(
   if (!shouldAutoCreateHubSpotTicket(event)) return null;
 
   const { pipelineId, openStageId } = await resolvePipelineStages();
-  const createOwner = resolveHubSpotEngagementCreateOwnerId();
+  const createOwner = resolveHubSpotTicketOwnerId(event);
 
   let contact: BenefactorContactMatch | null = null;
   let contactWarning: string | undefined;
@@ -675,7 +678,7 @@ export async function updateHubSpotTicketFromEngagementEvent(
     record,
     pipelineId,
     stageId,
-    resolveHubSpotClinicalOwnerId(event)
+    resolveHubSpotTicketOwnerId(event)
   );
 
   await hubspotFetch(`/crm/v3/objects/tickets/${hubspotTicketId}`, {

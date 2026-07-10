@@ -27,15 +27,17 @@ const LEAD_CITY: Record<Lead, string> = {
 };
 
 const EVENT_TYPES: EngagementEventType[] = [
-  "doctor_call",
   "checkin_call",
   "visit",
+  "doctor_call",
+  "psychologist_call",
   "outing",
   "other",
 ];
 
 const TYPE_VARIANT: Record<EngagementEventType, "default" | "secondary" | "outline" | "destructive"> = {
   doctor_call: "destructive",
+  psychologist_call: "destructive",
   checkin_call: "secondary",
   visit: "default",
   outing: "outline",
@@ -216,7 +218,11 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
           status: form.status,
           createdBy: actingAs,
           assignedDoctor:
-            form.type === "doctor_call" ? form.assignedDoctor || null : null,
+            form.type === "psychologist_call"
+              ? form.assignedDoctor || "Dr Farwa"
+              : form.type === "doctor_call"
+                ? form.assignedDoctor || null
+                : null,
         }),
       });
       if (!res.ok) {
@@ -692,9 +698,11 @@ function EventModal({
                     ...form,
                     type,
                     assignedDoctor:
-                      type === "doctor_call"
-                        ? form.assignedDoctor || defaultDoctorForCity(form.clientCity)
-                        : form.assignedDoctor,
+                      type === "psychologist_call"
+                        ? "Dr Farwa"
+                        : type === "doctor_call"
+                          ? form.assignedDoctor || defaultDoctorForCity(form.clientCity)
+                          : "",
                   });
                 }}
               >
@@ -722,11 +730,27 @@ function EventModal({
                 </select>
                 {hubspotAutoCreate && (
                   <span className="mt-1 block text-[11px] text-muted-foreground">
-                    Saved to HubSpot ticket as Doctor Name
+                    HubSpot ticket goes to Dr Wajeeha&rsquo;s bucket; doctor name saved on ticket
                   </span>
                 )}
               </label>
             )}
+
+            {form.type === "psychologist_call" && hubspotAutoCreate && (
+              <p className="col-span-2 text-[11px] text-muted-foreground">
+                HubSpot ticket goes to Dr Farwa&rsquo;s bucket (Psychologist Call).
+              </p>
+            )}
+
+            {(form.type === "checkin_call" ||
+              form.type === "visit" ||
+              form.type === "outing" ||
+              form.type === "other") &&
+              hubspotAutoCreate && (
+                <p className="col-span-2 text-[11px] text-muted-foreground">
+                  HubSpot ticket stays in Laiba&rsquo;s bucket until completed.
+                </p>
+              )}
 
             <label className="text-xs font-medium">
               Date

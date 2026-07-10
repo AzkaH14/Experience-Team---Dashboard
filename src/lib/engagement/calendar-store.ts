@@ -92,7 +92,11 @@ function buildEvent(input: EngagementEventInput): EngagementEvent {
     rescheduledFrom: null,
     assignedDoctor:
       input.assignedDoctor?.trim() ||
-      (input.type === "doctor_call" ? defaultDoctorForCity(record.city) : null),
+      (input.type === "psychologist_call"
+        ? "Dr Farwa"
+        : input.type === "doctor_call"
+          ? defaultDoctorForCity(record.city)
+          : null),
     hubspotTicketId: null,
     createdBy: input.createdBy?.trim() || getCityLead(record.city),
     createdAt: now,

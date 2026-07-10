@@ -19,33 +19,55 @@ export function hubSpotOwnerFarwa(): string | undefined {
   return envOwner("HUBSPOT_OWNER_FARWA");
 }
 
-function isFarwa(name: string | null | undefined): boolean {
-  if (!name?.trim()) return false;
-  return /\bfarwa\b/i.test(name);
+/**
+ * Ticket owner by engagement type:
+ * - psychologist_call → Dr Farwa
+ * - doctor_call → Dr Wajeeha
+ * - everything else → Laiba (stays in her bucket until completed)
+ */
+export function resolveHubSpotTicketOwnerId(
+  event: EngagementEvent
+): string | undefined {
+  switch (event.type) {
+    case "psychologist_call":
+      return hubSpotOwnerFarwa() ?? hubSpotOwnerLaiba();
+    case "doctor_call":
+      return hubSpotOwnerWajeeha() ?? hubSpotOwnerLaiba();
+    default:
+      return hubSpotOwnerLaiba() ?? hubSpotOwnerWajeeha();
+  }
 }
 
-/**
- * Laiba / Seemab / Labeba all schedule through Laiba's HubSpot user.
- * Tickets are first created under this owner ID.
- */
-export function resolveHubSpotEngagementCreateOwnerId(): string | undefined {
+/** @deprecated use resolveHubSpotTicketOwnerId — kept for create-path clarity */
+export function resolveHubSpotEngagementCreateOwnerId(
+  event?: EngagementEvent
+): string | undefined {
+  if (event) return resolveHubSpotTicketOwnerId(event);
   return hubSpotOwnerLaiba() ?? hubSpotOwnerWajeeha();
 }
 
-/**
- * Clinical assignee after engagement creates the ticket:
- * - Dr Farwa Batool (psychologist) when she is the selected clinician
- * - Dr Wajeeha Hassan for all other doctors / physios / engagement calls
- */
-export function resolveHubSpotClinicalOwnerId(event: EngagementEvent): string | undefined {
-  if (isFarwa(event.assignedDoctor)) {
-    return hubSpotOwnerFarwa() ?? hubSpotOwnerWajeeha();
+/** Clinical assignee for doctor/psychologist calls only */
+export function resolveHubSpotClinicalOwnerId(
+  event: EngagementEvent
+): string | undefined {
+  if (event.type === "psychologist_call") {
+    return hubSpotOwnerFarwa() ?? hubSpotOwnerLaiba();
   }
-  return hubSpotOwnerWajeeha() ?? hubSpotOwnerFarwa();
+  if (event.type === "doctor_call") {
+    return hubSpotOwnerWajeeha() ?? hubSpotOwnerLaiba();
+  }
+  return hubSpotOwnerLaiba();
 }
 
 export function clinicalOwnerDisplayName(event: EngagementEvent): string {
-  return isFarwa(event.assignedDoctor) ? "Dr Farwa Batool" : "Dr Wajeeha Hassan";
+  if (event.type === "psychologist_call") return "Dr Farwa Batool";
+  if (event.type === "doctor_call") return "Dr Wajeeha Hassan";
+  return "Laiba Malik";
+}
+
+/** Whether this event type should leave Laiba's bucket for a clinician */
+export function isClinicalEngagementEvent(event: EngagementEvent): boolean {
+  return event.type === "doctor_call" || event.type === "psychologist_call";
 }
 
 /** Coordinator who scheduled — named in ticket body/notes (Laiba, Seemab, or Labeba). */
