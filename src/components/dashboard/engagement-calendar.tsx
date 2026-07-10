@@ -285,7 +285,7 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
           <SummaryCard
             label="Underutilising"
             value={data.summary.underutilisingCount}
-            hint="28+ days no touch, or on ops sheet"
+            hint="28+ days quiet (incl. ops non-utilizer list)"
           />
           <SummaryCard
             label="Interactions yesterday"
@@ -502,11 +502,6 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
                       {c.underutilising && (
                         <Badge variant="destructive" className="text-[10px]">
                           Underutilising
-                        </Badge>
-                      )}
-                      {c.onOpsSheet && (
-                        <Badge variant="outline" className="text-[10px]">
-                          Ops sheet
                         </Badge>
                       )}
                       {c.status !== "active" && (

@@ -2,38 +2,64 @@ import { getMergedProfileById } from "../client-registry/merge";
 import { getUpcomingUniversalSuggestions } from "../client-registry/calendar-suggestions";
 import { UNDERUTILISING_INACTIVE_DAYS } from "./constants";
 
+const PROMPT_WINDOW_DAYS = 21;
+
+function daysUntilNextAnnual(iso: string | null | undefined, now = new Date()): number | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  let next = new Date(now.getFullYear(), d.getMonth(), d.getDate());
+  // If already passed this year (or earlier today by clock), roll to next year
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (next < todayStart) {
+    next = new Date(now.getFullYear() + 1, d.getMonth(), d.getDate());
+  }
+  return Math.round((next.getTime() - todayStart.getTime()) / (1000 * 60 * 60 * 24));
+}
+
+function datePrompt(
+  iso: string | null | undefined,
+  label: string,
+  windowDays = PROMPT_WINDOW_DAYS
+): string | null {
+  const diff = daysUntilNextAnnual(iso);
+  if (diff == null || diff < 0 || diff > windowDays) return null;
+  if (diff === 0) return `${label} today`;
+  if (diff === 1) return `${label} tomorrow`;
+  return `${label} in ${diff}d`;
+}
+
 /**
- * One short prompt per client — only when it helps scheduling.
- * Avoids hobby/capacity noise from the old Engagement Hub.
+ * Short scheduling hints — birthday/anniversary when near, plus re-engage if quiet.
+ * Keeps noise low: at most one date prompt + optional underutilising line.
  */
 export function calendarPromptForClient(input: {
   registryId: string;
   underutilising: boolean;
   daysSinceTouch: number | null;
 }): string | null {
+  const profile = getMergedProfileById(input.registryId);
+  const parts: string[] = [];
+
+  const dateHints = [
+    datePrompt(profile?.resolvedBeneficiaryBirthday, "Beneficiary birthday"),
+    datePrompt(profile?.resolvedBenefactorBirthday, "Benefactor birthday"),
+    datePrompt(
+      profile?.overrides.anniversary ?? profile?.enrichment?.anniversary ?? null,
+      "Anniversary"
+    ),
+  ].filter((h): h is string => Boolean(h));
+
+  // Prefer the soonest date (already ordered by check order; pick first = beneficiary first)
+  if (dateHints[0]) parts.push(dateHints[0]);
+
   if (input.underutilising) {
     const days = input.daysSinceTouch;
-    if (days == null) return "No touch on record — schedule a check-in";
-    return `No touch in ${days}d — re-engage`;
+    if (days == null) parts.push("No touch on record — schedule a check-in");
+    else parts.push(`No touch in ${days}d — re-engage`);
   }
 
-  const profile = getMergedProfileById(input.registryId);
-  const bday = profile?.resolvedBeneficiaryBirthday;
-  if (bday) {
-    const d = new Date(bday);
-    if (!Number.isNaN(d.getTime())) {
-      const now = new Date();
-      const thisYear = new Date(now.getFullYear(), d.getMonth(), d.getDate());
-      const diff = Math.round(
-        (thisYear.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)
-      );
-      if (diff >= 0 && diff <= 14) {
-        return `Birthday in ${diff}d`;
-      }
-    }
-  }
-
-  return null;
+  return parts.length ? parts.join(" · ") : null;
 }
 
 /** Portfolio-wide observances within a week — shown once at the top of the calendar */
