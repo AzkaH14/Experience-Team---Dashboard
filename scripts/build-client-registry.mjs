@@ -173,7 +173,7 @@ const CLIENTS = [
     beneficiary: "Syed Muhammad Ehsaan / Syeda Tehmina",
     city: "Lahore",
     signupDate: "2025-04-13",
-    status: "pause",
+    status: "cancelled",
     aliases: ["Syed Shazib Ali Sarwar"],
   },
   { benefactor: "Amir Muhammad", beneficiary: "Sajjad Hassan / Shereen Sajjad", city: "Lahore", signupDate: "2025-04-14" },

@@ -159,7 +159,10 @@
       "aliases": [
         "Syed Shazib Ali Sarwar"
       ],
-      "status": "pause"
+      "status": "cancelled"
+    },
+    "Abdul Rehman Nazar": {
+      "status": "cancelled"
     },
     "Salman Hamid": {
       "aliases": [
@@ -369,7 +372,7 @@
       "beneficiary": "TBC",
       "city": "Lahore",
       "signupDate": "2026-07-01",
-      "status": "active",
+      "status": "cancelled",
       "aliases": [
         "Romaisa"
       ]
