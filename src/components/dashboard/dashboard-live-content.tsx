@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import type { DashboardLiveSnapshot } from "@/lib/types/dashboard";
 import { MetricCards } from "./metric-cards";
 import { DashboardCharts } from "./dashboard-charts";
@@ -41,13 +41,7 @@ export function DashboardLiveContent({ snapshot }: DashboardLiveContentProps) {
     }
   }, []);
 
-  // Keep the home dashboard fresh every ~8 minutes while this page is open
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      if (document.visibilityState === "visible") void syncFromHubSpot();
-    }, 8 * 60 * 1000);
-    return () => window.clearInterval(id);
-  }, [syncFromHubSpot]);
+  // Home dashboard relies on layout AutoHubSpotSync (once per 24h) + manual Sync.
 
   const isHubSpot = live.sync?.source === "hubspot";
 
