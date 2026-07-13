@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { AppSidebar } from "@/components/dashboard/app-sidebar";
 import { AutoHubSpotSync } from "@/components/dashboard/auto-hubspot-sync";
 import { getAnalyticsData } from "@/lib/analytics-data";
-import {
-  ensureCachedSession,
-  getDataSyncMeta,
-} from "@/lib/data-source";
+import { ensureCachedSession } from "@/lib/data-source";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -20,8 +17,8 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  ensureCachedSession();
-  const syncMeta = getDataSyncMeta();
+  // Lightweight: warm static/in-memory cache only — pages call ensureSession for work.
+  const syncMeta = ensureCachedSession();
   const { period } = getAnalyticsData();
 
   return (

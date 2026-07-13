@@ -9,7 +9,9 @@ import {
 import { isExcludedHubSpotContact } from "../client-registry/hubspot-blocklist";
 import { getSacredRegistry } from "../client-registry/store";
 import {
+  buildRegistryCanonicalMap,
   canonicalizeHubSpotClientName,
+  canonicalizeHubSpotClientNameFast,
   formatHubSpotBenefactorLabel,
   matchRegistryRecord,
 } from "../client-registry/name-match";
@@ -237,8 +239,13 @@ export async function fetchAllHubSpotTickets(): Promise<Ticket[]> {
 
 export function normalizeTicketsByRegistry(tickets: Ticket[]): Ticket[] {
   const registry = getSacredRegistry();
+  const exactMap = buildRegistryCanonicalMap(registry);
   return tickets.map((t) => {
-    const canonical = canonicalizeHubSpotClientName(t.client, registry);
+    const canonical = canonicalizeHubSpotClientNameFast(
+      t.client,
+      exactMap,
+      registry
+    );
     return canonical === t.client ? t : { ...t, client: canonical };
   });
 }

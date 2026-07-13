@@ -1,11 +1,7 @@
 import "server-only";
 import analyticsJson from "@/data/analytics.json";
 import { getLiveAnalytics } from "./data-source";
-import {
-  filterAnalyticsData,
-  isExcludedHubSpotContact,
-} from "./client-registry/hubspot-blocklist";
-import { filterCancelledAnalyticsClients } from "./client-registry/filter-cancelled-analytics";
+import { isExcludedHubSpotContact } from "./client-registry/hubspot-blocklist";
 
 export interface AnalyticsClient {
   client: string;
@@ -60,7 +56,8 @@ export interface AnalyticsData {
 export const analyticsData = analyticsJson as AnalyticsData;
 
 export function getAnalyticsData(): AnalyticsData {
-  return filterCancelledAnalyticsClients(filterAnalyticsData(getLiveAnalytics()));
+  // getLiveAnalytics already applies blocklist + cancelled filters
+  return getLiveAnalytics();
 }
 
 export { isExcludedHubSpotContact };

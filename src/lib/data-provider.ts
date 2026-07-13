@@ -10,13 +10,13 @@ export type { DashboardLiveSnapshot };
 let snapshotCache: { version: string; snapshot: DashboardLiveSnapshot } | null = null;
 
 export function getDashboardLiveSnapshot(): DashboardLiveSnapshot {
-  const version = getRegistryVersion();
+  const syncMeta = getDataSyncMeta();
+  const version = `${getRegistryVersion()}:${syncMeta.lastSyncedAt ?? "static"}:${syncMeta.ticketCount}`;
   if (snapshotCache?.version === version) {
     return snapshotCache.snapshot;
   }
 
   const data = getAnalyticsData();
-  const syncMeta = getDataSyncMeta();
   const monthly = data.monthly;
   const mayVsApr =
     monthly.length >= 2

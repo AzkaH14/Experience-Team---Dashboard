@@ -2,8 +2,8 @@
   "period": "Nov 2025 – Jul 2026",
   "source": "HubSpot CRM API (live sync)",
   "kpis": {
-    "totalTickets": 5749,
-    "uniqueClients": 115,
+    "totalTickets": 5662,
+    "uniqueClients": 110,
     "serviceCategories": 15,
     "distinctSubServices": 58
   },
@@ -14,57 +14,57 @@
     },
     {
       "month": "Dec 2025",
-      "tickets": 411
+      "tickets": 401
     },
     {
       "month": "Jan 2026",
-      "tickets": 511
+      "tickets": 505
     },
     {
       "month": "Feb 2026",
-      "tickets": 565
+      "tickets": 557
     },
     {
       "month": "Mar 2026",
-      "tickets": 781
+      "tickets": 776
     },
     {
       "month": "Apr 2026",
-      "tickets": 876
+      "tickets": 858
     },
     {
       "month": "May 2026",
-      "tickets": 868
+      "tickets": 852
     },
     {
       "month": "Jun 2026",
-      "tickets": 954
+      "tickets": 929
     },
     {
       "month": "Jul 2026",
-      "tickets": 429
+      "tickets": 430
     }
   ],
   "cities": [
     {
       "city": "Karachi",
-      "tickets": 2299,
-      "pct": 39.99
+      "tickets": 2260,
+      "pct": 39.92
     },
     {
       "city": "Islamabad",
-      "tickets": 2004,
-      "pct": 34.86
+      "tickets": 2011,
+      "pct": 35.52
     },
     {
       "city": "Lahore",
-      "tickets": 1366,
-      "pct": 23.76
+      "tickets": 1311,
+      "pct": 23.15
     },
     {
       "city": "Lodhran",
       "tickets": 32,
-      "pct": 0.56
+      "pct": 0.57
     },
     {
       "city": "Gujranwala",
@@ -79,7 +79,7 @@
     {
       "city": "Rawalpindi",
       "tickets": 14,
-      "pct": 0.24
+      "pct": 0.25
     },
     {
       "city": "Multan",
@@ -95,62 +95,62 @@
   "categories": [
     {
       "category": "Errand Services/Non-emergency services",
-      "tickets": 2778,
-      "pct": 48.32,
-      "clients": 107
+      "tickets": 2756,
+      "pct": 48.68,
+      "clients": 102
     },
     {
       "category": "Medical Errands (non-emergency)",
-      "tickets": 1054,
-      "pct": 18.33,
-      "clients": 83
+      "tickets": 1037,
+      "pct": 18.32,
+      "clients": 81
     },
     {
       "category": "Healthcare Services",
-      "tickets": 651,
-      "pct": 11.32,
-      "clients": 86
+      "tickets": 637,
+      "pct": 11.25,
+      "clients": 83
     },
     {
       "category": "Psychologist Call",
-      "tickets": 402,
-      "pct": 6.99,
-      "clients": 52
+      "tickets": 390,
+      "pct": 6.89,
+      "clients": 50
     },
     {
       "category": "Domestic Services",
-      "tickets": 237,
-      "pct": 4.12,
-      "clients": 72
+      "tickets": 225,
+      "pct": 3.97,
+      "clients": 68
     },
     {
       "category": "Experience",
-      "tickets": 220,
-      "pct": 3.83,
+      "tickets": 219,
+      "pct": 3.87,
       "clients": 83
     },
     {
       "category": "Onboarding",
-      "tickets": 172,
-      "pct": 2.99,
-      "clients": 72
+      "tickets": 162,
+      "pct": 2.86,
+      "clients": 68
     },
     {
       "category": "Travel Services",
-      "tickets": 102,
-      "pct": 1.77,
-      "clients": 35
+      "tickets": 99,
+      "pct": 1.75,
+      "clients": 33
     },
     {
       "category": "Emergency Services",
-      "tickets": 46,
-      "pct": 0.8,
-      "clients": 29
+      "tickets": 44,
+      "pct": 0.78,
+      "clients": 27
     },
     {
       "category": "Internal Information Request",
       "tickets": 43,
-      "pct": 0.75,
+      "pct": 0.76,
       "clients": 28
     },
     {
@@ -166,16 +166,16 @@
       "clients": 8
     },
     {
-      "category": "Offboarding",
-      "tickets": 8,
-      "pct": 0.14,
-      "clients": 7
+      "category": "Engagement Call",
+      "tickets": 10,
+      "pct": 0.18,
+      "clients": 9
     },
     {
-      "category": "Engagement Call",
-      "tickets": 2,
-      "pct": 0.03,
-      "clients": 2
+      "category": "Offboarding",
+      "tickets": 6,
+      "pct": 0.11,
+      "clients": 5
     },
     {
       "category": "Complaints",
@@ -188,14 +188,14 @@
     {
       "client": "Javeria Fatima",
       "city": "Islamabad",
-      "tickets": 530,
+      "tickets": 529,
       "email": "jfzaidi@hotmail.com",
-      "topServices": "Financial Assistance - Online (193); General FSO Assistance (62); Grocery Purchasing & Delivery (50)"
+      "topServices": "Financial Assistance - Online (193); General FSO Assistance (61); Grocery Purchasing & Delivery (50)"
     },
     {
       "client": "Durdana Farid",
       "city": "Islamabad",
-      "tickets": 365,
+      "tickets": 366,
       "email": "durdana.78@gmail.com",
       "topServices": "Financial Assistance - Online (186); Other (35); Grocery Purchasing & Delivery (32)"
     },
@@ -258,9 +258,16 @@
     {
       "client": "Shazia Afzal",
       "city": "Karachi",
-      "tickets": 90,
+      "tickets": 89,
       "email": "drshaziasiddique@yahoo.com",
       "topServices": "Physiotheraphy (Paid Visit) (30); General FSO Assistance (11); Grocery Purchasing & Delivery (9)"
+    },
+    {
+      "client": "Zohare Haider",
+      "city": "Islamabad",
+      "tickets": 88,
+      "email": "zoharehaider@gmail.com",
+      "topServices": "General FSO Assistance (41); Other (16); Mohsyn Doctor (Free Visit) (6)"
     },
     {
       "client": "Mamnoon Zaidi",
@@ -282,13 +289,6 @@
       "tickets": 86,
       "email": "subzwari@gmail.com",
       "topServices": "General FSO Assistance (20); Engagement Calls - Online (20); Accessories Purchasing & Delivery (6)"
-    },
-    {
-      "client": "Zohare Haider",
-      "city": "Islamabad",
-      "tickets": 86,
-      "email": "zoharehaider@gmail.com",
-      "topServices": "General FSO Assistance (41); Other (16); Mohsyn Doctor (Free Visit) (6)"
     },
     {
       "client": "Ahsan Yousufzai",
@@ -329,7 +329,7 @@
   "topSubServices": [
     {
       "subService": "General FSO Assistance",
-      "tickets": 910
+      "tickets": 901
     },
     {
       "subService": "Financial Assistance - Online",
@@ -337,39 +337,39 @@
     },
     {
       "subService": "Other",
-      "tickets": 635
+      "tickets": 628
     },
     {
       "subService": "Engagement Calls - Online",
-      "tickets": 407
+      "tickets": 396
     },
     {
       "subService": "Physiotheraphy (Paid Visit)",
-      "tickets": 353
+      "tickets": 345
     },
     {
       "subService": "Medicine Arrangement & Delivery",
-      "tickets": 316
+      "tickets": 312
     },
     {
       "subService": "Grocery Purchasing & Delivery",
-      "tickets": 274
+      "tickets": 273
     },
     {
       "subService": "Doctor Appointment Arrangement - In Person",
-      "tickets": 219
+      "tickets": 216
     },
     {
       "subService": "Mohsyn Doctor (Free Visit)",
-      "tickets": 210
+      "tickets": 207
     },
     {
       "subService": "Lab Test / Report Collection",
-      "tickets": 170
+      "tickets": 164
     },
     {
       "subService": "Accessories Purchasing & Delivery",
-      "tickets": 127
+      "tickets": 126
     },
     {
       "subService": "Financial Assistance - In Person",
@@ -381,23 +381,23 @@
     },
     {
       "subService": "House Maintenance",
-      "tickets": 95
+      "tickets": 93
     },
     {
       "subService": "Gift / Flower Delivery Assistance",
-      "tickets": 90
+      "tickets": 89
     },
     {
       "subService": "Logistics Services",
-      "tickets": 88
+      "tickets": 86
     },
     {
       "subService": "Market Information & Inquiry- In Person",
-      "tickets": 79
+      "tickets": 75
     },
     {
       "subService": "Logistics Planning Exercise",
-      "tickets": 68
+      "tickets": 63
     },
     {
       "subService": "Market Information & Inquiry- Online",
@@ -405,7 +405,7 @@
     },
     {
       "subService": "Doctor Calls",
-      "tickets": 52
+      "tickets": 49
     },
     {
       "subService": "Caretaker Arrangement",
@@ -413,11 +413,11 @@
     },
     {
       "subService": "Medical Equipment Procurement",
-      "tickets": 45
+      "tickets": 44
     },
     {
       "subService": "Travelling Assistance",
-      "tickets": 42
+      "tickets": 40
     },
     {
       "subService": "Finance- Internal Information",
@@ -425,589 +425,564 @@
     },
     {
       "subService": "Document Creation / Attestation / Correction",
-      "tickets": 38
+      "tickets": 36
     }
   ],
   "pareto": [
     {
       "rank": 1,
-      "cumulativePct": 9.22,
-      "tickets": 530
+      "cumulativePct": 9.34,
+      "tickets": 529
     },
     {
       "rank": 2,
-      "cumulativePct": 15.57,
-      "tickets": 365
+      "cumulativePct": 15.81,
+      "tickets": 366
     },
     {
       "rank": 3,
-      "cumulativePct": 20.32,
+      "cumulativePct": 20.63,
       "tickets": 273
     },
     {
       "rank": 4,
-      "cumulativePct": 24,
+      "cumulativePct": 24.37,
       "tickets": 212
     },
     {
       "rank": 5,
-      "cumulativePct": 27.22,
+      "cumulativePct": 27.64,
       "tickets": 185
     },
     {
       "rank": 6,
-      "cumulativePct": 29.45,
+      "cumulativePct": 29.9,
       "tickets": 128
     },
     {
       "rank": 7,
-      "cumulativePct": 31.62,
+      "cumulativePct": 32.11,
       "tickets": 125
     },
     {
       "rank": 8,
-      "cumulativePct": 33.62,
+      "cumulativePct": 34.14,
       "tickets": 115
     },
     {
       "rank": 9,
-      "cumulativePct": 35.45,
+      "cumulativePct": 35.99,
       "tickets": 105
     },
     {
       "rank": 10,
-      "cumulativePct": 37.21,
+      "cumulativePct": 37.78,
       "tickets": 101
     },
     {
       "rank": 11,
-      "cumulativePct": 38.77,
-      "tickets": 90
+      "cumulativePct": 39.35,
+      "tickets": 89
     },
     {
       "rank": 12,
-      "cumulativePct": 40.3,
+      "cumulativePct": 40.9,
       "tickets": 88
     },
     {
       "rank": 13,
-      "cumulativePct": 41.82,
-      "tickets": 87
+      "cumulativePct": 42.46,
+      "tickets": 88
     },
     {
       "rank": 14,
-      "cumulativePct": 43.31,
-      "tickets": 86
+      "cumulativePct": 44,
+      "tickets": 87
     },
     {
       "rank": 15,
-      "cumulativePct": 44.81,
+      "cumulativePct": 45.51,
       "tickets": 86
     },
     {
       "rank": 16,
-      "cumulativePct": 46.3,
+      "cumulativePct": 47.03,
       "tickets": 86
     },
     {
       "rank": 17,
-      "cumulativePct": 47.76,
+      "cumulativePct": 48.52,
       "tickets": 84
     },
     {
       "rank": 18,
-      "cumulativePct": 49.23,
+      "cumulativePct": 50,
       "tickets": 84
     },
     {
       "rank": 19,
-      "cumulativePct": 50.6,
+      "cumulativePct": 51.4,
       "tickets": 79
     },
     {
       "rank": 20,
-      "cumulativePct": 51.82,
+      "cumulativePct": 52.63,
       "tickets": 70
     },
     {
       "rank": 21,
-      "cumulativePct": 52.93,
+      "cumulativePct": 53.76,
       "tickets": 64
     },
     {
       "rank": 22,
-      "cumulativePct": 54.03,
+      "cumulativePct": 54.87,
       "tickets": 63
     },
     {
       "rank": 23,
-      "cumulativePct": 55.12,
+      "cumulativePct": 55.99,
       "tickets": 63
     },
     {
       "rank": 24,
-      "cumulativePct": 56.18,
+      "cumulativePct": 57.06,
       "tickets": 61
     },
     {
       "rank": 25,
-      "cumulativePct": 57.24,
+      "cumulativePct": 58.14,
       "tickets": 61
     },
     {
       "rank": 26,
-      "cumulativePct": 58.29,
+      "cumulativePct": 59.2,
       "tickets": 60
     },
     {
       "rank": 27,
-      "cumulativePct": 59.3,
+      "cumulativePct": 60.23,
       "tickets": 58
     },
     {
       "rank": 28,
-      "cumulativePct": 60.27,
+      "cumulativePct": 61.22,
       "tickets": 56
     },
     {
       "rank": 29,
-      "cumulativePct": 61.23,
-      "tickets": 55
+      "cumulativePct": 62.2,
+      "tickets": 56
     },
     {
       "rank": 30,
-      "cumulativePct": 62.18,
+      "cumulativePct": 63.18,
       "tickets": 55
     },
     {
       "rank": 31,
-      "cumulativePct": 63.14,
+      "cumulativePct": 64.15,
       "tickets": 55
     },
     {
       "rank": 32,
-      "cumulativePct": 64.1,
+      "cumulativePct": 65.12,
       "tickets": 55
     },
     {
       "rank": 33,
-      "cumulativePct": 65.04,
+      "cumulativePct": 66.07,
       "tickets": 54
     },
     {
       "rank": 34,
-      "cumulativePct": 65.96,
+      "cumulativePct": 67.01,
       "tickets": 53
     },
     {
       "rank": 35,
-      "cumulativePct": 66.83,
+      "cumulativePct": 67.89,
       "tickets": 50
     },
     {
       "rank": 36,
-      "cumulativePct": 67.68,
-      "tickets": 49
+      "cumulativePct": 68.77,
+      "tickets": 50
     },
     {
       "rank": 37,
-      "cumulativePct": 68.53,
+      "cumulativePct": 69.64,
       "tickets": 49
     },
     {
       "rank": 38,
-      "cumulativePct": 69.37,
+      "cumulativePct": 70.49,
       "tickets": 48
     },
     {
       "rank": 39,
-      "cumulativePct": 70.19,
+      "cumulativePct": 71.32,
       "tickets": 47
     },
     {
       "rank": 40,
-      "cumulativePct": 70.99,
+      "cumulativePct": 72.13,
       "tickets": 46
     },
     {
       "rank": 41,
-      "cumulativePct": 71.79,
+      "cumulativePct": 72.94,
       "tickets": 46
     },
     {
       "rank": 42,
-      "cumulativePct": 72.55,
+      "cumulativePct": 73.72,
       "tickets": 44
     },
     {
       "rank": 43,
-      "cumulativePct": 73.32,
-      "tickets": 44
+      "cumulativePct": 74.46,
+      "tickets": 42
     },
     {
       "rank": 44,
-      "cumulativePct": 74.05,
+      "cumulativePct": 75.2,
       "tickets": 42
     },
     {
       "rank": 45,
-      "cumulativePct": 74.78,
-      "tickets": 42
+      "cumulativePct": 75.93,
+      "tickets": 41
     },
     {
       "rank": 46,
-      "cumulativePct": 75.49,
+      "cumulativePct": 76.65,
       "tickets": 41
     },
     {
       "rank": 47,
-      "cumulativePct": 76.2,
-      "tickets": 41
-    },
-    {
-      "rank": 48,
-      "cumulativePct": 76.9,
+      "cumulativePct": 77.36,
       "tickets": 40
     },
     {
-      "rank": 49,
-      "cumulativePct": 77.58,
+      "rank": 48,
+      "cumulativePct": 78.05,
       "tickets": 39
     },
     {
-      "rank": 50,
-      "cumulativePct": 78.24,
+      "rank": 49,
+      "cumulativePct": 78.72,
       "tickets": 38
     },
     {
+      "rank": 50,
+      "cumulativePct": 79.37,
+      "tickets": 37
+    },
+    {
       "rank": 51,
-      "cumulativePct": 78.87,
-      "tickets": 36
+      "cumulativePct": 79.97,
+      "tickets": 34
     },
     {
       "rank": 52,
-      "cumulativePct": 79.46,
+      "cumulativePct": 80.57,
       "tickets": 34
     },
     {
       "rank": 53,
-      "cumulativePct": 80.03,
+      "cumulativePct": 81.16,
       "tickets": 33
     },
     {
       "rank": 54,
-      "cumulativePct": 80.61,
+      "cumulativePct": 81.74,
       "tickets": 33
     },
     {
       "rank": 55,
-      "cumulativePct": 81.18,
-      "tickets": 33
+      "cumulativePct": 82.3,
+      "tickets": 32
     },
     {
       "rank": 56,
-      "cumulativePct": 81.74,
+      "cumulativePct": 82.87,
       "tickets": 32
     },
     {
       "rank": 57,
-      "cumulativePct": 82.29,
+      "cumulativePct": 83.43,
       "tickets": 32
     },
     {
       "rank": 58,
-      "cumulativePct": 82.85,
+      "cumulativePct": 84,
       "tickets": 32
     },
     {
       "rank": 59,
-      "cumulativePct": 83.41,
-      "tickets": 32
+      "cumulativePct": 84.55,
+      "tickets": 31
     },
     {
       "rank": 60,
-      "cumulativePct": 83.95,
+      "cumulativePct": 85.09,
       "tickets": 31
     },
     {
       "rank": 61,
-      "cumulativePct": 84.48,
-      "tickets": 31
+      "cumulativePct": 85.62,
+      "tickets": 30
     },
     {
       "rank": 62,
-      "cumulativePct": 85.01,
+      "cumulativePct": 86.15,
       "tickets": 30
     },
     {
       "rank": 63,
-      "cumulativePct": 85.53,
+      "cumulativePct": 86.68,
       "tickets": 30
     },
     {
       "rank": 64,
-      "cumulativePct": 86.05,
-      "tickets": 30
+      "cumulativePct": 87.2,
+      "tickets": 29
     },
     {
       "rank": 65,
-      "cumulativePct": 86.54,
+      "cumulativePct": 87.69,
       "tickets": 28
     },
     {
       "rank": 66,
-      "cumulativePct": 87.02,
+      "cumulativePct": 88.18,
       "tickets": 28
     },
     {
       "rank": 67,
-      "cumulativePct": 87.51,
-      "tickets": 28
+      "cumulativePct": 88.66,
+      "tickets": 27
     },
     {
       "rank": 68,
-      "cumulativePct": 87.98,
+      "cumulativePct": 89.14,
       "tickets": 27
     },
     {
       "rank": 69,
-      "cumulativePct": 88.45,
+      "cumulativePct": 89.61,
       "tickets": 27
     },
     {
       "rank": 70,
-      "cumulativePct": 88.92,
+      "cumulativePct": 90.09,
       "tickets": 27
     },
     {
       "rank": 71,
-      "cumulativePct": 89.39,
+      "cumulativePct": 90.57,
       "tickets": 27
     },
     {
       "rank": 72,
-      "cumulativePct": 89.86,
+      "cumulativePct": 91.05,
       "tickets": 27
     },
     {
       "rank": 73,
-      "cumulativePct": 90.33,
-      "tickets": 27
-    },
-    {
-      "rank": 74,
-      "cumulativePct": 90.78,
+      "cumulativePct": 91.5,
       "tickets": 26
     },
     {
+      "rank": 74,
+      "cumulativePct": 91.93,
+      "tickets": 24
+    },
+    {
       "rank": 75,
-      "cumulativePct": 91.2,
+      "cumulativePct": 92.35,
       "tickets": 24
     },
     {
       "rank": 76,
-      "cumulativePct": 91.62,
-      "tickets": 24
+      "cumulativePct": 92.76,
+      "tickets": 23
     },
     {
       "rank": 77,
-      "cumulativePct": 92,
+      "cumulativePct": 93.15,
       "tickets": 22
     },
     {
       "rank": 78,
-      "cumulativePct": 92.38,
-      "tickets": 22
+      "cumulativePct": 93.52,
+      "tickets": 21
     },
     {
       "rank": 79,
-      "cumulativePct": 92.76,
-      "tickets": 22
+      "cumulativePct": 93.89,
+      "tickets": 21
     },
     {
       "rank": 80,
-      "cumulativePct": 93.13,
+      "cumulativePct": 94.26,
       "tickets": 21
     },
     {
       "rank": 81,
-      "cumulativePct": 93.49,
-      "tickets": 21
+      "cumulativePct": 94.61,
+      "tickets": 20
     },
     {
       "rank": 82,
-      "cumulativePct": 93.86,
-      "tickets": 21
+      "cumulativePct": 94.97,
+      "tickets": 20
     },
     {
       "rank": 83,
-      "cumulativePct": 94.21,
-      "tickets": 20
-    },
-    {
-      "rank": 84,
-      "cumulativePct": 94.56,
-      "tickets": 20
-    },
-    {
-      "rank": 85,
-      "cumulativePct": 94.89,
+      "cumulativePct": 95.3,
       "tickets": 19
     },
     {
-      "rank": 86,
-      "cumulativePct": 95.18,
+      "rank": 84,
+      "cumulativePct": 95.6,
       "tickets": 17
     },
     {
-      "rank": 87,
-      "cumulativePct": 95.46,
+      "rank": 85,
+      "cumulativePct": 95.88,
       "tickets": 16
+    },
+    {
+      "rank": 86,
+      "cumulativePct": 96.17,
+      "tickets": 16
+    },
+    {
+      "rank": 87,
+      "cumulativePct": 96.43,
+      "tickets": 15
     },
     {
       "rank": 88,
-      "cumulativePct": 95.74,
-      "tickets": 16
+      "cumulativePct": 96.7,
+      "tickets": 15
     },
     {
       "rank": 89,
-      "cumulativePct": 96,
+      "cumulativePct": 96.96,
       "tickets": 15
     },
     {
       "rank": 90,
-      "cumulativePct": 96.26,
-      "tickets": 15
-    },
-    {
-      "rank": 91,
-      "cumulativePct": 96.52,
-      "tickets": 15
-    },
-    {
-      "rank": 92,
-      "cumulativePct": 96.76,
+      "cumulativePct": 97.21,
       "tickets": 14
     },
     {
+      "rank": 91,
+      "cumulativePct": 97.42,
+      "tickets": 12
+    },
+    {
+      "rank": 92,
+      "cumulativePct": 97.63,
+      "tickets": 12
+    },
+    {
       "rank": 93,
-      "cumulativePct": 96.97,
+      "cumulativePct": 97.85,
       "tickets": 12
     },
     {
       "rank": 94,
-      "cumulativePct": 97.18,
-      "tickets": 12
+      "cumulativePct": 98.04,
+      "tickets": 11
     },
     {
       "rank": 95,
-      "cumulativePct": 97.39,
-      "tickets": 12
+      "cumulativePct": 98.23,
+      "tickets": 11
     },
     {
       "rank": 96,
-      "cumulativePct": 97.58,
-      "tickets": 11
-    },
-    {
-      "rank": 97,
-      "cumulativePct": 97.77,
-      "tickets": 11
-    },
-    {
-      "rank": 98,
-      "cumulativePct": 97.96,
-      "tickets": 11
-    },
-    {
-      "rank": 99,
-      "cumulativePct": 98.14,
+      "cumulativePct": 98.41,
       "tickets": 10
     },
     {
-      "rank": 100,
-      "cumulativePct": 98.3,
+      "rank": 97,
+      "cumulativePct": 98.57,
       "tickets": 9
+    },
+    {
+      "rank": 98,
+      "cumulativePct": 98.73,
+      "tickets": 9
+    },
+    {
+      "rank": 99,
+      "cumulativePct": 98.87,
+      "tickets": 8
+    },
+    {
+      "rank": 100,
+      "cumulativePct": 99.01,
+      "tickets": 8
     },
     {
       "rank": 101,
-      "cumulativePct": 98.45,
-      "tickets": 9
+      "cumulativePct": 99.13,
+      "tickets": 7
     },
     {
       "rank": 102,
-      "cumulativePct": 98.61,
-      "tickets": 9
+      "cumulativePct": 99.26,
+      "tickets": 7
     },
     {
       "rank": 103,
-      "cumulativePct": 98.75,
-      "tickets": 8
+      "cumulativePct": 99.38,
+      "tickets": 7
     },
     {
       "rank": 104,
-      "cumulativePct": 98.89,
-      "tickets": 8
-    },
-    {
-      "rank": 105,
-      "cumulativePct": 99.03,
-      "tickets": 8
-    },
-    {
-      "rank": 106,
-      "cumulativePct": 99.15,
-      "tickets": 7
-    },
-    {
-      "rank": 107,
-      "cumulativePct": 99.27,
-      "tickets": 7
-    },
-    {
-      "rank": 108,
-      "cumulativePct": 99.39,
-      "tickets": 7
-    },
-    {
-      "rank": 109,
       "cumulativePct": 99.51,
       "tickets": 7
     },
     {
-      "rank": 110,
+      "rank": 105,
       "cumulativePct": 99.63,
       "tickets": 7
     },
     {
-      "rank": 111,
+      "rank": 106,
       "cumulativePct": 99.74,
       "tickets": 6
     },
     {
-      "rank": 112,
+      "rank": 107,
       "cumulativePct": 99.84,
       "tickets": 6
     },
     {
-      "rank": 113,
+      "rank": 108,
       "cumulativePct": 99.93,
       "tickets": 5
     },
     {
-      "rank": 114,
+      "rank": 109,
       "cumulativePct": 99.98,
       "tickets": 3
     },
     {
-      "rank": 115,
+      "rank": 110,
       "cumulativePct": 100,
       "tickets": 1
     }
   ],
   "forecast": {
-    "jun2026": 885,
-    "slopePerMonth": 49.2,
+    "jun2026": 869,
+    "slopePerMonth": 48.1,
     "historical": [
       {
         "month": "Nov 2025",
@@ -1015,62 +990,62 @@
       },
       {
         "month": "Dec 2025",
-        "tickets": 411
+        "tickets": 401
       },
       {
         "month": "Jan 2026",
-        "tickets": 511
+        "tickets": 505
       },
       {
         "month": "Feb 2026",
-        "tickets": 565
+        "tickets": 557
       },
       {
         "month": "Mar 2026",
-        "tickets": 781
+        "tickets": 776
       },
       {
         "month": "Apr 2026",
-        "tickets": 876
+        "tickets": 858
       },
       {
         "month": "May 2026",
-        "tickets": 868
+        "tickets": 852
       },
       {
         "month": "Jun 2026",
-        "tickets": 954
+        "tickets": 929
       },
       {
         "month": "Jul 2026",
-        "tickets": 429
+        "tickets": 430
       }
     ]
   },
   "cityMonth": {
     "Jul 2026": {
-      "Islamabad": 141,
-      "Karachi": 197,
-      "Lahore": 90,
+      "Islamabad": 150,
+      "Karachi": 190,
+      "Lahore": 89,
       "Rawalpindi": 1
     },
     "Jun 2026": {
-      "Karachi": 426,
+      "Karachi": 402,
       "Islamabad": 277,
-      "Lahore": 245,
+      "Lahore": 244,
       "Lodhran": 3,
       "Gujranwala": 3
     },
     "May 2026": {
-      "Karachi": 366,
+      "Karachi": 358,
       "Islamabad": 291,
-      "Lahore": 203,
+      "Lahore": 195,
       "Lodhran": 7,
       "Rawalpindi": 1
     },
     "Apr 2026": {
-      "Islamabad": 285,
-      "Lahore": 216,
+      "Islamabad": 284,
+      "Lahore": 199,
       "Karachi": 367,
       "Lodhran": 5,
       "Rawalpindi": 1,
@@ -1080,15 +1055,15 @@
     "Mar 2026": {
       "Karachi": 291,
       "Islamabad": 274,
-      "Lahore": 191,
+      "Lahore": 186,
       "Lodhran": 8,
       "Rawalpindi": 5,
       "Other": 1,
       "Gujranwala": 11
     },
     "Feb 2026": {
-      "Lahore": 139,
-      "Islamabad": 187,
+      "Lahore": 132,
+      "Islamabad": 186,
       "Karachi": 231,
       "Gujranwala": 1,
       "Lodhran": 2,
@@ -1098,14 +1073,14 @@
     "Jan 2026": {
       "Karachi": 185,
       "Islamabad": 190,
-      "Lahore": 125,
+      "Lahore": 119,
       "Lodhran": 3,
       "Other": 8
     },
     "Dec 2025": {
       "Karachi": 147,
       "Islamabad": 186,
-      "Lahore": 71,
+      "Lahore": 61,
       "Other": 3,
       "Rawalpindi": 2,
       "Lodhran": 2
@@ -1122,23 +1097,23 @@
   },
   "monteCarlo": {
     "simulations": 500,
-    "mean": 638.8,
-    "std": 217.9,
-    "p10": 585,
-    "p50": 641,
-    "p90": 696
+    "mean": 629.1,
+    "std": 211.2,
+    "p10": 571,
+    "p50": 624,
+    "p90": 684
   },
   "insights": [
-    "Live sync: 5,749 tickets across 115 clients (Nov 2025 – Jul 2026).",
-    "Errand / non-emergency services: 48.32% of volume.",
-    "Top city: Karachi (39.99% of tickets).",
-    "Top client: Javeria Fatima (530 tickets).",
-    "Top 10 clients: 37.2% of total volume.",
-    "Latest month Jul 2026: 429 tickets."
+    "Live sync: 5,662 tickets across 110 clients (Nov 2025 – Jul 2026).",
+    "Errand / non-emergency services: 48.68% of volume.",
+    "Top city: Karachi (39.92% of tickets).",
+    "Top client: Javeria Fatima (529 tickets).",
+    "Top 10 clients: 37.8% of total volume.",
+    "Latest month Jul 2026: 430 tickets."
   ],
   "recommendations": [
-    "Staff to P90 forecast (~696 tickets/month) while targeting median (~641).",
-    "Proactive engagement for top 10 clients (37.2% concentration).",
+    "Staff to P90 forecast (~684 tickets/month) while targeting median (~624).",
+    "Proactive engagement for top 10 clients (37.8% concentration).",
     "Review underutilising clients (no ticket in 28+ days) on Engagement Calendar.",
     "Enforce ticket_category on create — reduces Unspecified/QA volume."
   ],
@@ -1146,13 +1121,13 @@
     {
       "client": "Javeria Fatima",
       "city": "Islamabad",
-      "tickets": 530,
+      "tickets": 529,
       "email": "jfzaidi@hotmail.com"
     },
     {
       "client": "Durdana Farid",
       "city": "Islamabad",
-      "tickets": 365,
+      "tickets": 366,
       "email": "durdana.78@gmail.com"
     },
     {
@@ -1206,8 +1181,14 @@
     {
       "client": "Shazia Afzal",
       "city": "Karachi",
-      "tickets": 90,
+      "tickets": 89,
       "email": "drshaziasiddique@yahoo.com"
+    },
+    {
+      "client": "Zohare Haider",
+      "city": "Islamabad",
+      "tickets": 88,
+      "email": "zoharehaider@gmail.com"
     },
     {
       "client": "Mamnoon Zaidi",
@@ -1226,12 +1207,6 @@
       "city": "Karachi",
       "tickets": 86,
       "email": "subzwari@gmail.com"
-    },
-    {
-      "client": "Zohare Haider",
-      "city": "Islamabad",
-      "tickets": 86,
-      "email": "zoharehaider@gmail.com"
     },
     {
       "client": "Ahsan Yousufzai",
@@ -1306,6 +1281,12 @@
       "email": "saad.ali.khan75@gmail.com"
     },
     {
+      "client": "Mehreen Tahir",
+      "city": "Karachi",
+      "tickets": 56,
+      "email": "zehraali90@gmail.com"
+    },
+    {
       "client": "Umair Y Khan",
       "city": "Karachi",
       "tickets": 56,
@@ -1330,12 +1311,6 @@
       "email": "shahzadakbar6160@gmail.com"
     },
     {
-      "client": "Mehreen Tahir",
-      "city": "Karachi",
-      "tickets": 55,
-      "email": "zehraali90@gmail.com"
-    },
-    {
       "client": "Affan Ahmed",
       "city": "Lahore",
       "tickets": 54,
@@ -1348,16 +1323,16 @@
       "email": "syedahsanbaqi@gmail.com"
     },
     {
+      "client": "Yousaf Majid",
+      "city": "Islamabad",
+      "tickets": 50,
+      "email": "yousaf.majid@gmail.com"
+    },
+    {
       "client": "Noor Noman",
       "city": "Karachi",
       "tickets": 50,
       "email": "noorxnomanx@gmail.com"
-    },
-    {
-      "client": "Yousaf Majid",
-      "city": "Islamabad",
-      "tickets": 49,
-      "email": "yousaf.majid@gmail.com"
     },
     {
       "client": "Arif Kamruddin",
@@ -1388,12 +1363,6 @@
       "city": "Karachi",
       "tickets": 46,
       "email": "shehzadj@hotmail.com"
-    },
-    {
-      "client": "Abdul Rehman Nazar",
-      "city": "Lahore",
-      "tickets": 44,
-      "email": "abdulrehmannazar14@gmail.com"
     },
     {
       "client": "Mohammad Salman Khan",
@@ -1446,20 +1415,20 @@
     {
       "client": "Fahd Saghir",
       "city": "Islamabad",
-      "tickets": 36,
+      "tickets": 37,
       "email": "fahd.m.saghir@gmail.com"
+    },
+    {
+      "client": "Ziad Asghar",
+      "city": "Islamabad",
+      "tickets": 34,
+      "email": "ziad24@yahoo.com"
     },
     {
       "client": "Saqib Javed",
       "city": "Islamabad",
       "tickets": 34,
       "email": "saqmus@yahoo.com"
-    },
-    {
-      "client": "Ziad Asghar",
-      "city": "Islamabad",
-      "tickets": 33,
-      "email": "ziad24@yahoo.com"
     },
     {
       "client": "Tarim Wasim",
@@ -1528,6 +1497,12 @@
       "email": "wajiha.khan008@gmail.com"
     },
     {
+      "client": "Nisar Akbar",
+      "city": "Islamabad",
+      "tickets": 29,
+      "email": "anakbarmd@aol.com"
+    },
+    {
       "client": "Bilal Iqbal Hameed",
       "city": "Karachi",
       "tickets": 28,
@@ -1538,12 +1513,6 @@
       "city": "Islamabad",
       "tickets": 28,
       "email": "required@clientassessment.com"
-    },
-    {
-      "client": "Nisar Akbar",
-      "city": "Islamabad",
-      "tickets": 28,
-      "email": "anakbarmd@aol.com"
     },
     {
       "client": "Ensherah Khan",
@@ -1600,22 +1569,16 @@
       "email": "mohd.osamaali@gmail.com"
     },
     {
+      "client": "Nabeel Mian",
+      "city": "Islamabad",
+      "tickets": 23,
+      "email": "nabeel.mian@gmail.com"
+    },
+    {
       "client": "Natasha Kazmi",
       "city": "Karachi",
       "tickets": 22,
       "email": "natashamft@gmail.com"
-    },
-    {
-      "client": "Nabeel Mian",
-      "city": "Islamabad",
-      "tickets": 22,
-      "email": "nabeel.mian@gmail.com"
-    },
-    {
-      "client": "Syed Faraz Ali",
-      "city": "Lahore",
-      "tickets": 22,
-      "email": "syedfarazali.90@gmail.com"
     },
     {
       "client": "Shehryar Salam",
@@ -1726,12 +1689,6 @@
       "email": "azharbiabani@gmail.com"
     },
     {
-      "client": "Harris Mateen",
-      "city": "Karachi",
-      "tickets": 11,
-      "email": "harrismatin@gmail.com"
-    },
-    {
       "client": "Saima Jamshed",
       "city": "Karachi",
       "tickets": 10,
@@ -1750,12 +1707,6 @@
       "email": "sarwat_mw@hotmail.com"
     },
     {
-      "client": "Syed Shazib Sarwar",
-      "city": "Lahore",
-      "tickets": 9,
-      "email": "ssasz72@gmail.com"
-    },
-    {
       "client": "Ayesha Faheem",
       "city": "Islamabad",
       "tickets": 8,
@@ -1766,12 +1717,6 @@
       "city": "Lahore",
       "tickets": 8,
       "email": "umar10@gmail.com"
-    },
-    {
-      "client": "Abdul Rehman",
-      "city": "Lahore",
-      "tickets": 8,
-      "email": "abdulrehmannazar14@gmail.com"
     },
     {
       "client": "Umer Farooq Hussain",
@@ -1834,5 +1779,5 @@
       "email": "ali.a.mojo@gmail.com"
     }
   ],
-  "exportedAt": "2026-07-13T02:17:35.935Z"
+  "exportedAt": "2026-07-13T04:11:40.943Z"
 }

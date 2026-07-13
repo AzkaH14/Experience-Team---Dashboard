@@ -31,7 +31,15 @@ let tickets = filterExcludedTickets(raw).map((t) => ({
 }));
 
 if (process.env.CLIENT_REGISTRY_FILTER !== "false") {
-  tickets = tickets.filter((t) => matchRegistryRecord(t.client, registry) !== null);
+  tickets = tickets.filter((t) => {
+    const match = matchRegistryRecord(t.client, registry);
+    return match != null && match.status !== "cancelled";
+  });
+} else {
+  tickets = tickets.filter((t) => {
+    const match = matchRegistryRecord(t.client, registry);
+    return !match || match.status !== "cancelled";
+  });
 }
 
 const analytics = {

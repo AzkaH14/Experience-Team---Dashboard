@@ -184,3 +184,36 @@ export function canonicalizeHubSpotClientName(
   const formatted = formatHubSpotBenefactorLabel(hubspotName);
   return matchRegistryRecord(formatted, registry)?.benefactor ?? formatted;
 }
+
+/** Exact-key lookup map for fast ticket client canonicalization. */
+export function buildRegistryCanonicalMap(
+  registry: ClientRegistryRecord[]
+): Map<string, string> {
+  const map = new Map<string, string>();
+  for (const r of registry) {
+    for (const name of [r.benefactor, ...r.aliases]) {
+      const norm = normalizeRegistryName(name);
+      const compact = compactRegistryName(name);
+      if (norm) map.set(norm, r.benefactor);
+      if (compact) map.set(compact, r.benefactor);
+    }
+  }
+  return map;
+}
+
+export function canonicalizeHubSpotClientNameFast(
+  hubspotName: string,
+  exactMap: Map<string, string>,
+  registry: ClientRegistryRecord[]
+): string {
+  const formatted = formatHubSpotBenefactorLabel(hubspotName);
+  for (const label of hubSpotMatchLabels(formatted)) {
+    const norm = normalizeRegistryName(label);
+    const compact = compactRegistryName(label);
+    const hit =
+      (norm && exactMap.get(norm)) || (compact && exactMap.get(compact));
+    if (hit) return hit;
+  }
+  // Fall back to fuzzy match only when exact keys miss
+  return matchRegistryRecord(formatted, registry)?.benefactor ?? formatted;
+}

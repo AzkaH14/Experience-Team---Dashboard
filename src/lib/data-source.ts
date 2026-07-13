@@ -23,6 +23,7 @@ import { filterExcludedTickets, filterAnalyticsData } from "./client-registry/hu
 import {
   filterCancelledAnalyticsClients,
   filterCancelledTickets,
+  invalidateCancelledFilterCaches,
 } from "./client-registry/filter-cancelled-analytics";
 import { normalizeTicketsByRegistry } from "./integrations/hubspot-sync";
 import { isGoogleSheetsConfigured } from "./integrations/google-sheets";
@@ -95,10 +96,9 @@ const staticTickets = ticketsJson as Ticket[];
 const staticAnalytics = analyticsJson as AnalyticsData;
 
 /** On Vercel, skip merging 5k+ ticket insight notes into every request (reports load notes separately). */
+/** Ticket-notes merge is opt-in — keep default off for faster page loads. */
 function shouldMergeTicketInsightNotes(): boolean {
-  if (process.env.MOHSYN_MERGE_TICKET_NOTES === "true") return true;
-  if (process.env.MOHSYN_MERGE_TICKET_NOTES === "false") return false;
-  return !process.env.VERCEL;
+  return process.env.MOHSYN_MERGE_TICKET_NOTES === "true";
 }
 
 let mergedTicketsCache: { source: Ticket[]; merged: Ticket[] } | null = null;
@@ -285,6 +285,7 @@ export async function warmSession(
       };
       store.lastError = null;
       clearSessionDerived();
+      invalidateCancelledFilterCaches();
       invalidateMergedTicketsCache();
       invalidateMergedClientProfilesCache();
       invalidateReconcileCache();
