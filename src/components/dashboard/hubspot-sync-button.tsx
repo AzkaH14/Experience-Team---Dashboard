@@ -19,9 +19,9 @@ export function HubSpotSyncButton() {
         throw new Error(data.sync?.error ?? "Sync failed");
       }
       setMessage(
-        `Synced ${data.sync.ticketCount?.toLocaleString()} tickets · ${data.sync.clientCount} clients · birthdays updated`
+        `Synced ${data.sync.ticketCount?.toLocaleString()} tickets · ${data.sync.clientCount} clients. Dashboard updated — open other pages or refresh once to pick up the new snapshot on this server.`
       );
-      window.location.reload();
+      // Avoid full reload on Vercel: it often lands on a cold instance and shows stale bundled JSON.
     } catch (e) {
       setMessage(e instanceof Error ? e.message : "Sync failed");
     } finally {

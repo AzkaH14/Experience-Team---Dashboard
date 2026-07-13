@@ -42,7 +42,9 @@ export function setSacredRegistryCache(
 export function getSacredRegistry(): ClientRegistryRecord[] {
   const raw =
     runtimeRegistry ?? (registryJson as RegistryFile).clients;
-  return filterSacredRegistryClients(applyRegistrySupplement(raw));
+  return filterSacredRegistryClients(applyRegistrySupplement(raw)).filter(
+    (c) => c.status !== "cancelled"
+  );
 }
 
 export function buildRegistrySummary(clients: ClientRegistryRecord[]) {

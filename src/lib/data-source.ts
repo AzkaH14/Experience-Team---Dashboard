@@ -179,9 +179,18 @@ export async function warmSession(
 ): Promise<DataSyncMeta> {
   const force = options.force ?? false;
 
-  // Serverless: never pull thousands of HubSpot tickets during a page render.
-  // Use bundled static JSON; manual sync via POST /api/sync/hubspot only.
+  // Serverless: avoid HubSpot pulls on every page render.
+  // If a recent force-sync (manual / cron / auto) warmed this instance, reuse it.
   if (process.env.VERCEL && !force) {
+    const FRESH_MS = Number(process.env.HUBSPOT_CACHE_FRESH_MS ?? 12 * 60 * 1000);
+    if (
+      store.cache &&
+      Date.now() - store.cache.syncedAt < FRESH_MS &&
+      store.cache.registryVersion === getRegistryVersion()
+    ) {
+      ensureDerived(store.cache);
+      return getDataSyncMeta();
+    }
     const state = getStaticFallback();
     ensureDerived(state);
     return getDataSyncMeta();

@@ -1,6 +1,15 @@
 {
+  "crons": [
+    {
+      "path": "/api/cron/hubspot-sync",
+      "schedule": "*/10 * * * *"
+    }
+  ],
   "functions": {
     "src/app/api/sync/hubspot/route.ts": {
+      "maxDuration": 300
+    },
+    "src/app/api/cron/hubspot-sync/route.ts": {
       "maxDuration": 300
     },
     "src/app/api/sync/ticket-notes/route.ts": {

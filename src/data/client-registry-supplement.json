@@ -376,6 +376,54 @@
       "aliases": [
         "Romaisa"
       ]
+    },
+    {
+      "id": "muhammad-hassaan-anwar",
+      "benefactor": "Muhammad Hassaan Anwar",
+      "beneficiary": "Kishwar Sultana / Feroz Anwar Khan",
+      "city": "Karachi",
+      "signupDate": "2026-07-11",
+      "status": "active",
+      "aliases": [
+        "Muhammad Hassan",
+        "Muhammad Hassaan",
+        "MuhammadHassaan Anwar"
+      ]
+    },
+    {
+      "id": "huda-rizvi",
+      "benefactor": "Huda Rizvi",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-12",
+      "status": "active",
+      "aliases": [
+        "Syeda Huda",
+        "HudaRizvi"
+      ]
+    },
+    {
+      "id": "fahad-khan",
+      "benefactor": "Fahad Khan",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-12",
+      "status": "active",
+      "aliases": [
+        "Fahad",
+        "FahadKhan"
+      ]
+    },
+    {
+      "id": "rafay-aleem",
+      "benefactor": "Rafay Aleem",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-12",
+      "status": "active",
+      "aliases": [
+        "RafayAleem"
+      ]
     }
   ]
 }

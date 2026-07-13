@@ -353,6 +353,34 @@ const CLIENTS = [
     status: "pause",
     aliases: ["Omar Ali", "Omar A Ali"],
   },
+  {
+    benefactor: "Muhammad Hassaan Anwar",
+    beneficiary: "Kishwar Sultana / Feroz Anwar Khan",
+    city: "Karachi",
+    signupDate: "2026-07-11",
+    aliases: ["Muhammad Hassan", "Muhammad Hassaan", "MuhammadHassaan Anwar"],
+  },
+  {
+    benefactor: "Huda Rizvi",
+    beneficiary: "TBC",
+    city: "Karachi",
+    signupDate: "2026-07-12",
+    aliases: ["Syeda Huda", "HudaRizvi"],
+  },
+  {
+    benefactor: "Fahad Khan",
+    beneficiary: "TBC",
+    city: "Karachi",
+    signupDate: "2026-07-12",
+    aliases: ["Fahad", "FahadKhan"],
+  },
+  {
+    benefactor: "Rafay Aleem",
+    beneficiary: "TBC",
+    city: "Karachi",
+    signupDate: "2026-07-12",
+    aliases: ["RafayAleem"],
+  },
   // Other
   { benefactor: "Muhammad Umar Habib", beneficiary: "Bilquees Habib", city: "Other", signupDate: "2024-12-22" },
   {

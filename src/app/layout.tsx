@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AppSidebar } from "@/components/dashboard/app-sidebar";
+import { AutoHubSpotSync } from "@/components/dashboard/auto-hubspot-sync";
 import { getAnalyticsData } from "@/lib/analytics-data";
 import {
   ensureCachedSession,
@@ -26,6 +27,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body>
+        <AutoHubSpotSync />
         <div className="flex min-h-screen">
           <AppSidebar
             period={period}

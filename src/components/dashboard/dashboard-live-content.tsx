@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { DashboardLiveSnapshot } from "@/lib/types/dashboard";
 import { MetricCards } from "./metric-cards";
 import { DashboardCharts } from "./dashboard-charts";
@@ -33,7 +33,6 @@ export function DashboardLiveContent({ snapshot }: DashboardLiveContentProps) {
       if (data.dashboard) {
         setLive(data.dashboard);
         setError(data.dashboard.sync?.error ?? null);
-        window.location.reload();
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Sync failed");
@@ -41,6 +40,14 @@ export function DashboardLiveContent({ snapshot }: DashboardLiveContentProps) {
       setIsSyncing(false);
     }
   }, []);
+
+  // Keep the home dashboard fresh every ~8 minutes while this page is open
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (document.visibilityState === "visible") void syncFromHubSpot();
+    }, 8 * 60 * 1000);
+    return () => window.clearInterval(id);
+  }, [syncFromHubSpot]);
 
   const isHubSpot = live.sync?.source === "hubspot";
 
@@ -50,8 +57,10 @@ export function DashboardLiveContent({ snapshot }: DashboardLiveContentProps) {
         <div className="rounded-md border border-amber-200 bg-amber-50/80 px-4 py-3 text-sm text-amber-950">
           Showing legacy report data ({live.kpis.totalTickets.toLocaleString()} tickets
           {live.period ? `, ${live.period}` : ""}). Click <strong>Sync</strong> below to refresh
-          from HubSpot, or redeploy after running{" "}
-          <code className="rounded bg-amber-100 px-1">npm run rebuild:analytics</code> locally.
+          from HubSpot. On Vercel, Sync updates this session in memory — for a permanent snapshot,
+          redeploy after running{" "}
+          <code className="rounded bg-amber-100 px-1">node scripts/sync-hubspot-tickets.mjs</code>{" "}
+          locally.
         </div>
       )}
 
@@ -59,7 +68,7 @@ export function DashboardLiveContent({ snapshot }: DashboardLiveContentProps) {
         <div className="rounded-md border border-sky-200 bg-sky-50/80 px-4 py-3 text-sm text-sky-950">
           HubSpot snapshot bundled with this deploy ({live.kpis.totalTickets.toLocaleString()}{" "}
           tickets{live.period ? ` · ${live.period}` : ""}). Click <strong>Sync</strong> for a live
-          refresh from HubSpot API.
+          refresh (stays on this server instance — avoid a hard browser refresh right after).
         </div>
       )}
 
