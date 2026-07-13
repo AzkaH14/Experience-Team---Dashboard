@@ -5,8 +5,6 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboard,
   HeartPulse,
-  Ticket,
-  Truck,
   Bell,
   Settings,
   BookUser,
@@ -21,8 +19,6 @@ const navItems = [
   { href: "/engagement-calendar", label: "Engagement Calendar", icon: CalendarDays },
   { href: "/client-profiles", label: "Client Profiles", icon: BookUser },
   { href: "/family-reports", label: "Family Reports", icon: FileText },
-  { href: "/tickets", label: "Ticket Queue", icon: Ticket },
-  { href: "/fso", label: "FSO Operations", icon: Truck },
   { href: "/alerts", label: "Alerts", icon: Bell },
   { href: "/settings", label: "Integrations", icon: Settings },
 ];
