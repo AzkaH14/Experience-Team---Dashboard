@@ -299,6 +299,7 @@ const CLIENTS = [
     beneficiary: "Anwar Matin / Naseem Ahmed",
     city: "Karachi",
     signupDate: "2026-05-21",
+    status: "cancelled",
     aliases: ["Harris Matin", "HarrisMatin"],
   },
   { benefactor: "Abdul Rehman", beneficiary: "Abdul Hameed / Farzana Hameed", city: "Karachi", signupDate: "2026-05-21" },
