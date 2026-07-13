@@ -20,6 +20,10 @@ import { setHubSpotBirthdayCache } from "./client-registry/hubspot-birthdays";
 import { setHubSpotNotesCache } from "./client-registry/hubspot-notes";
 import { syncSacredRegistryFromSheet } from "./client-registry/sheet-sync";
 import { filterExcludedTickets, filterAnalyticsData } from "./client-registry/hubspot-blocklist";
+import {
+  filterCancelledAnalyticsClients,
+  filterCancelledTickets,
+} from "./client-registry/filter-cancelled-analytics";
 import { normalizeTicketsByRegistry } from "./integrations/hubspot-sync";
 import { isGoogleSheetsConfigured } from "./integrations/google-sheets";
 import {
@@ -109,7 +113,7 @@ function hasLiveCache(): boolean {
 
 function cachedTickets(): Ticket[] {
   const raw = store.cache ? store.cache.tickets : staticTickets;
-  const filtered = filterExcludedTickets(raw);
+  const filtered = filterCancelledTickets(filterExcludedTickets(raw));
   if (mergedTicketsCache?.source === filtered) {
     return mergedTicketsCache.merged;
   }
@@ -125,7 +129,7 @@ function cachedTickets(): Ticket[] {
 
 function cachedAnalytics(): AnalyticsData {
   const raw = store.cache ? store.cache.analytics : staticAnalytics;
-  return filterAnalyticsData(raw);
+  return filterCancelledAnalyticsClients(filterAnalyticsData(raw));
 }
 
 function getStaticFallback(): CacheState {
@@ -141,8 +145,13 @@ function ensureDerived(state: CacheState): void {
   if (!getSessionDerived()) {
     invalidateTicketIndex();
     invalidateTicketsQueryCache();
-    const tickets = normalizeTicketsByRegistry(filterExcludedTickets(state.tickets));
-    rebuildSessionMetrics(filterAnalyticsData(state.analytics), tickets);
+    const tickets = normalizeTicketsByRegistry(
+      filterCancelledTickets(filterExcludedTickets(state.tickets))
+    );
+    rebuildSessionMetrics(
+      filterCancelledAnalyticsClients(filterAnalyticsData(state.analytics)),
+      tickets
+    );
   }
 }
 
@@ -287,8 +296,8 @@ export async function warmSession(
       invalidateLastActivityCache();
       invalidateUnderutilisingSheetCache();
       rebuildSessionMetrics(
-        filterAnalyticsData(analytics),
-        filterExcludedTickets(tickets)
+        filterCancelledAnalyticsClients(filterAnalyticsData(analytics)),
+        filterCancelledTickets(filterExcludedTickets(tickets))
       );
     } catch (e) {
       store.lastError = e instanceof Error ? e.message : "HubSpot sync failed";

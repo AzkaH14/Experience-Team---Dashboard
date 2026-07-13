@@ -396,6 +396,7 @@ const CLIENTS = [
     beneficiary: "TBC",
     city: "Other",
     signupDate: "2026-06-15",
+    status: "pause",
     aliases: ["AliAsghar Moiz"],
   },
 ];

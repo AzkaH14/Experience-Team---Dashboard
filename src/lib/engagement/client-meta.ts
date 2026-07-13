@@ -2,7 +2,7 @@ import "server-only";
 import type { ClientRegistryRecord } from "../types/client-registry";
 import type { EngagementCity } from "../types/engagement";
 import { matchRegistryRecord } from "../client-registry/name-match";
-import { getSacredRegistry } from "../client-registry/store";
+import { getSacredRegistryIncludingCancelled } from "../client-registry/store";
 
 export interface EngagementClientMeta {
   registryId: string | null;
@@ -29,9 +29,9 @@ export function normalizeEngagementCity(city: string): Exclude<EngagementCity, "
   return "Other";
 }
 
-/** Sacred registry is source of truth for city + pause/gratis status */
+/** Sacred registry is source of truth for city + pause/gratis/cancelled status */
 export function resolveEngagementClientMeta(hubspotClientName: string): EngagementClientMeta {
-  const registry = getSacredRegistry();
+  const registry = getSacredRegistryIncludingCancelled();
   const match = matchRegistryRecord(hubspotClientName, registry);
 
   if (match) {

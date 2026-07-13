@@ -39,10 +39,16 @@ export function setSacredRegistryCache(
   runtimeVersion = `live:${new Date().toISOString()}:${runtimeRegistry.length}:bl${REGISTRY_BLOCKLIST_VERSION}`;
 }
 
-export function getSacredRegistry(): ClientRegistryRecord[] {
+/** Full sacred list including cancelled (for status checks / ticket matching). */
+export function getSacredRegistryIncludingCancelled(): ClientRegistryRecord[] {
   const raw =
     runtimeRegistry ?? (registryJson as RegistryFile).clients;
-  return filterSacredRegistryClients(applyRegistrySupplement(raw)).filter(
+  return filterSacredRegistryClients(applyRegistrySupplement(raw));
+}
+
+/** Active portfolio only — cancelled families are hidden from dashboard lists. */
+export function getSacredRegistry(): ClientRegistryRecord[] {
+  return getSacredRegistryIncludingCancelled().filter(
     (c) => c.status !== "cancelled"
   );
 }

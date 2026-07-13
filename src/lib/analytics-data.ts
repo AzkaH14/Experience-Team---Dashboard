@@ -5,6 +5,7 @@ import {
   filterAnalyticsData,
   isExcludedHubSpotContact,
 } from "./client-registry/hubspot-blocklist";
+import { filterCancelledAnalyticsClients } from "./client-registry/filter-cancelled-analytics";
 
 export interface AnalyticsClient {
   client: string;
@@ -59,7 +60,7 @@ export interface AnalyticsData {
 export const analyticsData = analyticsJson as AnalyticsData;
 
 export function getAnalyticsData(): AnalyticsData {
-  return filterAnalyticsData(getLiveAnalytics());
+  return filterCancelledAnalyticsClients(filterAnalyticsData(getLiveAnalytics()));
 }
 
 export { isExcludedHubSpotContact };
