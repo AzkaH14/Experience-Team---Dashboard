@@ -34,7 +34,7 @@ export function setSacredRegistryCache(
   clients: ClientRegistryRecord[],
   summary?: Record<string, unknown>
 ): void {
-  runtimeRegistry = filterSacredRegistryClients(clients);
+  runtimeRegistry = filterSacredRegistryClients(applyRegistrySupplement(clients));
   if (summary) runtimeSummary = summary;
   runtimeVersion = `live:${new Date().toISOString()}:${runtimeRegistry.length}:bl${REGISTRY_BLOCKLIST_VERSION}`;
 }

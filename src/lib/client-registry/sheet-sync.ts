@@ -260,7 +260,14 @@ export async function syncSacredRegistryFromSheet(options?: {
       clients: records,
     };
 
-    if (options?.writeFile !== false) {
+    // Keep the bundled JSON stable on Vercel — only refresh the in-memory registry.
+    // Writing here rewrites client-registry.json on every Sync and looks like clients
+    // are constantly being re-added/updated even when the sacred sheet already has them.
+    const shouldWrite =
+      options?.writeFile === true ||
+      (options?.writeFile !== false && !process.env.VERCEL);
+
+    if (shouldWrite) {
       writeFileSync(REGISTRY_PATH, JSON.stringify(payload, null, 2));
     }
 
