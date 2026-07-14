@@ -273,8 +273,11 @@
     "Ensherah Khan": {
       "aliases": [
         "Ghazi Khan",
-        "GhaziKhan"
-      ]
+        "GhaziKhan",
+        "Ghazi",
+        "Mohsyn X Ghazi Khan"
+      ],
+      "beneficiary": "Masooda Sultana / Gul e Naz Tahir"
     },
     "Neha Mashhood Temuri": {
       "aliases": [
@@ -319,7 +322,12 @@
       "beneficiary": "Abdul Aziz / Khadija Aziz"
     },
     "Naila Makhdumi": {
-      "beneficiary": "Parveen Makhdumi"
+      "beneficiary": "Parveen Makhdumi",
+      "aliases": [
+        "NailaMakhdumi"
+      ],
+      "city": "Karachi",
+      "status": "active"
     },
     "Ali Asghar Moiz": {
       "beneficiary": "Farzana Salehboy",

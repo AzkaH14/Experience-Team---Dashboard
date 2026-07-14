@@ -333,10 +333,17 @@ const CLIENTS = [
   },
   {
     benefactor: "Ensherah Khan",
-    beneficiary: "TBC",
+    beneficiary: "Masooda Sultana / Gul e Naz Tahir",
     city: "Karachi",
     signupDate: "2025-12-20",
-    aliases: ["Ghazi Khan", "GhaziKhan"],
+    aliases: ["Ghazi Khan", "GhaziKhan", "Ghazi", "Mohsyn X Ghazi Khan"],
+  },
+  {
+    benefactor: "Naila Makhdumi",
+    beneficiary: "Parveen Makhdumi",
+    city: "Karachi",
+    signupDate: "2026-06-21",
+    aliases: ["NailaMakhdumi"],
   },
   {
     benefactor: "Neha Mashhood Temuri",

@@ -1646,7 +1646,7 @@
     {
       "id": "ensherah-khan",
       "benefactor": "Ensherah Khan",
-      "beneficiary": "TBC",
+      "beneficiary": "Masooda Sultana / Gul e Naz Tahir",
       "city": "Karachi",
       "signupDate": "2025-12-20",
       "serviceTier": "premium",
@@ -1656,7 +1656,25 @@
       "biraUrl": null,
       "aliases": [
         "Ghazi Khan",
-        "GhaziKhan"
+        "GhaziKhan",
+        "Ghazi",
+        "Mohsyn X Ghazi Khan"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "naila-makhdumi",
+      "benefactor": "Naila Makhdumi",
+      "beneficiary": "Parveen Makhdumi",
+      "city": "Karachi",
+      "signupDate": "2026-06-21",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "NailaMakhdumi"
       ],
       "source": "sacred"
     },

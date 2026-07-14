@@ -6,6 +6,8 @@
 export const REGISTRY_ID_ALIASES: Record<string, string> = {
   "tarim-wasim": "tarim-faisal",
   "syed-faraz-ali": "faraz-ali",
+  // Enrichment / HubSpot legacy id → live sacred id
+  "ensherah-khan": "ghazi-khan-ensherah",
 };
 
 const CANONICAL_BY_LEGACY: Record<string, string> = Object.fromEntries(
