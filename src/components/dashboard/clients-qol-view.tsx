@@ -5,7 +5,7 @@ import type { ClientQoLListItem } from "@/lib/types/client-list";
 import { ClientsQoLTable } from "./clients-qol-table";
 import { Button } from "@/components/ui/button";
 
-const CITIES = ["all", "Islamabad", "Karachi", "Lahore", "Lodhran", "Gujranwala", "Other"] as const;
+const CITIES = ["all", "Islamabad", "Karachi", "Lahore", "Lodhran", "Gujranwala", "Faisalabad", "Other"] as const;
 
 interface ClientsQoLViewProps {
   clients: ClientQoLListItem[];
@@ -21,7 +21,7 @@ export function ClientsQoLView({ clients }: ClientsQoLViewProps) {
       .filter((p) => {
         if (city === "all") return true;
         if (city === "Other")
-          return !["Islamabad", "Karachi", "Lahore", "Lodhran", "Gujranwala"].includes(
+          return !["Islamabad", "Karachi", "Lahore", "Lodhran", "Gujranwala", "Faisalabad"].includes(
             p.city
           );
         return p.city === city;

@@ -389,14 +389,27 @@ const CLIENTS = [
     signupDate: "2026-07-12",
     aliases: ["RafayAleem"],
   },
-  // Other
-  { benefactor: "Muhammad Umar Habib", beneficiary: "Bilquees Habib", city: "Other", signupDate: "2024-12-22" },
+  // Satellite cities — home city kept; engagement routed to Lahore via supplement
+  {
+    benefactor: "Muhammad Umar Habib",
+    beneficiary: "Bilquees Habib",
+    city: "Lodhran",
+    signupDate: "2024-12-22",
+    aliases: ["Muhammad Umar", "Umar Habib"],
+  },
   {
     benefactor: "Rabia Rauf",
     beneficiary: "Irfan Rauf / Tanveer Hameed",
-    city: "Other",
+    city: "Gujranwala",
     signupDate: "2026-02-27",
     aliases: ["Rabia Irfan Rauf"],
+  },
+  {
+    benefactor: "Navaid Razzaq",
+    beneficiary: "TBC",
+    city: "Faisalabad",
+    signupDate: "2026-07-14",
+    aliases: ["NavaidRazzaq", "Nawaid Razzaq", "Navaid Razza"],
   },
   {
     benefactor: "Ali Asghar Moiz",

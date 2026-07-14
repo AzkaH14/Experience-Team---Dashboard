@@ -295,7 +295,33 @@
     "Rabia Rauf": {
       "aliases": [
         "Rabia Irfan Rauf"
+      ],
+      "city": "Gujranwala",
+      "engagementCities": [
+        "Lahore"
       ]
+    },
+    "Muhammad Umar Habib": {
+      "aliases": [
+        "Muhammad Umar",
+        "Umar Habib"
+      ],
+      "city": "Lodhran",
+      "engagementCities": [
+        "Lahore"
+      ]
+    },
+    "Navaid Razzaq": {
+      "aliases": [
+        "NavaidRazzaq",
+        "Nawaid Razzaq",
+        "Navaid Razza"
+      ],
+      "city": "Faisalabad",
+      "engagementCities": [
+        "Lahore"
+      ],
+      "beneficiary": "TBC"
     },
     "Muhammad Ahsan Iqbal": {
       "aliases": [
@@ -432,6 +458,22 @@
       "status": "active",
       "aliases": [
         "RafayAleem"
+      ]
+    },
+    {
+      "id": "navaid-razzaq",
+      "benefactor": "Navaid Razzaq",
+      "beneficiary": "TBC",
+      "city": "Faisalabad",
+      "signupDate": "2026-07-14",
+      "status": "active",
+      "aliases": [
+        "NavaidRazzaq",
+        "Nawaid Razzaq",
+        "Navaid Razza"
+      ],
+      "engagementCities": [
+        "Lahore"
       ]
     }
   ]

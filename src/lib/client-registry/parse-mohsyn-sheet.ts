@@ -64,6 +64,7 @@ function parseCitySection(label: string): ClientRegistryRecord["city"] | null {
   if (/karachi/.test(s)) return "Karachi";
   if (/lodhran/.test(s)) return "Lodhran";
   if (/gujranwala|gujran/.test(s)) return "Gujranwala";
+  if (/faisalabad|lyallpur/.test(s)) return "Faisalabad";
   if (/other|multan|abbottabad|abbotabbad/.test(s)) return "Other";
   return null;
 }
@@ -293,7 +294,8 @@ export function mohsynClientsToRegistry(
       country: null,
       linkedin: null,
       biraUrl: null,
-      aliases: sup.aliases ?? [],
+      aliases: [...new Set(sup.aliases ?? [])],
+      engagementCities: (sup as { engagementCities?: ClientRegistryRecord["city"][] }).engagementCities,
       source: "sacred" as const,
     };
   });

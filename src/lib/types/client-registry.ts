@@ -5,7 +5,7 @@ export interface ClientRegistryRecord {
   id: string;
   benefactor: string;
   beneficiary: string;
-  city: "Islamabad" | "Karachi" | "Lahore" | "Lodhran" | "Gujranwala" | "Other";
+  city: "Islamabad" | "Karachi" | "Lahore" | "Lodhran" | "Gujranwala" | "Faisalabad" | "Other";
   signupDate: string | null;
   serviceTier: ClientServiceTier;
   status: ClientRegistryStatus;

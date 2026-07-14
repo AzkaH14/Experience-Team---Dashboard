@@ -33,6 +33,7 @@ interface SupplementFile {
       tier?: ClientServiceTier;
       beneficiary?: string;
       city?: ClientRegistryRecord["city"];
+      engagementCities?: ClientRegistryRecord["city"][];
     }
   >;
 }
@@ -61,6 +62,7 @@ function parseCity(raw: string | undefined): ClientRegistryRecord["city"] {
   if (/lahore/i.test(c)) return "Lahore";
   if (/lodhran/i.test(c)) return "Lodhran";
   if (/gujranwala|gujran/i.test(c)) return "Gujranwala";
+  if (/faisalabad|lyallpur/i.test(c)) return "Faisalabad";
   return "Other";
 }
 

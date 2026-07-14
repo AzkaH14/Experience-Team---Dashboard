@@ -68,6 +68,7 @@ export function buildRegistrySummary(clients: ClientRegistryRecord[]) {
       Lahore: active.filter((c) => c.city === "Lahore").length,
       Lodhran: active.filter((c) => c.city === "Lodhran").length,
       Gujranwala: active.filter((c) => c.city === "Gujranwala").length,
+      Faisalabad: active.filter((c) => c.city === "Faisalabad").length,
       Other: active.filter((c) => c.city === "Other").length,
     },
   };
