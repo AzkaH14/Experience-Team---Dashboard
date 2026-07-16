@@ -9,6 +9,7 @@ type SupplementEntry = {
   tier?: ClientRegistryRecord["serviceTier"];
   beneficiary?: string;
   city?: ClientRegistryRecord["city"];
+  contactEmails?: string[];
   engagementCities?: ClientRegistryRecord["city"][];
 };
 
@@ -47,6 +48,9 @@ export function applyRegistrySupplement(
       aliases.length !== client.aliases.length ||
       (sup.beneficiary && sup.beneficiary !== client.beneficiary) ||
       (sup.city && sup.city !== client.city) ||
+      (sup.contactEmails &&
+        JSON.stringify(sup.contactEmails) !==
+          JSON.stringify(client.contactEmails ?? [])) ||
       (sup.status && sup.status !== client.status) ||
       (sup.tier && sup.tier !== client.serviceTier) ||
       (sup.engagementCities &&
@@ -60,6 +64,7 @@ export function applyRegistrySupplement(
       benefactor,
       beneficiary: sup.beneficiary ?? client.beneficiary,
       city: sup.city ?? client.city,
+      contactEmails: sup.contactEmails ?? client.contactEmails,
       status: sup.status ?? client.status,
       serviceTier: sup.tier ?? client.serviceTier,
       engagementCities: sup.engagementCities ?? client.engagementCities,
@@ -87,6 +92,7 @@ export function applyRegistrySupplement(
       linkedin: extra.linkedin ?? null,
       biraUrl: extra.biraUrl ?? null,
       aliases: extra.aliases ?? [],
+      contactEmails: extra.contactEmails ?? [],
       source: "sacred",
       id: extra.id ?? slugFromBenefactor(extra.benefactor),
     });

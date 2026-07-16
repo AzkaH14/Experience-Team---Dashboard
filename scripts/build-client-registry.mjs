@@ -336,7 +336,15 @@ const CLIENTS = [
     beneficiary: "Masooda Sultana / Gul e Naz Tahir",
     city: "Karachi",
     signupDate: "2025-12-20",
-    aliases: ["Ghazi Khan", "GhaziKhan", "Ghazi", "Mohsyn X Ghazi Khan"],
+    aliases: [
+      "Ghazi Khan",
+      "GhaziKhan",
+      "Ghazi",
+      "Mohsyn X Ghazi Khan",
+      "Ghazi Khan/Ensherah",
+      "Ensherah/ Ghazi Khan",
+      "Ensherah / Ghazi Khan",
+    ],
   },
   {
     benefactor: "Naila Makhdumi",
@@ -402,6 +410,7 @@ const CLIENTS = [
     city: "Karachi",
     signupDate: "2026-07-16",
     aliases: ["ShahmeenIslam", "Kiran Hassan Saleem", "KiranHassanSaleem"],
+    contactEmails: ["hassan.saleem@gmail.com"],
   },
   // Satellite cities — home city kept; engagement routed to Lahore via supplement
   {
@@ -451,6 +460,7 @@ const records = CLIENTS.map((c) => ({
   linkedin: null,
   biraUrl: null,
   aliases: c.aliases ?? [],
+  contactEmails: c.contactEmails ?? [],
   source: "sacred",
 }));
 

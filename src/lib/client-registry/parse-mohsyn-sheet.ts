@@ -275,6 +275,7 @@ export function mohsynClientsToRegistry(
       tier?: ClientServiceTier;
       beneficiary?: string;
       city?: ClientRegistryRecord["city"];
+      contactEmails?: string[];
     }
   >
 ): Omit<ClientRegistryRecord, "id">[] {
@@ -295,6 +296,7 @@ export function mohsynClientsToRegistry(
       linkedin: null,
       biraUrl: null,
       aliases: [...new Set(sup.aliases ?? [])],
+      contactEmails: (sup as { contactEmails?: string[] }).contactEmails,
       engagementCities: (sup as { engagementCities?: ClientRegistryRecord["city"][] }).engagementCities,
       source: "sacred" as const,
     };
@@ -312,6 +314,7 @@ function findSupplement(
       tier?: ClientServiceTier;
       beneficiary?: string;
       city?: ClientRegistryRecord["city"];
+      contactEmails?: string[];
     }
   >
 ) {

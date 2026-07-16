@@ -275,7 +275,10 @@
         "Ghazi Khan",
         "GhaziKhan",
         "Ghazi",
-        "Mohsyn X Ghazi Khan"
+        "Mohsyn X Ghazi Khan",
+        "Ghazi Khan/Ensherah",
+        "Ensherah/ Ghazi Khan",
+        "Ensherah / Ghazi Khan"
       ],
       "beneficiary": "Masooda Sultana / Gul e Naz Tahir"
     },
@@ -393,7 +396,10 @@
         "Kiran Hassan Saleem",
         "KiranHassanSaleem"
       ],
-      "city": "Karachi"
+      "city": "Karachi",
+      "contactEmails": [
+        "hassan.saleem@gmail.com"
+      ]
     }
   },
   "additionalClients": [
@@ -518,6 +524,9 @@
         "ShahmeenIslam",
         "Kiran Hassan Saleem",
         "KiranHassanSaleem"
+      ],
+      "contactEmails": [
+        "hassan.saleem@gmail.com"
       ]
     }
   ]

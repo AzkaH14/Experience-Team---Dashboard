@@ -13,6 +13,8 @@ export interface ClientRegistryRecord {
   linkedin: string | null;
   biraUrl: string | null;
   aliases: string[];
+  /** Optional static benefactor emails to improve HubSpot contact matching. */
+  contactEmails?: string[];
   source: "sacred";
   /** When set, client appears on engagement calendar for each listed city (e.g. dual-city families) */
   engagementCities?: ClientRegistryRecord["city"][];

@@ -105,6 +105,10 @@ function benefactorNameCandidates(record: ClientRegistryRecord): string[] {
 
 function benefactorEmailCandidates(record: ClientRegistryRecord): string[] {
   const emails = new Set<string>();
+  for (const email of record.contactEmails ?? []) {
+    const normalized = email?.trim().toLowerCase();
+    if (normalized?.includes("@")) emails.add(normalized);
+  }
   for (const t of getReportTicketIndex().byRegistryId.get(record.id) ?? []) {
     const email = t.email?.trim().toLowerCase();
     if (email?.includes("@")) emails.add(email);

@@ -1658,7 +1658,10 @@
         "Ghazi Khan",
         "GhaziKhan",
         "Ghazi",
-        "Mohsyn X Ghazi Khan"
+        "Mohsyn X Ghazi Khan",
+        "Ghazi Khan/Ensherah",
+        "Ensherah/ Ghazi Khan",
+        "Ensherah / Ghazi Khan"
       ],
       "source": "sacred"
     },
@@ -1863,6 +1866,9 @@
         "ShahmeenIslam",
         "Kiran Hassan Saleem",
         "KiranHassanSaleem"
+      ],
+      "contactEmails": [
+        "hassan.saleem@gmail.com"
       ],
       "source": "sacred"
     },

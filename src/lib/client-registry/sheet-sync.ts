@@ -33,6 +33,7 @@ interface SupplementFile {
       tier?: ClientServiceTier;
       beneficiary?: string;
       city?: ClientRegistryRecord["city"];
+      contactEmails?: string[];
       engagementCities?: ClientRegistryRecord["city"][];
     }
   >;
