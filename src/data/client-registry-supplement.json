@@ -376,6 +376,24 @@
     },
     "Uzma Lakhani": {
       "beneficiary": "Zakaria Lakhani / Maimoona Lakhani"
+    },
+    "Maria Faraz": {
+      "beneficiary": "TBC",
+      "aliases": [
+        "MariaFaraz",
+        "Kiran Hassan Saleem",
+        "KiranHassanSaleem"
+      ],
+      "city": "Karachi"
+    },
+    "Shahmeen Islam": {
+      "beneficiary": "TBC",
+      "aliases": [
+        "ShahmeenIslam",
+        "Kiran Hassan Saleem",
+        "KiranHassanSaleem"
+      ],
+      "city": "Karachi"
     }
   },
   "additionalClients": [
@@ -474,6 +492,32 @@
       ],
       "engagementCities": [
         "Lahore"
+      ]
+    },
+    {
+      "id": "maria-faraz",
+      "benefactor": "Maria Faraz",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-16",
+      "status": "active",
+      "aliases": [
+        "MariaFaraz",
+        "Kiran Hassan Saleem",
+        "KiranHassanSaleem"
+      ]
+    },
+    {
+      "id": "shahmeen-islam",
+      "benefactor": "Shahmeen Islam",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-16",
+      "status": "active",
+      "aliases": [
+        "ShahmeenIslam",
+        "Kiran Hassan Saleem",
+        "KiranHassanSaleem"
       ]
     }
   ]

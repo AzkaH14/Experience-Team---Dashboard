@@ -1831,6 +1831,42 @@
       "source": "sacred"
     },
     {
+      "id": "maria-faraz",
+      "benefactor": "Maria Faraz",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-16",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "MariaFaraz",
+        "Kiran Hassan Saleem",
+        "KiranHassanSaleem"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "shahmeen-islam",
+      "benefactor": "Shahmeen Islam",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-16",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "ShahmeenIslam",
+        "Kiran Hassan Saleem",
+        "KiranHassanSaleem"
+      ],
+      "source": "sacred"
+    },
+    {
       "id": "ali-asghar-moiz",
       "benefactor": "Ali Asghar Moiz",
       "beneficiary": "TBC",

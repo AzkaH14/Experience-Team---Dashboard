@@ -389,6 +389,20 @@ const CLIENTS = [
     signupDate: "2026-07-12",
     aliases: ["RafayAleem"],
   },
+  {
+    benefactor: "Maria Faraz",
+    beneficiary: "TBC",
+    city: "Karachi",
+    signupDate: "2026-07-16",
+    aliases: ["MariaFaraz", "Kiran Hassan Saleem", "KiranHassanSaleem"],
+  },
+  {
+    benefactor: "Shahmeen Islam",
+    beneficiary: "TBC",
+    city: "Karachi",
+    signupDate: "2026-07-16",
+    aliases: ["ShahmeenIslam", "Kiran Hassan Saleem", "KiranHassanSaleem"],
+  },
   // Satellite cities — home city kept; engagement routed to Lahore via supplement
   {
     benefactor: "Muhammad Umar Habib",

@@ -654,6 +654,16 @@ export async function createHubSpotTicketFromEngagementEvent(
   };
 }
 
+/** Archive (delete) a HubSpot ticket created from the engagement calendar. */
+export async function archiveHubSpotEngagementTicket(
+  hubspotTicketId: string
+): Promise<void> {
+  if (!getToken() || !hubspotTicketId) return;
+  await hubspotFetch(`/crm/v3/objects/tickets/${hubspotTicketId}`, {
+    method: "DELETE",
+  });
+}
+
 export async function updateHubSpotTicketFromEngagementEvent(
   hubspotTicketId: string,
   event: EngagementEvent,
@@ -666,12 +676,15 @@ export async function updateHubSpotTicketFromEngagementEvent(
 ): Promise<void> {
   if (!getToken() || !hubspotTicketId) return;
 
-  const { pipelineId, openStageId, closedStageId, cancelledStageId } =
-    await resolvePipelineStages();
+  if (event.status === "cancelled") {
+    await archiveHubSpotEngagementTicket(hubspotTicketId);
+    return;
+  }
+
+  const { pipelineId, openStageId, closedStageId } = await resolvePipelineStages();
 
   let stageId = openStageId;
   if (event.status === "completed") stageId = closedStageId;
-  if (event.status === "cancelled") stageId = cancelledStageId;
 
   const properties = buildTicketProperties(
     event,

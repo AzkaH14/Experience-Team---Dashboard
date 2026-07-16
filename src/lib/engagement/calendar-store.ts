@@ -17,6 +17,7 @@ import {
 } from "../integrations/calendar-sheet";
 import {
   createHubSpotTicketFromEngagementEvent,
+  archiveHubSpotEngagementTicket,
   isHubSpotTicketCreateEnabled,
   updateHubSpotTicketFromEngagementEvent,
 } from "../integrations/hubspot-ticket-create";
@@ -230,14 +231,17 @@ export async function updateEvent(
 
     if (record) {
       try {
-        if (updated.hubspotTicketId) {
+        if (updated.status === "cancelled" && updated.hubspotTicketId) {
+          await archiveHubSpotEngagementTicket(updated.hubspotTicketId);
+          updated.hubspotTicketId = null;
+        } else if (updated.hubspotTicketId) {
           await updateHubSpotTicketFromEngagementEvent(
             updated.hubspotTicketId,
             updated,
             record,
             { previousNotes: existing.notes, previousStatus: existing.status, previousAssignedDoctor: existing.assignedDoctor }
           );
-        } else {
+        } else if (updated.status !== "cancelled") {
           const hs = await createHubSpotTicketFromEngagementEvent(updated, record);
           if (hs) updated.hubspotTicketId = hs.id;
         }
@@ -259,14 +263,17 @@ export async function updateEvent(
   const record = recordFor(updated);
   if (record) {
     try {
-      if (updated.hubspotTicketId) {
+      if (updated.status === "cancelled" && updated.hubspotTicketId) {
+        await archiveHubSpotEngagementTicket(updated.hubspotTicketId);
+        updated.hubspotTicketId = null;
+      } else if (updated.hubspotTicketId) {
         await updateHubSpotTicketFromEngagementEvent(
           updated.hubspotTicketId,
           updated,
           record,
           { previousNotes: events[idx].notes, previousStatus: events[idx].status, previousAssignedDoctor: events[idx].assignedDoctor }
         );
-      } else {
+      } else if (updated.status !== "cancelled") {
         const hs = await createHubSpotTicketFromEngagementEvent(updated, record);
         if (hs) updated.hubspotTicketId = hs.id;
       }
@@ -280,6 +287,19 @@ export async function updateEvent(
 }
 
 export async function deleteEvent(id: string): Promise<boolean> {
+  const allEvents = isCalendarSheetConfigured()
+    ? await loadSheetEvents()
+    : loadLocalEvents();
+  const existing = allEvents.find((e) => e.id === id);
+
+  if (existing?.hubspotTicketId) {
+    try {
+      await archiveHubSpotEngagementTicket(existing.hubspotTicketId);
+    } catch (e) {
+      console.warn("HubSpot ticket archive on delete failed:", e);
+    }
+  }
+
   if (isCalendarSheetConfigured()) {
     const removed = await deleteSheetEvent(id);
     if (!removed) return false;
