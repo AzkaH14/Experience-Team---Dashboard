@@ -46,6 +46,27 @@ export function buildFamilyProfileContext(registryId: string): FamilyProfileCont
     | (typeof profile.riskAssessment & { sourceFile?: string })
     | null;
 
+  const hubspotBeneficiaries = (profile.hubspot?.beneficiaries ?? []).map((b) => ({
+    name: b.name,
+    birthday: b.birthday,
+    birthdayLabel: formatBirthday(b.birthday),
+  }));
+  const noteBeneficiaryNames = profile.hubspotNotes?.beneficiaryNames ?? [];
+  const biraBeneficiaries =
+    (bira?.beneficiaries ?? []).length > 0
+      ? (bira?.beneficiaries ?? []).map((b) => ({
+          name: b.name,
+          birthday: b.birthday,
+          birthdayLabel: formatBirthday(b.birthday),
+        }))
+      : hubspotBeneficiaries.length > 0
+        ? hubspotBeneficiaries
+        : noteBeneficiaryNames.map((name) => ({
+            name,
+            birthday: null as string | null,
+            birthdayLabel: null as string | null,
+          }));
+
   return {
     registryId: profile.id,
     benefactor: profile.benefactor,
@@ -60,16 +81,12 @@ export function buildFamilyProfileContext(registryId: string): FamilyProfileCont
     generalOverview: enrichment?.generalOverview ?? null,
     prefersLowTouch: enrichment?.prefersLowTouch ?? false,
     indoorOnly: enrichment?.indoorOnly ?? false,
-    biraBeneficiaries: (bira?.beneficiaries ?? []).map((b) => ({
-      name: b.name,
-      birthday: b.birthday,
-      birthdayLabel: formatBirthday(b.birthday),
-    })),
+    biraBeneficiaries,
     biraSourceFile: bira?.sourceFile ?? null,
     biraUrl: profile.biraUrl,
     profileCompleteness: profile.profileCompleteness,
     missingFields: profile.missingFields,
     hasInternalProfile: Boolean(enrichment) || Boolean(profile.hubspotNotes?.notes.length),
-    hasBira: Boolean(bira),
+    hasBira: biraBeneficiaries.length > 0,
   };
 }

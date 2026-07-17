@@ -55,12 +55,17 @@ export interface HubSpotNoteEntry {
   id: string;
   body: string;
   createdAt: string | null;
+  /** CRM note vs meeting follow-up captured in HubSpot after a visit/call */
+  source?: "note" | "meeting";
+  title?: string | null;
 }
 
 export interface HubSpotNotesRecord {
   id: string;
   benefactor: string;
   hubspotKey: string;
+  /** Beneficiary names attached to this family for profile display */
+  beneficiaryNames?: string[];
   notes: HubSpotNoteEntry[];
 }
 

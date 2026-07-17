@@ -208,7 +208,16 @@ export function ClientRegistryHub({ initial }: { initial: RegistryResponse }) {
           {filtered.map((p) => (
             <TableRow key={p.id}>
               <TableCell className="font-medium">{p.benefactor}</TableCell>
-              <TableCell className="max-w-[160px] truncate text-xs">{p.beneficiary}</TableCell>
+              <TableCell className="max-w-[160px] truncate text-xs">
+                {p.beneficiary}
+                {p.hubspotNotes?.beneficiaryNames &&
+                p.hubspotNotes.beneficiaryNames.length > 0 &&
+                p.hubspotNotes.beneficiaryNames.join(" / ") !== p.beneficiary ? (
+                  <span className="mt-0.5 block text-[10px] text-muted-foreground">
+                    {p.hubspotNotes.beneficiaryNames.join(" · ")}
+                  </span>
+                ) : null}
+              </TableCell>
               <TableCell>{p.city}</TableCell>
               <TableCell>
                 <Badge
@@ -253,7 +262,12 @@ export function ClientRegistryHub({ initial }: { initial: RegistryResponse }) {
               </TableCell>
               <TableCell className="max-w-[120px] truncate text-xs text-muted-foreground">
                 {p.hubspotNotes?.notes.length ? (
-                  <span>{p.hubspotNotes.notes.length} HubSpot</span>
+                  <span>
+                    {p.hubspotNotes.notes.length} HubSpot
+                    {p.hubspotNotes.notes.some((n) => n.source === "meeting")
+                      ? ` · ${p.hubspotNotes.notes.filter((n) => n.source === "meeting").length} mtg`
+                      : ""}
+                  </span>
                 ) : p.enrichment?.engagementNotes.length ? (
                   <span>{p.enrichment.engagementNotes.length} doc</span>
                 ) : (
@@ -356,9 +370,31 @@ export function ClientRegistryHub({ initial }: { initial: RegistryResponse }) {
               {editing.hubspotNotes && editing.hubspotNotes.notes.length > 0 && (
                 <div className="rounded-md border border-blue-200 bg-blue-50/60 p-2 text-xs text-muted-foreground">
                   <p className="font-medium text-foreground">From HubSpot</p>
-                  <ul className="mt-1 max-h-48 space-y-2 overflow-y-auto">
+                  {editing.hubspotNotes.beneficiaryNames &&
+                    editing.hubspotNotes.beneficiaryNames.length > 0 && (
+                      <p className="mt-1 text-[11px]">
+                        Beneficiaries:{" "}
+                        <span className="text-foreground">
+                          {editing.hubspotNotes.beneficiaryNames.join(" · ")}
+                        </span>
+                      </p>
+                    )}
+                  <ul className="mt-1 max-h-56 space-y-2 overflow-y-auto">
                     {editing.hubspotNotes.notes.map((note) => (
-                      <li key={note.id} className="whitespace-pre-wrap">
+                      <li key={note.id} className="whitespace-pre-wrap rounded border bg-white/70 p-2">
+                        <div className="mb-1 flex flex-wrap items-center gap-1">
+                          <Badge
+                            variant={note.source === "meeting" ? "secondary" : "outline"}
+                            className="text-[10px]"
+                          >
+                            {note.source === "meeting" ? "Meeting" : "Customer note"}
+                          </Badge>
+                          {note.title ? (
+                            <span className="text-[11px] font-medium text-foreground">
+                              {note.title}
+                            </span>
+                          ) : null}
+                        </div>
                         {note.body}
                         {note.createdAt && (
                           <span className="mt-1 block text-[10px] text-muted-foreground">

@@ -2,9 +2,14 @@ import "server-only";
 import { writeFileSync } from "fs";
 import { join } from "path";
 import { isExcludedHubSpotContact } from "../client-registry/hubspot-blocklist";
+import { getHubSpotBirthdayForClient } from "../client-registry/hubspot-birthdays";
 import { matchRegistryRecord } from "../client-registry/name-match";
 import { getSacredRegistry } from "../client-registry/store";
-import type { HubSpotNoteEntry, HubSpotNotesRecord } from "../types/client-registry";
+import type {
+  ClientRegistryRecord,
+  HubSpotNoteEntry,
+  HubSpotNotesRecord,
+} from "../types/client-registry";
 
 const HUBSPOT_API = "https://api.hubapi.com";
 const OUT_PATH = join(process.cwd(), "src/data/hubspot-notes.json");
@@ -100,21 +105,30 @@ async function fetchContactsWithIds(): Promise<ContactRow[]> {
   return rows;
 }
 
-async function fetchNoteIdsForContacts(
-  contactIds: string[]
+async function fetchAssociatedObjectIds(
+  contactIds: string[],
+  associationType: "notes" | "meetings"
 ): Promise<Map<string, string[]>> {
-  const noteIdsByContact = new Map<string, string[]>();
+  const byContact = new Map<string, string[]>();
 
   for (const batch of chunk(contactIds, BATCH_SIZE)) {
-    const res = await hubspotFetch("/crm/v4/associations/contacts/notes/batch/read", {
-      method: "POST",
-      body: JSON.stringify({
-        inputs: batch.map((id) => ({ id })),
-      }),
-    });
+    const res = await hubspotFetch(
+      `/crm/v4/associations/contacts/${associationType}/batch/read`,
+      {
+        method: "POST",
+        body: JSON.stringify({
+          inputs: batch.map((id) => ({ id })),
+        }),
+      }
+    );
 
     if (!res.ok) {
-      throw new Error(`HubSpot note associations failed: ${res.status}`);
+      const text = await res.text();
+      // Some portals may not expose meetings associations — skip quietly.
+      if (res.status === 404 || /Unable to infer/i.test(text)) continue;
+      throw new Error(
+        `HubSpot contact→${associationType} associations failed: ${res.status}`
+      );
     }
 
     const data = (await res.json()) as {
@@ -126,20 +140,23 @@ async function fetchNoteIdsForContacts(
 
     for (const row of data.results ?? []) {
       const contactId = row.from.id;
-      const noteIds = (row.to ?? []).map((t) => String(t.toObjectId));
-      if (!noteIds.length) continue;
-      const prev = noteIdsByContact.get(contactId) ?? [];
-      noteIdsByContact.set(contactId, [...prev, ...noteIds]);
+      const ids = (row.to ?? []).map((t) => String(t.toObjectId));
+      if (!ids.length) continue;
+      const prev = byContact.get(contactId) ?? [];
+      byContact.set(contactId, [...prev, ...ids]);
     }
   }
 
-  return noteIdsByContact;
+  return byContact;
 }
 
 export async function fetchNoteBodies(
   noteIds: string[]
-): Promise<Map<string, { body: string; createdAt: string | null }>> {
-  const map = new Map<string, { body: string; createdAt: string | null }>();
+): Promise<Map<string, { body: string; createdAt: string | null; title?: string | null }>> {
+  const map = new Map<
+    string,
+    { body: string; createdAt: string | null; title?: string | null }
+  >();
   const unique = [...new Set(noteIds)];
 
   for (const batch of chunk(unique, BATCH_SIZE)) {
@@ -167,10 +184,68 @@ export async function fetchNoteBodies(
       const body = stripHubSpotNoteHtml(rawBody);
       if (!body) continue;
       const createdAt =
-        row.properties.hs_timestamp ??
-        row.properties.hs_createdate ??
-        null;
+        row.properties.hs_timestamp ?? row.properties.hs_createdate ?? null;
       map.set(row.id, { body, createdAt });
+    }
+  }
+
+  return map;
+}
+
+async function fetchMeetingBodies(
+  meetingIds: string[]
+): Promise<Map<string, { body: string; createdAt: string | null; title: string | null }>> {
+  const map = new Map<
+    string,
+    { body: string; createdAt: string | null; title: string | null }
+  >();
+  const unique = [...new Set(meetingIds)];
+  if (!unique.length) return map;
+
+  for (const batch of chunk(unique, BATCH_SIZE)) {
+    const res = await hubspotFetch("/crm/v3/objects/meetings/batch/read", {
+      method: "POST",
+      body: JSON.stringify({
+        properties: [
+          "hs_meeting_title",
+          "hs_meeting_body",
+          "hs_internal_meeting_notes",
+          "hs_timestamp",
+          "hs_createdate",
+        ],
+        inputs: batch.map((id) => ({ id })),
+      }),
+    });
+
+    if (!res.ok) {
+      const text = await res.text();
+      if (res.status === 404) continue;
+      throw new Error(
+        `HubSpot meetings batch read failed: ${res.status} ${text.slice(0, 120)}`
+      );
+    }
+
+    const data = (await res.json()) as {
+      results?: Array<{
+        id: string;
+        properties: Record<string, string | null>;
+      }>;
+    };
+
+    for (const row of data.results ?? []) {
+      const title = (row.properties.hs_meeting_title ?? "").trim() || null;
+      const raw = [
+        title,
+        row.properties.hs_meeting_body,
+        row.properties.hs_internal_meeting_notes,
+      ]
+        .filter(Boolean)
+        .join("\n");
+      const body = stripHubSpotNoteHtml(raw);
+      if (!body) continue;
+      const createdAt =
+        row.properties.hs_timestamp ?? row.properties.hs_createdate ?? null;
+      map.set(row.id, { body, createdAt, title });
     }
   }
 
@@ -216,10 +291,34 @@ export function mergeEngagementNotes(
   return out;
 }
 
+function beneficiaryNamesForFamily(match: ClientRegistryRecord): string[] {
+  const names = new Set<string>();
+  const registryBeneficiary = match.beneficiary?.trim();
+  if (registryBeneficiary && registryBeneficiary.toUpperCase() !== "TBC") {
+    for (const part of registryBeneficiary.split("/")) {
+      const name = part.replace(/·.+$/, "").trim();
+      if (name) names.add(name);
+    }
+  }
+
+  const hubspot = getHubSpotBirthdayForClient(match.id);
+  for (const b of hubspot?.beneficiaries ?? []) {
+    const name = b.name?.trim();
+    if (name) names.add(name);
+  }
+
+  return [...names];
+}
+
 function buildFamilyNoteRecords(
   contacts: ContactRow[],
   noteIdsByContact: Map<string, string[]>,
-  noteBodies: Map<string, { body: string; createdAt: string | null }>
+  meetingIdsByContact: Map<string, string[]>,
+  noteBodies: Map<string, { body: string; createdAt: string | null }>,
+  meetingBodies: Map<
+    string,
+    { body: string; createdAt: string | null; title: string | null }
+  >
 ): HubSpotNotesRecord[] {
   const registry = getSacredRegistry();
   const contactsByFamily = new Map<string, string[]>();
@@ -239,9 +338,13 @@ function buildFamilyNoteRecords(
     if (!match) continue;
 
     const noteIdSet = new Set<string>();
+    const meetingIdSet = new Set<string>();
     for (const contactId of contactIds) {
       for (const noteId of noteIdsByContact.get(contactId) ?? []) {
         noteIdSet.add(noteId);
+      }
+      for (const meetingId of meetingIdsByContact.get(contactId) ?? []) {
+        meetingIdSet.add(meetingId);
       }
     }
 
@@ -253,6 +356,18 @@ function buildFamilyNoteRecords(
         id: noteId,
         body: body.body,
         createdAt: body.createdAt,
+        source: "note",
+      });
+    }
+    for (const meetingId of meetingIdSet) {
+      const body = meetingBodies.get(meetingId);
+      if (!body) continue;
+      notes.push({
+        id: `meeting:${meetingId}`,
+        body: body.body,
+        createdAt: body.createdAt,
+        source: "meeting",
+        title: body.title,
       });
     }
 
@@ -268,6 +383,7 @@ function buildFamilyNoteRecords(
       id: match.id,
       benefactor: match.benefactor,
       hubspotKey,
+      beneficiaryNames: beneficiaryNamesForFamily(match),
       notes,
     });
   }
@@ -285,6 +401,12 @@ function buildFamilyNoteRecords(
       existing.notes.push(note);
       seen.add(note.id);
     }
+    existing.beneficiaryNames = [
+      ...new Set([
+        ...(existing.beneficiaryNames ?? []),
+        ...(rec.beneficiaryNames ?? []),
+      ]),
+    ];
     existing.notes.sort((a, b) => {
       const ta = a.createdAt ? Date.parse(a.createdAt) : 0;
       const tb = b.createdAt ? Date.parse(b.createdAt) : 0;
@@ -302,26 +424,51 @@ export async function syncHubSpotNotes(): Promise<{
     matchedSacredClients: number;
     withNotes: number;
     totalNotes: number;
+    meetingNotes: number;
   };
 }> {
   const contacts = await fetchContactsWithIds();
   const familyKeys = new Set(contacts.map((c) => c.benefactor_name));
   const contactIds = contacts.map((c) => c.id);
-  const noteIdsByContact = await fetchNoteIdsForContacts(contactIds);
+
+  const [noteIdsByContact, meetingIdsByContact] = await Promise.all([
+    fetchAssociatedObjectIds(contactIds, "notes"),
+    fetchAssociatedObjectIds(contactIds, "meetings"),
+  ]);
 
   const allNoteIds = new Set<string>();
   for (const ids of noteIdsByContact.values()) {
     for (const id of ids) allNoteIds.add(id);
   }
+  const allMeetingIds = new Set<string>();
+  for (const ids of meetingIdsByContact.values()) {
+    for (const id of ids) allMeetingIds.add(id);
+  }
 
-  const noteBodies = await fetchNoteBodies([...allNoteIds]);
-  const records = buildFamilyNoteRecords(contacts, noteIdsByContact, noteBodies);
+  const [noteBodies, meetingBodies] = await Promise.all([
+    fetchNoteBodies([...allNoteIds]),
+    fetchMeetingBodies([...allMeetingIds]),
+  ]);
+
+  const records = buildFamilyNoteRecords(
+    contacts,
+    noteIdsByContact,
+    meetingIdsByContact,
+    noteBodies,
+    meetingBodies
+  );
+
+  const meetingNotes = records.reduce(
+    (sum, r) => sum + r.notes.filter((n) => n.source === "meeting").length,
+    0
+  );
 
   const summary = {
     hubspotFamilies: familyKeys.size,
     matchedSacredClients: records.length,
     withNotes: records.filter((r) => r.notes.length > 0).length,
     totalNotes: records.reduce((sum, r) => sum + r.notes.length, 0),
+    meetingNotes,
   };
 
   const payload = {

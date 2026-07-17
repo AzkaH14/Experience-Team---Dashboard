@@ -103,6 +103,7 @@ function buildMergedClientProfiles(): MergedClientProfile[] {
 
     return {
       ...r,
+      beneficiary: ovr.beneficiaryName?.trim() || r.beneficiary,
       slug: slugFromBenefactor(r.benefactor),
       enrichment,
       riskAssessment,
