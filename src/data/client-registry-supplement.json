@@ -400,6 +400,37 @@
       "contactEmails": [
         "hassan.saleem@gmail.com"
       ]
+    },
+    "Faiz Hanif": {
+      "beneficiary": "TBC",
+      "aliases": [
+        "FaizHanif",
+        "Faiz"
+      ],
+      "city": "Karachi"
+    },
+    "Sabeen Ahmed": {
+      "beneficiary": "TBC",
+      "aliases": [
+        "SabeenAhmed",
+        "Sabeen"
+      ],
+      "city": "Karachi"
+    },
+    "Nasir Ali": {
+      "beneficiary": "TBC",
+      "aliases": [
+        "NasirAli"
+      ],
+      "city": "Karachi"
+    },
+    "Ahmed Aftab": {
+      "beneficiary": "TBC",
+      "aliases": [
+        "AhmedAftab",
+        "Aftab"
+      ],
+      "city": "Karachi"
     }
   },
   "additionalClients": [
@@ -527,6 +558,53 @@
       ],
       "contactEmails": [
         "hassan.saleem@gmail.com"
+      ]
+    },
+    {
+      "id": "faiz-hanif",
+      "benefactor": "Faiz Hanif",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-22",
+      "status": "active",
+      "aliases": [
+        "FaizHanif",
+        "Faiz"
+      ]
+    },
+    {
+      "id": "sabeen-ahmed",
+      "benefactor": "Sabeen Ahmed",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-22",
+      "status": "active",
+      "aliases": [
+        "SabeenAhmed",
+        "Sabeen"
+      ]
+    },
+    {
+      "id": "nasir-ali",
+      "benefactor": "Nasir Ali",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-22",
+      "status": "active",
+      "aliases": [
+        "NasirAli"
+      ]
+    },
+    {
+      "id": "ahmed-aftab",
+      "benefactor": "Ahmed Aftab",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-22",
+      "status": "active",
+      "aliases": [
+        "AhmedAftab",
+        "Aftab"
       ]
     }
   ]

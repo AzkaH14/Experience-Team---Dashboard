@@ -1873,6 +1873,73 @@
       "source": "sacred"
     },
     {
+      "id": "faiz-hanif",
+      "benefactor": "Faiz Hanif",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-22",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "FaizHanif",
+        "Faiz"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "sabeen-ahmed",
+      "benefactor": "Sabeen Ahmed",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-22",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "SabeenAhmed",
+        "Sabeen"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "nasir-ali",
+      "benefactor": "Nasir Ali",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-22",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "NasirAli"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "ahmed-aftab",
+      "benefactor": "Ahmed Aftab",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-22",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "AhmedAftab",
+        "Aftab"
+      ],
+      "source": "sacred"
+    },
+    {
       "id": "ali-asghar-moiz",
       "benefactor": "Ali Asghar Moiz",
       "beneficiary": "TBC",

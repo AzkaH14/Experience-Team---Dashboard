@@ -412,6 +412,34 @@ const CLIENTS = [
     aliases: ["ShahmeenIslam", "Kiran Hassan Saleem", "KiranHassanSaleem"],
     contactEmails: ["hassan.saleem@gmail.com"],
   },
+  {
+    benefactor: "Faiz Hanif",
+    beneficiary: "TBC",
+    city: "Karachi",
+    signupDate: "2026-07-22",
+    aliases: ["FaizHanif", "Faiz"],
+  },
+  {
+    benefactor: "Sabeen Ahmed",
+    beneficiary: "TBC",
+    city: "Karachi",
+    signupDate: "2026-07-22",
+    aliases: ["SabeenAhmed", "Sabeen"],
+  },
+  {
+    benefactor: "Nasir Ali",
+    beneficiary: "TBC",
+    city: "Karachi",
+    signupDate: "2026-07-22",
+    aliases: ["NasirAli"],
+  },
+  {
+    benefactor: "Ahmed Aftab",
+    beneficiary: "TBC",
+    city: "Karachi",
+    signupDate: "2026-07-22",
+    aliases: ["AhmedAftab", "Aftab"],
+  },
   // Satellite cities — home city kept; engagement routed to Lahore via supplement
   {
     benefactor: "Muhammad Umar Habib",
