@@ -8,6 +8,7 @@ import type {
 } from "../types/engagement-calendar";
 import { getSacredRegistry } from "../client-registry/store";
 import { getCityLead } from "./team";
+import { resolveScheduleCity } from "./calendar-clients";
 import {
   appendSheetEvent,
   deleteSheetEvent,
@@ -77,13 +78,16 @@ function buildEvent(input: EngagementEventInput): EngagementEvent {
   const record = getSacredRegistry().find((r) => r.id === input.registryId);
   if (!record) throw new Error(`Unknown client: ${input.registryId}`);
 
+  // Satellite homes (e.g. Faisalabad) schedule under their engagement city (Lahore)
+  const scheduleCity = resolveScheduleCity(record);
+  const lead = getCityLead(scheduleCity);
   const now = new Date().toISOString();
   return {
     id: makeId(),
     registryId: record.id,
     clientLabel: record.benefactor,
-    city: record.city,
-    lead: getCityLead(record.city),
+    city: scheduleCity,
+    lead,
     type: input.type,
     title: input.title?.trim() ?? "",
     notes: input.notes?.trim() ?? "",
@@ -96,10 +100,10 @@ function buildEvent(input: EngagementEventInput): EngagementEvent {
       (input.type === "psychologist_call"
         ? "Dr Farwa"
         : input.type === "doctor_call"
-          ? defaultDoctorForCity(record.city)
+          ? defaultDoctorForCity(scheduleCity)
           : null),
     hubspotTicketId: null,
-    createdBy: input.createdBy?.trim() || getCityLead(record.city),
+    createdBy: input.createdBy?.trim() || lead,
     createdAt: now,
     updatedAt: now,
   };

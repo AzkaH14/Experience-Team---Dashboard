@@ -10,11 +10,60 @@ export const CALENDAR_ELIGIBLE_STATUSES = new Set<ClientRegistryRecord["status"]
   "gratis",
 ]);
 
+/**
+ * Map home / satellite cities onto an engagement-team city.
+ * Faisalabad (and nearby satellites) are served by the Lahore team.
+ */
+export function mapSatelliteToEngagementCity(city: string): string | null {
+  const c = city.trim().toLowerCase();
+  if (!c) return null;
+  if (c.includes("islamabad") || c.includes("rawalpindi") || c === "isb") {
+    return "Islamabad";
+  }
+  if (c.includes("karachi") || c === "khi") return "Karachi";
+  if (
+    c.includes("lahore") ||
+    c === "lhr" ||
+    c.includes("faisalabad") ||
+    c.includes("lyallpur") ||
+    c.includes("gujranwala") ||
+    c.includes("lodhran") ||
+    c.includes("bahawalpur") ||
+    c.includes("multan")
+  ) {
+    return "Lahore";
+  }
+  return null;
+}
+
+function toEngagementCity(city: string): string | null {
+  if (CALENDAR_CITY_SET.has(city)) return city;
+  return mapSatelliteToEngagementCity(city);
+}
+
 export function engagementCitiesFor(record: ClientRegistryRecord): string[] {
   const cities = record.engagementCities?.length
     ? record.engagementCities
     : [record.city];
-  return cities.filter((c) => CALENDAR_CITY_SET.has(c));
+  const mapped = cities
+    .map((c) => toEngagementCity(c))
+    .filter((c): c is string => Boolean(c));
+  return [...new Set(mapped)];
+}
+
+/** City used for calendar events, leads, doctors, and HubSpot serving_city */
+export function resolveScheduleCity(
+  record: ClientRegistryRecord,
+  preferred?: string | null
+): string {
+  const pref = (preferred ?? "").trim();
+  if (pref) {
+    const mapped = toEngagementCity(pref);
+    if (mapped) return mapped;
+  }
+  const engagement = engagementCitiesFor(record);
+  if (engagement[0]) return engagement[0];
+  return toEngagementCity(record.city) ?? "Other";
 }
 
 export function isCalendarEligibleClient(record: ClientRegistryRecord): boolean {
@@ -33,5 +82,6 @@ export function calendarRowCity(
     const match = engagementCitiesFor(record).find((c) => c === filterCity);
     if (match) return match as ClientRegistryRecord["city"];
   }
-  return record.city;
+  // Prefer schedule city so Faisalabad / satellites show under Lahore (Seemab)
+  return resolveScheduleCity(record) as ClientRegistryRecord["city"];
 }

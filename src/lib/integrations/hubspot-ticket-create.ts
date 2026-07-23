@@ -3,8 +3,8 @@ import type { ClientRegistryRecord } from "../types/client-registry";
 import type { EngagementEvent } from "../types/engagement-calendar";
 import { ENGAGEMENT_EVENT_TYPE_LABELS } from "../types/engagement-calendar";
 import { getReportTicketIndex } from "../reports/ticket-index";
-import { normalizeCareCity } from "../reports/care-team";
 import { defaultDoctorForCity } from "../engagement/doctors";
+import { resolveScheduleCity } from "../engagement/calendar-clients";
 import { namesMatch } from "../client-registry/name-match";
 import {
   clinicalOwnerDisplayName,
@@ -59,11 +59,21 @@ export function shouldAutoCreateHubSpotTicket(event: EngagementEvent): boolean {
 }
 
 function cityCode(city: string): string {
-  const n = normalizeCareCity(city);
-  if (n === "Islamabad") return "ISB";
-  if (n === "Lahore") return "LHR";
-  if (n === "Karachi") return "KHI";
+  if (city === "Islamabad") return "ISB";
+  if (city === "Lahore") return "LHR";
+  if (city === "Karachi") return "KHI";
   return city.replace(/\s+/g, "").slice(0, 3).toUpperCase() || "PK";
+}
+
+/**
+ * HubSpot `serving_city` is an enum. Satellite home cities (Faisalabad, etc.)
+ * must map to an engagement-team city (Lahore) or Other so ticket create does not 400.
+ */
+export function resolveHubSpotServingCity(
+  record: ClientRegistryRecord,
+  eventCity?: string | null
+): string {
+  return resolveScheduleCity(record, eventCity);
 }
 
 export function resolveHubSpotBenefactorName(record: ClientRegistryRecord): string {
@@ -239,24 +249,6 @@ export async function findHubSpotBenefactorContact(
   };
 }
 
-function ticketContactAssociations(contactId: string) {
-  return [
-    {
-      to: { id: contactId },
-      types: [
-        {
-          associationCategory: "HUBSPOT_DEFINED",
-          associationTypeId: TICKET_TO_CONTACT_ASSOCIATION_TYPE_ID,
-        },
-        {
-          associationCategory: "USER_DEFINED",
-          associationTypeId: TICKET_TO_BENEFACTOR_ASSOCIATION_TYPE_ID,
-        },
-      ],
-    },
-  ];
-}
-
 function hubSpotCategoryForEvent(
   type: EngagementEvent["type"]
 ): { category: string; subCategory: string } {
@@ -298,7 +290,7 @@ export function buildHubSpotTicketSubject(
   record: ClientRegistryRecord
 ): string {
   const who = displayPerson(record);
-  const code = cityCode(record.city);
+  const code = cityCode(resolveHubSpotServingCity(record, event.city));
   switch (event.type) {
     case "psychologist_call":
       return `Psychologist call- ${who}`;
@@ -341,12 +333,13 @@ function resolveDoctorName(
   event: EngagementEvent,
   record: ClientRegistryRecord
 ): string | undefined {
+  const city = resolveHubSpotServingCity(record, event.city);
   if (event.type === "psychologist_call") {
     return event.assignedDoctor?.trim() || "Dr Farwa";
   }
   if (event.type === "doctor_call") {
     return (
-      event.assignedDoctor?.trim() || defaultDoctorForCity(record.city) || undefined
+      event.assignedDoctor?.trim() || defaultDoctorForCity(city) || undefined
     );
   }
   return event.assignedDoctor?.trim() || undefined;
@@ -367,8 +360,10 @@ async function hubspotFetch<T>(path: string, init?: RequestInit): Promise<T> {
   });
 
   if (!res.ok) {
-    throw new Error(`HubSpot ${path} failed: ${res.status} ${await res.text()}`);
+    const detail = (await res.text()).slice(0, 500);
+    throw new Error(`HubSpot ${path} failed: ${res.status} ${detail}`);
   }
+  if (res.status === 204) return {} as T;
   return res.json() as Promise<T>;
 }
 
@@ -465,7 +460,7 @@ function buildTicketProperties(
     ticket_sub_category: subCategory,
     benefactor_name:
       contact?.benefactorName || resolveHubSpotBenefactorName(record),
-    serving_city: record.city,
+    serving_city: resolveHubSpotServingCity(record, event.city),
     hs_ticket_priority: "MEDIUM",
   };
 
@@ -601,45 +596,59 @@ export async function createHubSpotTicketFromEngagementEvent(
     contact
   );
 
+  // Create ticket first without associations — invalid USER_DEFINED association
+  // types would otherwise fail the whole create and leave no HubSpot ticket.
   const created = await hubspotFetch<{ id: string }>("/crm/v3/objects/tickets", {
     method: "POST",
-    body: JSON.stringify({
-      properties,
-      ...(contact
-        ? { associations: ticketContactAssociations(contact.id) }
-        : {}),
-    }),
+    body: JSON.stringify({ properties }),
   });
 
-  // Belt-and-suspenders: ensure Benefactor association even if create associations were partial
   if (contact) {
     try {
-      await hubspotFetch(
-        `/crm/v4/associations/tickets/contacts/batch/create`,
-        {
-          method: "POST",
-          body: JSON.stringify({
-            inputs: [
-              {
-                from: { id: created.id },
-                to: { id: contact.id },
-                types: [
-                  {
-                    associationCategory: "HUBSPOT_DEFINED",
-                    associationTypeId: TICKET_TO_CONTACT_ASSOCIATION_TYPE_ID,
-                  },
-                  {
-                    associationCategory: "USER_DEFINED",
-                    associationTypeId: TICKET_TO_BENEFACTOR_ASSOCIATION_TYPE_ID,
-                  },
-                ],
-              },
-            ],
-          }),
-        }
-      );
+      await hubspotFetch(`/crm/v4/associations/tickets/contacts/batch/create`, {
+        method: "POST",
+        body: JSON.stringify({
+          inputs: [
+            {
+              from: { id: created.id },
+              to: { id: contact.id },
+              types: [
+                {
+                  associationCategory: "HUBSPOT_DEFINED",
+                  associationTypeId: TICKET_TO_CONTACT_ASSOCIATION_TYPE_ID,
+                },
+              ],
+            },
+          ],
+        }),
+      });
     } catch (e) {
-      console.warn("HubSpot ticket↔contact association reinforce failed:", e);
+      console.warn("HubSpot ticket↔contact association failed:", e);
+      contactWarning =
+        contactWarning ??
+        `Ticket created but contact link failed for ${record.benefactor}`;
+    }
+
+    try {
+      await hubspotFetch(`/crm/v4/associations/tickets/contacts/batch/create`, {
+        method: "POST",
+        body: JSON.stringify({
+          inputs: [
+            {
+              from: { id: created.id },
+              to: { id: contact.id },
+              types: [
+                {
+                  associationCategory: "USER_DEFINED",
+                  associationTypeId: TICKET_TO_BENEFACTOR_ASSOCIATION_TYPE_ID,
+                },
+              ],
+            },
+          ],
+        }),
+      });
+    } catch (e) {
+      console.warn("HubSpot Benefactor association failed:", e);
     }
   }
 
