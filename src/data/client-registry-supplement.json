@@ -413,24 +413,39 @@
       "beneficiary": "TBC",
       "aliases": [
         "SabeenAhmed",
+        "Sabeen Ahmad",
+        "SabeenAhmad",
         "Sabeen"
       ],
-      "city": "Karachi"
+      "city": "Islamabad",
+      "contactEmails": [
+        "sabynali@hotmail.com"
+      ]
     },
     "Nasir Ali": {
       "beneficiary": "TBC",
       "aliases": [
-        "NasirAli"
+        "NasirAli",
+        "Muhammad Nasir Ali",
+        "MuhammadNasirAli"
       ],
-      "city": "Karachi"
+      "city": "Karachi",
+      "contactEmails": [
+        "nasirdec@gmail.com"
+      ]
     },
     "Ahmed Aftab": {
       "beneficiary": "TBC",
       "aliases": [
         "AhmedAftab",
+        "Aftab Ahmed",
+        "Ahmad Aftab",
         "Aftab"
       ],
-      "city": "Karachi"
+      "city": "Islamabad",
+      "contactEmails": [
+        "ahmedaftab55@gmail.com"
+      ]
     }
   },
   "additionalClients": [
@@ -576,12 +591,17 @@
       "id": "sabeen-ahmed",
       "benefactor": "Sabeen Ahmed",
       "beneficiary": "TBC",
-      "city": "Karachi",
+      "city": "Islamabad",
       "signupDate": "2026-07-22",
       "status": "active",
       "aliases": [
         "SabeenAhmed",
+        "Sabeen Ahmad",
+        "SabeenAhmad",
         "Sabeen"
+      ],
+      "contactEmails": [
+        "sabynali@hotmail.com"
       ]
     },
     {
@@ -592,19 +612,29 @@
       "signupDate": "2026-07-22",
       "status": "active",
       "aliases": [
-        "NasirAli"
+        "NasirAli",
+        "Muhammad Nasir Ali",
+        "MuhammadNasirAli"
+      ],
+      "contactEmails": [
+        "nasirdec@gmail.com"
       ]
     },
     {
       "id": "ahmed-aftab",
       "benefactor": "Ahmed Aftab",
       "beneficiary": "TBC",
-      "city": "Karachi",
+      "city": "Islamabad",
       "signupDate": "2026-07-22",
       "status": "active",
       "aliases": [
         "AhmedAftab",
+        "Aftab Ahmed",
+        "Ahmad Aftab",
         "Aftab"
+      ],
+      "contactEmails": [
+        "ahmedaftab55@gmail.com"
       ]
     }
   ]
