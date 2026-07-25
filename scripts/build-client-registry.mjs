@@ -443,6 +443,14 @@ const CLIENTS = [
     aliases: ["AhmedAftab", "Aftab Ahmed", "Ahmad Aftab", "Aftab"],
     contactEmails: ["ahmedaftab55@gmail.com"],
   },
+  {
+    benefactor: "Ambreen Khurshid",
+    beneficiary: "TBC",
+    city: "Karachi",
+    signupDate: "2026-07-24",
+    aliases: ["AmbreenKhurshid", "Ambreen"],
+    contactEmails: ["ambreen.khurshid5@gmail.com"],
+  },
   // Satellite cities — home city kept; engagement routed to Lahore via supplement
   {
     benefactor: "Muhammad Umar Habib",

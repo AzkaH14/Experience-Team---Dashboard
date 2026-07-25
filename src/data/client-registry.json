@@ -3,14 +3,14 @@
   "updatedAt": "2026-07-25",
   "source": "Mohsyn Client Data - Client Data Base.pdf",
   "summary": {
-    "total": 127,
-    "active": 115,
-    "pause": 5,
-    "cancelled": 3,
+    "total": 128,
+    "active": 116,
+    "pause": 6,
+    "cancelled": 4,
     "gratis": 2,
     "byCity": {
       "Islamabad": 23,
-      "Karachi": 59,
+      "Karachi": 60,
       "Lahore": 30,
       "Lodhran": 1,
       "Gujranwala": 1,
@@ -1954,6 +1954,26 @@
       ],
       "contactEmails": [
         "ahmedaftab55@gmail.com"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "ambreen-khurshid",
+      "benefactor": "Ambreen Khurshid",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-24",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "AmbreenKhurshid",
+        "Ambreen"
+      ],
+      "contactEmails": [
+        "ambreen.khurshid5@gmail.com"
       ],
       "source": "sacred"
     },
