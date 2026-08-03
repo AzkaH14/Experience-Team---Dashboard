@@ -161,6 +161,12 @@
       ],
       "status": "cancelled"
     },
+    "Saima Amin": {
+      "aliases": [
+        "SaimaAmin"
+      ],
+      "status": "cancelled"
+    },
     "Abdul Rehman Nazar": {
       "status": "cancelled"
     },
@@ -457,6 +463,94 @@
       "contactEmails": [
         "ambreen.khurshid5@gmail.com"
       ]
+    },
+    "Amir Anis": {
+      "beneficiary": "TBC",
+      "aliases": [
+        "Ameer Anis Gul",
+        "AmeerAnis Gul",
+        "Ameer Anis",
+        "AmirAnis",
+        "AmeerAnis"
+      ],
+      "city": "Lahore",
+      "contactEmails": [
+        "ameer.anis@yahoo.com"
+      ]
+    },
+    "Monam Awan": {
+      "beneficiary": "Bashir Ahmad Alvi / Muniba Alvi",
+      "aliases": [
+        "MonamAwan"
+      ],
+      "city": "Lahore",
+      "contactEmails": [
+        "monambashir@gmail.com"
+      ]
+    },
+    "Imran Khalid": {
+      "beneficiary": "TBC",
+      "aliases": [
+        "ImranKhalid"
+      ],
+      "city": "Lahore",
+      "contactEmails": [
+        "mhikhalid@gmail.com"
+      ]
+    },
+    "Owais Khan": {
+      "beneficiary": "TBC",
+      "aliases": [
+        "Muhammad Owais Khan",
+        "MuhammadOwais Khan",
+        "OwaisKhan"
+      ],
+      "city": "Lahore",
+      "contactEmails": [
+        "mohdowaiskhan@gmail.com"
+      ]
+    },
+    "Aamir Hanif": {
+      "beneficiary": "TBC",
+      "aliases": [
+        "AamirHanif",
+        "Amir Hanif"
+      ],
+      "city": "Karachi",
+      "contactEmails": [
+        "aamirregs@gmail.com"
+      ]
+    },
+    "Fahad Malik": {
+      "beneficiary": "TBC",
+      "aliases": [
+        "FahadMalik"
+      ],
+      "city": "Karachi",
+      "contactEmails": [
+        "malikfahduae@gmail.com"
+      ]
+    },
+    "Zohra Niazi": {
+      "beneficiary": "TBC",
+      "aliases": [
+        "ZohraNiazi"
+      ],
+      "city": "Karachi",
+      "contactEmails": [
+        "katdekarachi@gmail.com"
+      ]
+    },
+    "Iftikhar Ahmed Niazi": {
+      "beneficiary": "TBC",
+      "aliases": [
+        "IftikharAhmed Niazi",
+        "Iftikhar Niazi"
+      ],
+      "city": "Karachi",
+      "contactEmails": [
+        "maryamiftikhar52@gmail.com"
+      ]
     }
   },
   "additionalClients": [
@@ -661,6 +755,126 @@
       ],
       "contactEmails": [
         "ambreen.khurshid5@gmail.com"
+      ]
+    },
+    {
+      "id": "amir-anis",
+      "benefactor": "Amir Anis",
+      "beneficiary": "TBC",
+      "city": "Lahore",
+      "signupDate": "2026-05-31",
+      "status": "active",
+      "aliases": [
+        "Ameer Anis Gul",
+        "AmeerAnis Gul",
+        "Ameer Anis",
+        "AmirAnis",
+        "AmeerAnis"
+      ],
+      "contactEmails": [
+        "ameer.anis@yahoo.com"
+      ]
+    },
+    {
+      "id": "monam-awan",
+      "benefactor": "Monam Awan",
+      "beneficiary": "Bashir Ahmad Alvi / Muniba Alvi",
+      "city": "Lahore",
+      "signupDate": "2026-06-26",
+      "status": "active",
+      "aliases": [
+        "MonamAwan"
+      ],
+      "contactEmails": [
+        "monambashir@gmail.com"
+      ]
+    },
+    {
+      "id": "imran-khalid",
+      "benefactor": "Imran Khalid",
+      "beneficiary": "TBC",
+      "city": "Lahore",
+      "signupDate": "2026-07-26",
+      "status": "active",
+      "aliases": [
+        "ImranKhalid"
+      ],
+      "contactEmails": [
+        "mhikhalid@gmail.com"
+      ]
+    },
+    {
+      "id": "owais-khan",
+      "benefactor": "Owais Khan",
+      "beneficiary": "TBC",
+      "city": "Lahore",
+      "signupDate": "2026-07-27",
+      "status": "active",
+      "aliases": [
+        "Muhammad Owais Khan",
+        "MuhammadOwais Khan",
+        "OwaisKhan"
+      ],
+      "contactEmails": [
+        "mohdowaiskhan@gmail.com"
+      ]
+    },
+    {
+      "id": "aamir-hanif",
+      "benefactor": "Aamir Hanif",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-21",
+      "status": "active",
+      "aliases": [
+        "AamirHanif",
+        "Amir Hanif"
+      ],
+      "contactEmails": [
+        "aamirregs@gmail.com"
+      ]
+    },
+    {
+      "id": "fahad-malik",
+      "benefactor": "Fahad Malik",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-21",
+      "status": "active",
+      "aliases": [
+        "FahadMalik"
+      ],
+      "contactEmails": [
+        "malikfahduae@gmail.com"
+      ]
+    },
+    {
+      "id": "zohra-niazi",
+      "benefactor": "Zohra Niazi",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-27",
+      "status": "active",
+      "aliases": [
+        "ZohraNiazi"
+      ],
+      "contactEmails": [
+        "katdekarachi@gmail.com"
+      ]
+    },
+    {
+      "id": "iftikhar-ahmed-niazi",
+      "benefactor": "Iftikhar Ahmed Niazi",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-27",
+      "status": "active",
+      "aliases": [
+        "IftikharAhmed Niazi",
+        "Iftikhar Niazi"
+      ],
+      "contactEmails": [
+        "maryamiftikhar52@gmail.com"
       ]
     }
   ]

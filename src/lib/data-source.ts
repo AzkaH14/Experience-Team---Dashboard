@@ -240,7 +240,9 @@ export async function warmSession(
 
       if (syncSheet && isGoogleSheetsConfigured()) {
         const sheetResult = await syncSacredRegistryFromSheet({
-          autoAddHubSpot: false,
+          // Pull new HubSpot benefactors into the live registry (default on)
+          autoAddHubSpot:
+            process.env.SACRED_AUTO_ADD_HUBSPOT?.trim() !== "false",
         });
         if (!sheetResult.ok) {
           console.warn("Sacred sheet sync:", sheetResult.error);

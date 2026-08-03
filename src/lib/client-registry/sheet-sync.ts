@@ -8,7 +8,7 @@ import {
   isGoogleSheetsConfigured,
 } from "../integrations/google-sheets";
 import { filterSacredRegistryClients, isExcludedHubSpotContact } from "./hubspot-blocklist";
-import { matchRegistryRecord, slugFromBenefactor } from "./name-match";
+import { matchRegistryRecord, namesMatch, slugFromBenefactor } from "./name-match";
 import type {
   ClientRegistryRecord,
   ClientRegistryStatus,
@@ -67,10 +67,66 @@ function parseCity(raw: string | undefined): ClientRegistryRecord["city"] {
   return "Other";
 }
 
+async function resolveServingCityFromTickets(
+  token: string,
+  query: string
+): Promise<ClientRegistryRecord["city"] | null> {
+  try {
+    const res = await fetch(`${HUBSPOT_API}/crm/v3/objects/tickets/search`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        query,
+        properties: ["serving_city", "subject", "benefactor_name"],
+        limit: 20,
+        sorts: [{ propertyName: "createdate", direction: "DESCENDING" }],
+      }),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as {
+      results?: Array<{ properties: Record<string, string | null> }>;
+    };
+    const counts = new Map<string, number>();
+    const q = query.toLowerCase();
+    for (const row of data.results ?? []) {
+      const blob =
+        `${row.properties.subject ?? ""} ${row.properties.benefactor_name ?? ""}`.toLowerCase();
+      if (!blob.includes(q.split(/\s+/)[0] ?? q)) continue;
+      const city = parseCity(row.properties.serving_city ?? undefined);
+      if (city === "Other") continue;
+      counts.set(city, (counts.get(city) ?? 0) + 1);
+    }
+    let best: ClientRegistryRecord["city"] | null = null;
+    let bestCount = 0;
+    for (const [city, n] of counts) {
+      if (n > bestCount) {
+        best = city as ClientRegistryRecord["city"];
+        bestCount = n;
+      }
+    }
+    return best;
+  } catch {
+    return null;
+  }
+}
+
 function rowsToClients(rows: string[][]): Omit<ClientRegistryRecord, "id">[] {
   const supplement = (supplementJson as SupplementFile).byBenefactor ?? {};
   const parsed = parseMohsynSacredSheet(rows);
   return mohsynClientsToRegistry(parsed, supplement);
+}
+
+function isCancelledInSupplement(name: string): boolean {
+  const byBenefactor = (supplementJson as SupplementFile).byBenefactor ?? {};
+  for (const [key, entry] of Object.entries(byBenefactor)) {
+    if (entry.status !== "cancelled") continue;
+    if (namesMatch(key, name)) return true;
+    if (entry.aliases?.some((a) => namesMatch(a, name))) return true;
+  }
+  return false;
 }
 
 async function fetchRecentHubSpotBenefactors(): Promise<
@@ -132,18 +188,32 @@ async function fetchRecentHubSpotBenefactors(): Promise<
     const p = row.properties;
     const key = (p.benefactor_name ?? "").trim();
     if (!key || isExcludedHubSpotContact(key)) continue;
+    if (isCancelledInSupplement(key) || isCancelledInSupplement(
+      `${p.firstname ?? ""} ${p.lastname ?? ""}`.trim()
+    )) {
+      continue;
+    }
 
     const name =
-      `${p.firstname ?? ""} ${p.lastname ?? ""}`.trim() || key.replace(/([a-z])([A-Z])/g, "$1 $2");
+      `${p.firstname ?? ""} ${p.lastname ?? ""}`.trim() ||
+      key.replace(/([a-z])([A-Z])/g, "$1 $2");
 
     let signup: string | null = null;
     const onboard = p.onboarding_date?.trim();
     if (onboard && /^\d{4}-\d{2}-\d{2}$/.test(onboard)) signup = onboard;
 
+    let city = parseCity(p.city ?? undefined);
+    if (city === "Other") {
+      const fromTickets =
+        (await resolveServingCityFromTickets(token, key)) ||
+        (await resolveServingCityFromTickets(token, name));
+      if (fromTickets) city = fromTickets;
+    }
+
     out.push({
       hubspotKey: key,
       benefactor: name,
-      city: p.city?.trim() || "Other",
+      city,
       email: p.email?.trim() || null,
       signupDate: signup,
     });
@@ -210,7 +280,7 @@ export async function syncSacredRegistryFromSheet(options?: {
   const sheetId = getSacredSheetId();
   const autoAdd =
     options?.autoAddHubSpot ??
-    process.env.SACRED_AUTO_ADD_HUBSPOT?.trim() === "true";
+    process.env.SACRED_AUTO_ADD_HUBSPOT?.trim() !== "false";
 
   if (!isGoogleSheetsConfigured()) {
     return {

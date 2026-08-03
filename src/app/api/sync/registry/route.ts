@@ -28,7 +28,10 @@ export async function POST() {
     );
   }
 
-  const result = await syncSacredRegistryFromSheet({ autoAddHubSpot: false });
+  const result = await syncSacredRegistryFromSheet({
+    // Default on — set SACRED_AUTO_ADD_HUBSPOT=false to disable
+    autoAddHubSpot: process.env.SACRED_AUTO_ADD_HUBSPOT?.trim() !== "false",
+  });
   return NextResponse.json(result, { status: result.ok ? 200 : 500 });
 }
 
@@ -36,6 +39,6 @@ export async function GET() {
   return NextResponse.json({
     configured: isGoogleSheetsConfigured(),
     sheetId: process.env.GOOGLE_SHEETS_ID ?? "1pTj0G-cXt30Vx2A_qiLwIA9M2rQ4tqZPe60AGnUwcis",
-    autoAddHubSpot: process.env.SACRED_AUTO_ADD_HUBSPOT?.trim() === "true",
+    autoAddHubSpot: process.env.SACRED_AUTO_ADD_HUBSPOT?.trim() !== "false",
   });
 }

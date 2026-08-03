@@ -1,17 +1,17 @@
 {
   "version": 2,
-  "updatedAt": "2026-07-25",
+  "updatedAt": "2026-08-03",
   "source": "Mohsyn Client Data - Client Data Base.pdf",
   "summary": {
-    "total": 128,
-    "active": 116,
+    "total": 131,
+    "active": 123,
     "pause": 6,
-    "cancelled": 4,
+    "cancelled": 5,
     "gratis": 2,
     "byCity": {
       "Islamabad": 23,
-      "Karachi": 60,
-      "Lahore": 30,
+      "Karachi": 64,
+      "Lahore": 33,
       "Lodhran": 1,
       "Gujranwala": 1,
       "Faisalabad": 1,
@@ -780,11 +780,13 @@
       "city": "Lahore",
       "signupDate": "2025-04-10",
       "serviceTier": "premium",
-      "status": "active",
+      "status": "cancelled",
       "country": null,
       "linkedin": null,
       "biraUrl": null,
-      "aliases": [],
+      "aliases": [
+        "SaimaAmin"
+      ],
       "source": "sacred"
     },
     {
@@ -1974,6 +1976,166 @@
       ],
       "contactEmails": [
         "ambreen.khurshid5@gmail.com"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "amir-anis",
+      "benefactor": "Amir Anis",
+      "beneficiary": "TBC",
+      "city": "Lahore",
+      "signupDate": "2026-05-31",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "Ameer Anis Gul",
+        "AmeerAnis Gul",
+        "Ameer Anis",
+        "AmirAnis",
+        "AmeerAnis"
+      ],
+      "contactEmails": [
+        "ameer.anis@yahoo.com"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "monam-awan",
+      "benefactor": "Monam Awan",
+      "beneficiary": "Bashir Ahmad Alvi / Muniba Alvi",
+      "city": "Lahore",
+      "signupDate": "2026-06-26",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "MonamAwan"
+      ],
+      "contactEmails": [
+        "monambashir@gmail.com"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "imran-khalid",
+      "benefactor": "Imran Khalid",
+      "beneficiary": "TBC",
+      "city": "Lahore",
+      "signupDate": "2026-07-26",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "ImranKhalid"
+      ],
+      "contactEmails": [
+        "mhikhalid@gmail.com"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "owais-khan",
+      "benefactor": "Owais Khan",
+      "beneficiary": "TBC",
+      "city": "Lahore",
+      "signupDate": "2026-07-27",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "Muhammad Owais Khan",
+        "MuhammadOwais Khan",
+        "OwaisKhan"
+      ],
+      "contactEmails": [
+        "mohdowaiskhan@gmail.com"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "aamir-hanif",
+      "benefactor": "Aamir Hanif",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-21",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "AamirHanif",
+        "Amir Hanif"
+      ],
+      "contactEmails": [
+        "aamirregs@gmail.com"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "fahad-malik",
+      "benefactor": "Fahad Malik",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-21",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "FahadMalik"
+      ],
+      "contactEmails": [
+        "malikfahduae@gmail.com"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "zohra-niazi",
+      "benefactor": "Zohra Niazi",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-27",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "ZohraNiazi"
+      ],
+      "contactEmails": [
+        "katdekarachi@gmail.com"
+      ],
+      "source": "sacred"
+    },
+    {
+      "id": "iftikhar-ahmed-niazi",
+      "benefactor": "Iftikhar Ahmed Niazi",
+      "beneficiary": "TBC",
+      "city": "Karachi",
+      "signupDate": "2026-07-27",
+      "serviceTier": "premium",
+      "status": "active",
+      "country": null,
+      "linkedin": null,
+      "biraUrl": null,
+      "aliases": [
+        "IftikharAhmed Niazi",
+        "Iftikhar Niazi"
+      ],
+      "contactEmails": [
+        "maryamiftikhar52@gmail.com"
       ],
       "source": "sacred"
     },
