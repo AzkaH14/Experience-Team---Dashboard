@@ -232,8 +232,8 @@ export async function getEngagementCalendarData(
         ticketThisMonthByRegistry.has(r.id);
 
       const onOpsSheet = opsSheetRegistryIds.has(r.id);
-      const underutilising =
-        onOpsSheet || isUnderutilisingByDays(daysSinceTouch);
+      // Ops sheet is a hint only — recent HubSpot/calendar activity clears underutilising
+      const underutilising = isUnderutilisingByDays(daysSinceTouch);
 
       const weekEvents = (eventsByRegistry.get(r.id) ?? [])
         .filter((e) => e.date >= weekStart && e.date <= weekEnd)

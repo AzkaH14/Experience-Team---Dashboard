@@ -85,7 +85,9 @@ function addCandidate(
   });
 }
 
-/** Ops sheet (28-day non-utilizers) when configured; otherwise HubSpot ticket inactivity */
+/** Ops sheet (28-day non-utilizers) when configured, merged with HubSpot ticket inactivity.
+ * Recent HubSpot tickets always clear the underutilising flag — a stale ops sheet cannot
+ * keep an active family flagged. */
 export function collectUnderutilisingCandidates(
   city: EngagementCity = "all",
   sheetEntries: UnderutilisingSheetEntry[] | null = null,
@@ -94,18 +96,22 @@ export function collectUnderutilisingCandidates(
   const analytics = getAnalyticsData();
   const registry = getSacredRegistry();
   const byRegistryId = new Map<string, UnderutilisingCandidate>();
-
-  const sheetDriven = Boolean(sheetEntries && sheetEntries.length > 0);
+  const lastMap = lastByRegistry ?? undefined;
 
   if (sheetEntries) {
     for (const entry of sheetEntries) {
       const record = resolveSheetEntryToRegistry(entry, analytics.clients);
       if (!record) continue;
       const hs = findAnalyticsForRegistry(record, analytics.clients, entry.email);
+      const hubspotKey = hs?.client ?? record.benefactor;
+
+      // Stale ops sheet: if HubSpot shows activity within the window, skip
+      if (lastMap && !isUnderutilisingClient(hubspotKey, lastMap)) continue;
+
       addCandidate(
         byRegistryId,
         record,
-        hs?.client ?? record.benefactor,
+        hubspotKey,
         hs?.email ?? entry.email,
         hs?.tickets ?? 0,
         entry.city ?? hs?.city ?? "Other",
@@ -115,9 +121,9 @@ export function collectUnderutilisingCandidates(
     }
   }
 
-  if (!sheetDriven && lastByRegistry) {
+  if (lastMap) {
     for (const client of analytics.clients) {
-      if (!isUnderutilisingClient(client.client, lastByRegistry)) continue;
+      if (!isUnderutilisingClient(client.client, lastMap)) continue;
       const record = matchRegistryRecord(client.client, registry);
       if (!record) continue;
       addCandidate(

@@ -291,7 +291,7 @@ export function EngagementCalendar({ initial }: EngagementCalendarProps) {
           <SummaryCard
             label="Underutilising"
             value={data.summary.underutilisingCount}
-            hint="28+ days quiet (incl. ops non-utilizer list)"
+            hint="28+ days since last ticket or calendar touch"
           />
           <SummaryCard
             label="Interactions yesterday"

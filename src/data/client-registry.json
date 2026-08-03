@@ -919,7 +919,10 @@
       "country": null,
       "linkedin": null,
       "biraUrl": null,
-      "aliases": [],
+      "aliases": [
+        "AdeelFahim",
+        "Adeel Faheem"
+      ],
       "source": "sacred"
     },
     {
@@ -1637,7 +1640,7 @@
     {
       "id": "ayesha-faheem",
       "benefactor": "Ayesha Faheem",
-      "beneficiary": "TBC",
+      "beneficiary": "Abdul Aziz / Khadija Aziz",
       "city": "Karachi",
       "signupDate": "2026-06-01",
       "serviceTier": "premium",
@@ -1645,7 +1648,11 @@
       "country": null,
       "linkedin": null,
       "biraUrl": null,
-      "aliases": [],
+      "aliases": [
+        "Aisha Faheem",
+        "AyeshaFaheem",
+        "AishaFaheem"
+      ],
       "source": "sacred"
     },
     {
