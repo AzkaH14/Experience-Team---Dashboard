@@ -14,6 +14,8 @@ interface HubSpotBirthdaysFile {
 
 let runtimeMap: Map<string, HubSpotBirthdayRecord> | null = null;
 let runtimeSyncedAt: string | null = null;
+let fileMeta: { syncedAt: string | null; summary: Record<string, number> } | null =
+  null;
 
 function readBirthdaysFile(): HubSpotBirthdaysFile {
   try {
@@ -23,19 +25,29 @@ function readBirthdaysFile(): HubSpotBirthdaysFile {
   }
 }
 
-function loadFromDisk(): Map<string, HubSpotBirthdayRecord> {
+function ensureLoadedFromDisk(): Map<string, HubSpotBirthdayRecord> {
+  if (runtimeMap) return runtimeMap;
   const file = readBirthdaysFile();
-  return new Map(file.clients.map((c) => [c.id, c]));
+  fileMeta = {
+    syncedAt: file.syncedAt ?? null,
+    summary: file.summary ?? {},
+  };
+  runtimeSyncedAt = file.syncedAt ?? null;
+  runtimeMap = new Map(file.clients.map((c) => [c.id, c]));
+  return runtimeMap;
 }
 
 export function setHubSpotBirthdayCache(records: HubSpotBirthdayRecord[]): void {
   runtimeMap = new Map(records.map((c) => [c.id, c]));
   runtimeSyncedAt = new Date().toISOString();
+  fileMeta = {
+    syncedAt: runtimeSyncedAt,
+    summary: fileMeta?.summary ?? {},
+  };
 }
 
 export function getHubSpotBirthdayMap(): Map<string, HubSpotBirthdayRecord> {
-  if (runtimeMap) return runtimeMap;
-  return loadFromDisk();
+  return ensureLoadedFromDisk();
 }
 
 export function getHubSpotBirthdayForClient(id: string): HubSpotBirthdayRecord | undefined {
@@ -48,14 +60,26 @@ export function getHubSpotBirthdayForClient(id: string): HubSpotBirthdayRecord |
 }
 
 export function getHubSpotBirthdaysMeta() {
+  if (runtimeSyncedAt != null || fileMeta) {
+    return {
+      syncedAt: runtimeSyncedAt ?? fileMeta?.syncedAt ?? null,
+      summary: fileMeta?.summary ?? {},
+    };
+  }
   const file = readBirthdaysFile();
+  fileMeta = {
+    syncedAt: file.syncedAt ?? null,
+    summary: file.summary ?? {},
+  };
   return {
-    syncedAt: runtimeSyncedAt ?? file.syncedAt ?? null,
+    syncedAt: file.syncedAt ?? null,
     summary: file.summary ?? {},
   };
 }
 
 /** Bust merged profile cache when HubSpot birthday data changes */
 export function getHubSpotBirthdaysVersion(): string {
+  if (runtimeSyncedAt) return runtimeSyncedAt;
+  if (fileMeta?.syncedAt) return fileMeta.syncedAt;
   return getHubSpotBirthdaysMeta().syncedAt ?? "0";
 }

@@ -99,6 +99,25 @@ export interface MergedClientProfile extends ClientRegistryRecord {
   resolvedEngagementNotes: string[];
 }
 
+/** Slim row for Client Profiles table — avoids shipping full note bodies */
+export interface ClientProfileListItem
+  extends Omit<
+    MergedClientProfile,
+    "hubspotNotes" | "resolvedEngagementNotes" | "enrichment"
+  > {
+  hubspotNotes: {
+    beneficiaryNames?: string[];
+    noteCount: number;
+    meetingCount: number;
+  } | null;
+  enrichmentNoteCount: number;
+  enrichment: Omit<
+    ClientEnrichment,
+    "engagementNotes" | "medicalHighlights" | "generalOverview"
+  > | null;
+  resolvedEngagementNotes: [];
+}
+
 export type HubSpotReconcileStatus =
   | "matched"
   | "hubspot_only"

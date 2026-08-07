@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { discoverHubSpotBenefactors } from "@/lib/client-registry/discover-hubspot";
-import { getMergedClientProfiles } from "@/lib/client-registry/merge";
+import { getClientProfileListItems } from "@/lib/client-registry/merge";
 import { kickOffHubSpotProfileRefreshIfStale } from "@/lib/client-registry/refresh-hubspot-profile-cache";
 import { reconcileHubSpotWithRegistry } from "@/lib/client-registry/reconcile";
 import { getRegistrySummary } from "@/lib/client-registry/store";
@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   await ensureSession();
   kickOffHubSpotProfileRefreshIfStale();
-  const profiles = getMergedClientProfiles();
+  const profiles = getClientProfileListItems();
   const { rows, summary } = reconcileHubSpotWithRegistry();
   const sacredSummary = getRegistrySummary();
   const hubspotDiscoveries = discoverHubSpotBenefactors().slice(0, 20);

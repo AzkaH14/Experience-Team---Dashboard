@@ -1,7 +1,10 @@
 import "server-only";
 import type { AnalyticsClient } from "../analytics-data";
 import { getAnalyticsData } from "../analytics-data";
-import type { MergedClientProfile } from "../types/client-registry";
+import type {
+  ClientProfileListItem,
+  MergedClientProfile,
+} from "../types/client-registry";
 import { getHubSpotBirthdayForClient, getHubSpotBirthdaysVersion } from "./hubspot-birthdays";
 import { getHubSpotNotesForClient, getHubSpotNotesVersion } from "./hubspot-notes";
 import { mergeEngagementNotes } from "../integrations/hubspot-notes-sync";
@@ -76,6 +79,7 @@ function buildHubspotTicketIndex(
 }
 
 let profilesCache: { version: string; profiles: MergedClientProfile[] } | null = null;
+let listCache: { version: string; rows: ClientProfileListItem[] } | null = null;
 
 function buildMergedClientProfiles(): MergedClientProfile[] {
   const registry = getSacredRegistry();
@@ -139,6 +143,37 @@ function buildMergedClientProfiles(): MergedClientProfile[] {
   return profiles.sort((a, b) => a.benefactor.localeCompare(b.benefactor));
 }
 
+function toProfileListItem(p: MergedClientProfile): ClientProfileListItem {
+  const notes = p.hubspotNotes?.notes ?? [];
+  return {
+    ...p,
+    hubspotNotes: p.hubspotNotes
+      ? {
+          beneficiaryNames: p.hubspotNotes.beneficiaryNames,
+          noteCount: notes.length,
+          meetingCount: notes.filter((n) => n.source === "meeting").length,
+        }
+      : null,
+    enrichmentNoteCount: p.enrichment?.engagementNotes.length ?? 0,
+    enrichment: p.enrichment
+      ? {
+          benefactorId: p.enrichment.benefactorId,
+          hobbies: p.enrichment.hobbies,
+          interests: p.enrichment.interests,
+          beneficiaryBirthday: p.enrichment.beneficiaryBirthday,
+          benefactorBirthday: p.enrichment.benefactorBirthday,
+          anniversary: p.enrichment.anniversary,
+          prefersLowTouch: p.enrichment.prefersLowTouch,
+          indoorOnly: p.enrichment.indoorOnly,
+          citySource: p.enrichment.citySource,
+          sourceDoc: p.enrichment.sourceDoc,
+          source: p.enrichment.source,
+        }
+      : null,
+    resolvedEngagementNotes: [],
+  };
+}
+
 export function getMergedClientProfiles(): MergedClientProfile[] {
   const version = `${getRegistryVersion()}:bd:${getHubSpotBirthdaysVersion()}:hn:${getHubSpotNotesVersion()}`;
   if (profilesCache?.version === version) {
@@ -146,11 +181,22 @@ export function getMergedClientProfiles(): MergedClientProfile[] {
   }
   const profiles = buildMergedClientProfiles();
   profilesCache = { version, profiles };
+  listCache = null;
   return profiles;
+}
+
+/** Profiles table payload — strips full HubSpot/doc note bodies */
+export function getClientProfileListItems(): ClientProfileListItem[] {
+  const version = `${getRegistryVersion()}:bd:${getHubSpotBirthdaysVersion()}:hn:${getHubSpotNotesVersion()}`;
+  if (listCache?.version === version) return listCache.rows;
+  const rows = getMergedClientProfiles().map(toProfileListItem);
+  listCache = { version, rows };
+  return rows;
 }
 
 export function invalidateMergedClientProfilesCache(): void {
   profilesCache = null;
+  listCache = null;
 }
 
 export function getMergedProfileById(id: string): MergedClientProfile | undefined {

@@ -1,7 +1,7 @@
 import { AppHeader } from "@/components/dashboard/app-header";
 import { ClientRegistryHub } from "@/components/dashboard/client-registry-hub";
 import { HubSpotSyncButton } from "@/components/dashboard/hubspot-sync-button";
-import { getMergedClientProfiles } from "@/lib/client-registry/merge";
+import { getClientProfileListItems } from "@/lib/client-registry/merge";
 import { kickOffHubSpotProfileRefreshIfStale } from "@/lib/client-registry/refresh-hubspot-profile-cache";
 import { reconcileHubSpotWithRegistry } from "@/lib/client-registry/reconcile";
 import { getRegistrySummary } from "@/lib/client-registry/store";
@@ -16,7 +16,7 @@ export default async function ClientProfilesPage() {
   const syncMeta = getDataSyncMeta();
 
   const initial = {
-    profiles: getMergedClientProfiles(),
+    profiles: getClientProfileListItems(),
     reconcile: reconcileHubSpotWithRegistry(),
     sacredSummary: getRegistrySummary(),
   };

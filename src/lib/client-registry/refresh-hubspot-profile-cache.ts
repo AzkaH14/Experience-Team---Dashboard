@@ -33,8 +33,12 @@ export function kickOffHubSpotProfileRefreshIfStale(): void {
   lastRefreshAttempt = Date.now();
   refreshPromise = (async () => {
     try {
-      if (needsBirthdays) await refreshHubSpotBirthdaysFromHubSpot();
-      if (needsNotes) await refreshHubSpotNotesFromHubSpot();
+      await Promise.all([
+        needsBirthdays
+          ? refreshHubSpotBirthdaysFromHubSpot()
+          : Promise.resolve(),
+        needsNotes ? refreshHubSpotNotesFromHubSpot() : Promise.resolve(),
+      ]);
     } catch (e) {
       console.warn("Background HubSpot profile refresh failed:", e);
     } finally {
@@ -48,11 +52,21 @@ export async function refreshHubSpotProfileDataNow(): Promise<{
   birthdays: Awaited<ReturnType<typeof refreshHubSpotBirthdaysFromHubSpot>>;
   notes: Awaited<ReturnType<typeof refreshHubSpotNotesFromHubSpot>>;
 }> {
-  const birthdays = isHubSpotBirthdaysConfigured()
-    ? await refreshHubSpotBirthdaysFromHubSpot()
-    : { ok: false as const, error: "HubSpot not configured", meta: getHubSpotBirthdaysMeta() };
-  const notes = isHubSpotNotesConfigured()
-    ? await refreshHubSpotNotesFromHubSpot()
-    : { ok: false as const, error: "HubSpot not configured", meta: getHubSpotNotesMeta() };
+  const [birthdays, notes] = await Promise.all([
+    isHubSpotBirthdaysConfigured()
+      ? refreshHubSpotBirthdaysFromHubSpot()
+      : Promise.resolve({
+          ok: false as const,
+          error: "HubSpot not configured",
+          meta: getHubSpotBirthdaysMeta(),
+        }),
+    isHubSpotNotesConfigured()
+      ? refreshHubSpotNotesFromHubSpot()
+      : Promise.resolve({
+          ok: false as const,
+          error: "HubSpot not configured",
+          meta: getHubSpotNotesMeta(),
+        }),
+  ]);
   return { birthdays, notes };
 }

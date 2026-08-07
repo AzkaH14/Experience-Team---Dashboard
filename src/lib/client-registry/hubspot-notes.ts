@@ -14,6 +14,8 @@ interface HubSpotNotesFile {
 
 let runtimeMap: Map<string, HubSpotNotesRecord> | null = null;
 let runtimeSyncedAt: string | null = null;
+let fileMeta: { syncedAt: string | null; summary: Record<string, number> } | null =
+  null;
 
 function readNotesFile(): HubSpotNotesFile {
   try {
@@ -23,19 +25,29 @@ function readNotesFile(): HubSpotNotesFile {
   }
 }
 
-function loadFromDisk(): Map<string, HubSpotNotesRecord> {
+function ensureLoadedFromDisk(): Map<string, HubSpotNotesRecord> {
+  if (runtimeMap) return runtimeMap;
   const file = readNotesFile();
-  return new Map(file.clients.map((c) => [c.id, c]));
+  fileMeta = {
+    syncedAt: file.syncedAt ?? null,
+    summary: file.summary ?? {},
+  };
+  runtimeSyncedAt = file.syncedAt ?? null;
+  runtimeMap = new Map(file.clients.map((c) => [c.id, c]));
+  return runtimeMap;
 }
 
 export function setHubSpotNotesCache(records: HubSpotNotesRecord[]): void {
   runtimeMap = new Map(records.map((c) => [c.id, c]));
   runtimeSyncedAt = new Date().toISOString();
+  fileMeta = {
+    syncedAt: runtimeSyncedAt,
+    summary: fileMeta?.summary ?? {},
+  };
 }
 
 export function getHubSpotNotesMap(): Map<string, HubSpotNotesRecord> {
-  if (runtimeMap) return runtimeMap;
-  return loadFromDisk();
+  return ensureLoadedFromDisk();
 }
 
 export function getHubSpotNotesForClient(id: string): HubSpotNotesRecord | undefined {
@@ -48,13 +60,25 @@ export function getHubSpotNotesForClient(id: string): HubSpotNotesRecord | undef
 }
 
 export function getHubSpotNotesMeta() {
+  if (runtimeSyncedAt != null || fileMeta) {
+    return {
+      syncedAt: runtimeSyncedAt ?? fileMeta?.syncedAt ?? null,
+      summary: fileMeta?.summary ?? {},
+    };
+  }
   const file = readNotesFile();
+  fileMeta = {
+    syncedAt: file.syncedAt ?? null,
+    summary: file.summary ?? {},
+  };
   return {
-    syncedAt: runtimeSyncedAt ?? file.syncedAt ?? null,
+    syncedAt: file.syncedAt ?? null,
     summary: file.summary ?? {},
   };
 }
 
 export function getHubSpotNotesVersion(): string {
+  if (runtimeSyncedAt) return runtimeSyncedAt;
+  if (fileMeta?.syncedAt) return fileMeta.syncedAt;
   return getHubSpotNotesMeta().syncedAt ?? "0";
 }

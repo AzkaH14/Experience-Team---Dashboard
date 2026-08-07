@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { getMergedProfileById } from "@/lib/client-registry/merge";
 import { saveOverride } from "@/lib/client-registry/store";
 import type { ClientProfileOverrides } from "@/lib/types/client-registry";
+import { ensureSession } from "@/lib/ensure-session";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +10,18 @@ interface RouteParams {
   params: Promise<{ id: string }>;
 }
 
+export async function GET(_request: NextRequest, { params }: RouteParams) {
+  await ensureSession();
+  const { id } = await params;
+  const profile = getMergedProfileById(id);
+  if (!profile) {
+    return NextResponse.json({ error: "Client not found" }, { status: 404 });
+  }
+  return NextResponse.json({ profile });
+}
+
 export async function PATCH(request: NextRequest, { params }: RouteParams) {
+  await ensureSession();
   const { id } = await params;
   const body = (await request.json()) as ClientProfileOverrides & {
     updatedBy?: string;

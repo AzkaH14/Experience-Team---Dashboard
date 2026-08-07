@@ -196,7 +196,7 @@ export async function addEvent(
     const hs = await createHubSpotTicketFromEngagementEvent(event, record);
     if (hs) {
       event = { ...event, hubspotTicketId: hs.id };
-      if (hs.contactWarning) hubspotWarning = hs.contactWarning;
+      // Soft contact-link issues are logged server-side only — ticket create succeeded
     } else if (isHubSpotTicketCreateEnabled()) {
       hubspotWarning =
         "HubSpot ticket was not created (check event type or existing link).";

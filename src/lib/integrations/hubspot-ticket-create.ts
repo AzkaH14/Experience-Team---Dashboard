@@ -173,19 +173,25 @@ export async function findHubSpotBenefactorContact(
     }
   }
 
-  // 2) Search contacts by benefactor_name / email
+  // 2) Search contacts by email / benefactor_name
+  // HubSpot allows at most 5 filterGroups per search request.
   const nameKeys = benefactorNameCandidates(record);
   const emails = benefactorEmailCandidates(record);
+  const MAX_FILTER_GROUPS = 5;
 
   const filterGroups: Array<{ filters: Array<Record<string, string>> }> = [];
-  for (const key of nameKeys.slice(0, 8)) {
-    filterGroups.push({
-      filters: [{ propertyName: "benefactor_name", operator: "EQ", value: key }],
-    });
-  }
-  for (const email of emails.slice(0, 4)) {
+  for (const email of emails) {
+    if (filterGroups.length >= MAX_FILTER_GROUPS) break;
     filterGroups.push({
       filters: [{ propertyName: "email", operator: "EQ", value: email }],
+    });
+  }
+  for (const key of nameKeys) {
+    if (filterGroups.length >= MAX_FILTER_GROUPS) break;
+    filterGroups.push({
+      filters: [
+        { propertyName: "benefactor_name", operator: "EQ", value: key },
+      ],
     });
   }
   if (filterGroups.length === 0) return null;

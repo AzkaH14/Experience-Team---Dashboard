@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type {
+  ClientProfileListItem,
   ClientReconcileRow,
   ClientRegistrySummary,
   MergedClientProfile,
@@ -21,7 +22,7 @@ import {
 const EDITORS = ["Laiba", "Labeba", "Seemab"];
 
 interface RegistryResponse {
-  profiles: MergedClientProfile[];
+  profiles: ClientProfileListItem[];
   reconcile: { rows: ClientReconcileRow[]; summary: ClientRegistrySummary };
   sacredSummary: Record<string, unknown>;
 }
@@ -30,6 +31,7 @@ export function ClientRegistryHub({ initial }: { initial: RegistryResponse }) {
   const [data, setData] = useState(initial);
   const [filter, setFilter] = useState<"all" | "incomplete" | "hubspot_new" | "paused" | "suspect">("all");
   const [editing, setEditing] = useState<MergedClientProfile | null>(null);
+  const [loadingEdit, setLoadingEdit] = useState(false);
   const [editor, setEditor] = useState(EDITORS[0]);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
@@ -53,14 +55,33 @@ export function ClientRegistryHub({ initial }: { initial: RegistryResponse }) {
     });
   }, [data, filter]);
 
-  const openEdit = (p: MergedClientProfile) => {
-    setEditing(p);
-    setForm({
-      beneficiaryBirthday: p.resolvedBeneficiaryBirthday ?? "",
-      interests: (p.overrides.interests ?? p.enrichment?.interests ?? []).join(", "),
-      engagementNotes: p.overrides.engagementNotes ?? "",
-      beneficiaryName: p.beneficiary === "—" ? "" : p.beneficiary,
-    });
+  const openEdit = async (p: ClientProfileListItem) => {
+    setLoadingEdit(true);
+    try {
+      const res = await fetch(`/api/client-registry/${p.id}`);
+      if (!res.ok) throw new Error("Failed to load profile");
+      const body = (await res.json()) as { profile: MergedClientProfile };
+      const full = body.profile;
+      setEditing(full);
+      setForm({
+        beneficiaryBirthday: full.resolvedBeneficiaryBirthday ?? "",
+        interests: (full.overrides.interests ?? full.enrichment?.interests ?? []).join(", "),
+        engagementNotes: full.overrides.engagementNotes ?? "",
+        beneficiaryName: full.beneficiary === "—" ? "" : full.beneficiary,
+      });
+    } catch (e) {
+      console.error(e);
+      // Fallback: open with list row fields so edit still works without notes
+      setEditing(p as unknown as MergedClientProfile);
+      setForm({
+        beneficiaryBirthday: p.resolvedBeneficiaryBirthday ?? "",
+        interests: (p.overrides.interests ?? p.enrichment?.interests ?? []).join(", "),
+        engagementNotes: p.overrides.engagementNotes ?? "",
+        beneficiaryName: p.beneficiary === "—" ? "" : p.beneficiary,
+      });
+    } finally {
+      setLoadingEdit(false);
+    }
   };
 
   const save = useCallback(async () => {
@@ -261,15 +282,15 @@ export function ClientRegistryHub({ initial }: { initial: RegistryResponse }) {
                 </Badge>
               </TableCell>
               <TableCell className="max-w-[120px] truncate text-xs text-muted-foreground">
-                {p.hubspotNotes?.notes.length ? (
+                {p.hubspotNotes?.noteCount ? (
                   <span>
-                    {p.hubspotNotes.notes.length} HubSpot
-                    {p.hubspotNotes.notes.some((n) => n.source === "meeting")
-                      ? ` · ${p.hubspotNotes.notes.filter((n) => n.source === "meeting").length} mtg`
+                    {p.hubspotNotes.noteCount} HubSpot
+                    {p.hubspotNotes.meetingCount
+                      ? ` · ${p.hubspotNotes.meetingCount} mtg`
                       : ""}
                   </span>
-                ) : p.enrichment?.engagementNotes.length ? (
-                  <span>{p.enrichment.engagementNotes.length} doc</span>
+                ) : p.enrichmentNoteCount ? (
+                  <span>{p.enrichmentNoteCount} doc</span>
                 ) : (
                   "—"
                 )}
@@ -278,7 +299,12 @@ export function ClientRegistryHub({ initial }: { initial: RegistryResponse }) {
                 {p.missingFields.join(", ") || "—"}
               </TableCell>
               <TableCell>
-                <Button size="sm" variant="ghost" onClick={() => openEdit(p)}>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  disabled={loadingEdit}
+                  onClick={() => void openEdit(p)}
+                >
                   Edit
                 </Button>
               </TableCell>
