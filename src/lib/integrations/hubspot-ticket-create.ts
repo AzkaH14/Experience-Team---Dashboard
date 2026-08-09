@@ -569,6 +569,103 @@ export interface HubSpotTicketCreateResult {
   contactWarning?: string;
 }
 
+export interface HubSpotClientTicketCommand {
+  subject: string;
+  content: string;
+  category: string;
+  subCategory: string;
+  city?: string | null;
+  priority?: "LOW" | "MEDIUM" | "HIGH";
+  ownerId?: string;
+}
+
+/** Generic client-linked ticket creation used by non-engagement-calendar features. */
+export async function createHubSpotClientTicket(
+  command: HubSpotClientTicketCommand,
+  record: ClientRegistryRecord
+): Promise<HubSpotTicketCreateResult | null> {
+  if (!getToken()) return null;
+
+  const { pipelineId, openStageId } = await resolvePipelineStages();
+  let contact: BenefactorContactMatch | null = null;
+  let contactWarning: string | undefined;
+  try {
+    contact = await findHubSpotBenefactorContact(record);
+  } catch (error) {
+    contactWarning =
+      error instanceof Error ? `Could not look up HubSpot contact: ${error.message}` : "Contact lookup failed";
+  }
+  if (!contact && !contactWarning) {
+    contactWarning = `No HubSpot benefactor contact found for ${record.benefactor}`;
+  }
+
+  const properties: Record<string, string> = {
+    subject: command.subject.trim(),
+    content: command.content.trim(),
+    hs_pipeline: pipelineId,
+    hs_pipeline_stage: openStageId,
+    ticket_category: command.category,
+    ticket_sub_category: command.subCategory,
+    benefactor_name: contact?.benefactorName || resolveHubSpotBenefactorName(record),
+    serving_city: resolveHubSpotServingCity(record, command.city),
+    hs_ticket_priority: command.priority ?? "MEDIUM",
+  };
+  if (contact?.email) properties.benefactor_email = contact.email;
+  if (command.ownerId) properties.hubspot_owner_id = command.ownerId;
+
+  const created = await hubspotFetch<{ id: string }>("/crm/v3/objects/tickets", {
+    method: "POST",
+    body: JSON.stringify({ properties }),
+  });
+
+  if (contact) {
+    try {
+      await hubspotFetch("/crm/v4/associations/tickets/contacts/batch/create", {
+        method: "POST",
+        body: JSON.stringify({
+          inputs: [{
+            from: { id: created.id },
+            to: { id: contact.id },
+            types: [{
+              associationCategory: "HUBSPOT_DEFINED",
+              associationTypeId: TICKET_TO_CONTACT_ASSOCIATION_TYPE_ID,
+            }],
+          }],
+        }),
+      });
+    } catch (error) {
+      console.warn("HubSpot generic ticket contact association failed:", error);
+      contactWarning ??= `Ticket created but contact link failed for ${record.benefactor}`;
+    }
+    try {
+      await hubspotFetch("/crm/v4/associations/tickets/contacts/batch/create", {
+        method: "POST",
+        body: JSON.stringify({
+          inputs: [{
+            from: { id: created.id },
+            to: { id: contact.id },
+            types: [{
+              associationCategory: "USER_DEFINED",
+              associationTypeId: TICKET_TO_BENEFACTOR_ASSOCIATION_TYPE_ID,
+            }],
+          }],
+        }),
+      });
+    } catch (error) {
+      // The portal-specific Benefactor label is best-effort; the normal contact
+      // association above is sufficient to keep the ticket linked to the profile.
+      console.warn("HubSpot generic Benefactor association failed:", error);
+    }
+  }
+
+  return {
+    id: created.id,
+    ticketNumber: `MOH-${created.id.slice(-5)}`,
+    contactLinked: Boolean(contact),
+    contactWarning,
+  };
+}
+
 export async function createHubSpotTicketFromEngagementEvent(
   event: EngagementEvent,
   record: ClientRegistryRecord
