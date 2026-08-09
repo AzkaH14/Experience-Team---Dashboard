@@ -49,6 +49,7 @@ const CITY_SET = new Set<CelebrationCity>(["Islamabad", "Karachi", "Lahore"]);
 
 const globalStore = globalThis as unknown as {
   __mohsynCelebrationsLocalEvents?: CelebrationEvent[];
+  __mohsynCelebrationsUseLocalFallback?: boolean;
   __mohsynCelebrationsMonthCache?: Map<
     string,
     { payload: CelebrationsMonthPayload; loadedAt: number }
@@ -83,10 +84,30 @@ function persistLocal(events: CelebrationEvent[]): void {
   }
 }
 
+function sheetStorageEnabled(): boolean {
+  return (
+    isCelebrationsSheetConfigured() &&
+    !globalStore.__mohsynCelebrationsUseLocalFallback
+  );
+}
+
+function enableLocalFallback(error: unknown): void {
+  globalStore.__mohsynCelebrationsUseLocalFallback = true;
+  console.error(
+    "Celebrations Sheet unavailable; using local fallback:",
+    error instanceof Error ? error.message : error
+  );
+}
+
 async function storedEvents(): Promise<CelebrationEvent[]> {
-  return isCelebrationsSheetConfigured()
-    ? listCelebrationSheetEvents()
-    : [...localEvents()];
+  if (sheetStorageEnabled()) {
+    try {
+      return await listCelebrationSheetEvents();
+    } catch (error) {
+      enableLocalFallback(error);
+    }
+  }
+  return [...localEvents()];
 }
 
 function invalidateMonthCache(): void {
@@ -94,21 +115,30 @@ function invalidateMonthCache(): void {
 }
 
 async function appendStored(event: CelebrationEvent): Promise<void> {
-  if (isCelebrationsSheetConfigured()) {
-    await appendCelebrationSheetEvent(event);
-  } else {
-    const events = localEvents();
-    events.push(event);
-    persistLocal(events);
+  if (sheetStorageEnabled()) {
+    try {
+      await appendCelebrationSheetEvent(event);
+      invalidateMonthCache();
+      return;
+    } catch (error) {
+      enableLocalFallback(error);
+    }
   }
+  const events = localEvents();
+  events.push(event);
+  persistLocal(events);
   invalidateMonthCache();
 }
 
 async function replaceStored(event: CelebrationEvent): Promise<boolean> {
-  if (isCelebrationsSheetConfigured()) {
-    const updated = await updateCelebrationSheetEvent(event);
-    if (updated) invalidateMonthCache();
-    return updated;
+  if (sheetStorageEnabled()) {
+    try {
+      const updated = await updateCelebrationSheetEvent(event);
+      if (updated) invalidateMonthCache();
+      return updated;
+    } catch (error) {
+      enableLocalFallback(error);
+    }
   }
   const events = localEvents();
   const index = events.findIndex((item) => item.id === event.id);
@@ -407,7 +437,7 @@ export async function getCelebrationsMonth(
     events,
     clients,
     categories: categoryList(stored),
-    storageMode: isCelebrationsSheetConfigured() ? "sheet" : "local",
+    storageMode: sheetStorageEnabled() ? "sheet" : "local",
     hubspotEnabled: Boolean(process.env.HUBSPOT_ACCESS_TOKEN?.trim()),
     generatedAt: new Date().toISOString(),
   };
@@ -672,10 +702,14 @@ export async function updateCelebrationEvent(
 
 export async function deleteCelebrationEvent(id: string): Promise<boolean> {
   if (!id.startsWith("celebration_")) return false;
-  if (isCelebrationsSheetConfigured()) {
-    const deleted = await deleteCelebrationSheetEvent(id);
-    if (deleted) invalidateMonthCache();
-    return deleted;
+  if (sheetStorageEnabled()) {
+    try {
+      const deleted = await deleteCelebrationSheetEvent(id);
+      if (deleted) invalidateMonthCache();
+      return deleted;
+    } catch (error) {
+      enableLocalFallback(error);
+    }
   }
   const events = localEvents();
   const index = events.findIndex((event) => event.id === id && !event.linkedGeneratedId);

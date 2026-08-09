@@ -96,7 +96,33 @@ function invalidate(): void {
   globalCache.__mohsynCelebrationsSheetRows = undefined;
 }
 
-async function fetchRows(force = false): Promise<string[][]> {
+async function createMissingTab(): Promise<void> {
+  const response = await fetch(`${SHEETS_API}/${sheetId()}:batchUpdate`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${await token()}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      requests: [{ addSheet: { properties: { title: tabTitle() } } }],
+    }),
+  });
+  if (!response.ok) {
+    const detail = await response.text();
+    if (!/already exists/i.test(detail)) {
+      throw new Error(
+        `Celebrations tab creation failed: ${response.status} ${detail}`
+      );
+    }
+  }
+  globalCache.__mohsynCelebrationsSheetGid = undefined;
+  invalidate();
+}
+
+async function fetchRows(
+  force = false,
+  createTabIfMissing = true
+): Promise<string[][]> {
   const cached = globalCache.__mohsynCelebrationsSheetRows;
   if (!force && cached && Date.now() - cached.fetchedAt < READ_CACHE_TTL_MS) {
     return cached.rows;
@@ -107,7 +133,18 @@ async function fetchRows(force = false): Promise<string[][]> {
     cache: "no-store",
   });
   if (!response.ok) {
-    throw new Error(`Celebrations sheet read failed: ${response.status} ${await response.text()}`);
+    const detail = await response.text();
+    if (
+      createTabIfMissing &&
+      response.status === 400 &&
+      /unable to parse range|not found/i.test(detail)
+    ) {
+      await createMissingTab();
+      return fetchRows(true, false);
+    }
+    throw new Error(
+      `Celebrations sheet read failed: ${response.status} ${detail}`
+    );
   }
   const rows = ((await response.json()) as { values?: string[][] }).values ?? [];
   globalCache.__mohsynCelebrationsSheetRows = { rows, fetchedAt: Date.now() };
