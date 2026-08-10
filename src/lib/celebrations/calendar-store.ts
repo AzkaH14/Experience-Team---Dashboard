@@ -425,6 +425,7 @@ export async function getCelebrationsMonth(
         a.title.localeCompare(b.title)
     );
   const clients = getSacredRegistry()
+    .filter((record) => record.status !== "cancelled")
     .map((record) => ({
       id: record.id,
       label: record.benefactor,

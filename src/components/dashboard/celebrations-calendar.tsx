@@ -403,6 +403,7 @@ export function CelebrationsCalendar({
           form={form}
           setForm={setForm}
           data={data}
+          cityFilter={city}
           saving={saving}
           message={message}
           onSave={save}
@@ -449,6 +450,7 @@ function EventDialog({
   form,
   setForm,
   data,
+  cityFilter,
   saving,
   message,
   onSave,
@@ -458,6 +460,7 @@ function EventDialog({
   form: FormState;
   setForm: (form: FormState) => void;
   data: CelebrationsMonthPayload;
+  cityFilter: CityFilter;
   saving: boolean;
   message: string | null;
   onSave: () => void;
@@ -466,6 +469,37 @@ function EventDialog({
 }) {
   const generated = Boolean(form.event && form.event.source !== "manual");
   const holiday = form.event?.source === "holiday";
+  const [clientCity, setClientCity] = useState<CelebrationCity | "all">(
+    cityFilter === "all" ? "all" : cityFilter
+  );
+  const cityClients = useMemo(() => {
+    const clients =
+      clientCity === "all"
+        ? data.clients
+        : data.clients.filter((client) =>
+            client.cities.includes(clientCity as CelebrationCity)
+          );
+    return [...clients].sort((a, b) => a.label.localeCompare(b.label));
+  }, [clientCity, data.clients]);
+
+  useEffect(() => {
+    setClientCity(cityFilter === "all" ? "all" : cityFilter);
+  }, [cityFilter]);
+
+  function chooseClientCity(next: CelebrationCity | "all") {
+    setClientCity(next);
+    if (next === "all") return;
+    const allowed = new Set(
+      data.clients
+        .filter((client) => client.cities.includes(next))
+        .map((client) => client.id)
+    );
+    setForm({
+      ...form,
+      registryIds: form.registryIds.filter((id) => allowed.has(id)),
+    });
+  }
+
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={onClose}>
       <Card className="max-h-[92vh] w-full max-w-lg overflow-y-auto" onClick={(event) => event.stopPropagation()}>
@@ -544,8 +578,30 @@ function EventDialog({
                     <option value="annual">Annual</option>
                   </select>
                 </Field>
+                <Field label="Client city">
+                  <select
+                    value={clientCity}
+                    onChange={(event) =>
+                      chooseClientCity(event.target.value as CelebrationCity | "all")
+                    }
+                    className="input"
+                  >
+                    <option value="all">All cities</option>
+                    <option value="Islamabad">Islamabad</option>
+                    <option value="Karachi">Karachi</option>
+                    <option value="Lahore">Lahore</option>
+                  </select>
+                </Field>
                 <label className="col-span-2 text-xs font-medium">
-                  Clients (optional; Cmd/Ctrl-click for multiple)
+                  Clients
+                  <span className="mt-0.5 block font-normal text-muted-foreground">
+                    Showing {cityClients.length}{" "}
+                    {clientCity === "all" ? "clients" : `${clientCity} clients`}
+                    {form.registryIds.length
+                      ? ` · ${form.registryIds.length} selected`
+                      : ""}
+                    . Cmd/Ctrl-click for multiple.
+                  </span>
                   <select
                     multiple
                     value={form.registryIds}
@@ -558,18 +614,20 @@ function EventDialog({
                         ),
                       })
                     }
-                    className="mt-1 h-28 w-full rounded-md border bg-background px-2 py-1.5 text-sm"
+                    className="mt-1 h-44 w-full rounded-md border bg-background px-2 py-1.5 text-sm"
                   >
-                    {data.clients.map((client) => (
+                    {cityClients.map((client) => (
                       <option key={client.id} value={client.id}>
-                        {client.label} - {client.beneficiary}
+                        {client.label} — {client.beneficiary}
+                        {clientCity === "all"
+                          ? ` (${client.cities.join(", ")})`
+                          : ""}
                       </option>
                     ))}
                   </select>
-                  {form.registryIds.length > 0 && (
+                  {!cityClients.length && (
                     <span className="mt-1 block text-muted-foreground">
-                      {form.registryIds.length} client
-                      {form.registryIds.length === 1 ? "" : "s"} selected
+                      No clients found for this city.
                     </span>
                   )}
                 </label>
