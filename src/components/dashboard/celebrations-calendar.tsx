@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { CalendarPlus, ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
+import { CalendarPlus, ChevronLeft, ChevronRight, ExternalLink, Plus, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -469,35 +469,59 @@ function EventDialog({
 }) {
   const generated = Boolean(form.event && form.event.source !== "manual");
   const holiday = form.event?.source === "holiday";
-  const [clientCity, setClientCity] = useState<CelebrationCity | "all">(
-    cityFilter === "all" ? "all" : cityFilter
+  const [clientCity, setClientCity] = useState<CelebrationCity>(
+    cityFilter === "all" ? "Islamabad" : cityFilter
   );
-  const cityClients = useMemo(() => {
-    const clients =
-      clientCity === "all"
-        ? data.clients
-        : data.clients.filter((client) =>
-            client.cities.includes(clientCity as CelebrationCity)
-          );
-    return [...clients].sort((a, b) => a.label.localeCompare(b.label));
-  }, [clientCity, data.clients]);
+  const [clientSlots, setClientSlots] = useState<string[]>(
+    form.registryIds.length ? form.registryIds : [""]
+  );
+  const cityClients = useMemo(
+    () =>
+      data.clients
+        .filter((client) => client.cities.includes(clientCity))
+        .sort((a, b) => a.label.localeCompare(b.label)),
+    [clientCity, data.clients]
+  );
 
   useEffect(() => {
-    setClientCity(cityFilter === "all" ? "all" : cityFilter);
+    if (cityFilter === "all") return;
+    setClientCity(cityFilter);
   }, [cityFilter]);
 
-  function chooseClientCity(next: CelebrationCity | "all") {
+  function syncRegistryIds(slots: string[]) {
+    setClientSlots(slots);
+    setForm({
+      ...form,
+      registryIds: [...new Set(slots.filter(Boolean))],
+    });
+  }
+
+  function chooseClientCity(next: CelebrationCity) {
     setClientCity(next);
-    if (next === "all") return;
     const allowed = new Set(
       data.clients
         .filter((client) => client.cities.includes(next))
         .map((client) => client.id)
     );
-    setForm({
-      ...form,
-      registryIds: form.registryIds.filter((id) => allowed.has(id)),
-    });
+    const nextSlots = clientSlots.map((id) =>
+      id && allowed.has(id) ? id : ""
+    );
+    syncRegistryIds(nextSlots.length ? nextSlots : [""]);
+  }
+
+  function setSlot(index: number, value: string) {
+    const next = [...clientSlots];
+    next[index] = value;
+    syncRegistryIds(next);
+  }
+
+  function addSlot() {
+    syncRegistryIds([...clientSlots, ""]);
+  }
+
+  function removeSlot(index: number) {
+    const next = clientSlots.filter((_, i) => i !== index);
+    syncRegistryIds(next.length ? next : [""]);
   }
 
   return (
@@ -578,59 +602,84 @@ function EventDialog({
                     <option value="annual">Annual</option>
                   </select>
                 </Field>
-                <Field label="Client city">
-                  <select
-                    value={clientCity}
-                    onChange={(event) =>
-                      chooseClientCity(event.target.value as CelebrationCity | "all")
-                    }
-                    className="input"
-                  >
-                    <option value="all">All cities</option>
-                    <option value="Islamabad">Islamabad</option>
-                    <option value="Karachi">Karachi</option>
-                    <option value="Lahore">Lahore</option>
-                  </select>
-                </Field>
-                <label className="col-span-2 text-xs font-medium">
-                  Clients
-                  <span className="mt-0.5 block font-normal text-muted-foreground">
-                    Showing {cityClients.length}{" "}
-                    {clientCity === "all" ? "clients" : `${clientCity} clients`}
-                    {form.registryIds.length
-                      ? ` · ${form.registryIds.length} selected`
-                      : ""}
-                    . Cmd/Ctrl-click for multiple.
-                  </span>
-                  <select
-                    multiple
-                    value={form.registryIds}
-                    onChange={(event) =>
-                      setForm({
-                        ...form,
-                        registryIds: Array.from(
-                          event.target.selectedOptions,
-                          (option) => option.value
-                        ),
-                      })
-                    }
-                    className="mt-1 h-44 w-full rounded-md border bg-background px-2 py-1.5 text-sm"
-                  >
-                    {cityClients.map((client) => (
-                      <option key={client.id} value={client.id}>
-                        {client.label} — {client.beneficiary}
-                        {clientCity === "all"
-                          ? ` (${client.cities.join(", ")})`
-                          : ""}
-                      </option>
-                    ))}
-                  </select>
-                  {!cityClients.length && (
-                    <span className="mt-1 block text-muted-foreground">
-                      No clients found for this city.
-                    </span>
-                  )}
-                </label>
+                <div className="col-span-2 space-y-3">
+                  <Field label="Client city">
+                    <select
+                      value={clientCity}
+                      onChange={(event) =>
+                        chooseClientCity(event.target.value as CelebrationCity)
+                      }
+                      className="input"
+                    >
+                      <option value="Islamabad">Islamabad</option>
+                      <option value="Karachi">Karachi</option>
+                      <option value="Lahore">Lahore</option>
+                    </select>
+                  </Field>
+
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs font-medium">Client name</p>
+                      <p className="text-xs text-muted-foreground">
+                        {cityClients.length} {clientCity} clients
+                      </p>
+                    </div>
+                    {clientSlots.map((selectedId, index) => {
+                      const selectedElsewhere = new Set(
+                        clientSlots.filter((id, i) => id && i !== index)
+                      );
+                      return (
+                        <div key={`slot-${index}`} className="flex items-center gap-2">
+                          <select
+                            value={selectedId}
+                            onChange={(event) => setSlot(index, event.target.value)}
+                            className="input mt-0"
+                          >
+                            <option value="">choose...</option>
+                            {cityClients.map((client) => (
+                              <option
+                                key={client.id}
+                                value={client.id}
+                                disabled={selectedElsewhere.has(client.id)}
+                              >
+                                {client.label} — {client.beneficiary}
+                              </option>
+                            ))}
+                          </select>
+                          {clientSlots.length > 1 && (
+                            <Button
+                              type="button"
+                              size="icon"
+                              variant="ghost"
+                              onClick={() => removeSlot(index)}
+                              title="Remove client"
+                            >
+                              <X className="h-4 w-4" />
+                            </Button>
+                          )}
+                        </div>
+                      );
+                    })}
+                    <Button
+                      type="button"
+                      size="sm"
+                      variant="outline"
+                      onClick={addSlot}
+                      disabled={
+                        !cityClients.length ||
+                        !clientSlots[clientSlots.length - 1] ||
+                        clientSlots.filter(Boolean).length >= cityClients.length
+                      }
+                    >
+                      <Plus className="h-4 w-4" /> Add client
+                    </Button>
+                    {!cityClients.length && (
+                      <p className="text-xs text-muted-foreground">
+                        No clients found for {clientCity}.
+                      </p>
+                    )}
+                  </div>
+                </div>
               </>
             )}
 
