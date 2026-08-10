@@ -10,12 +10,10 @@ import type {
   CelebrationKind,
   CelebrationRecurrence,
   CelebrationStatus,
-  CelebrationUser,
 } from "@/lib/types/celebrations-calendar";
 
 export const dynamic = "force-dynamic";
 
-const USERS: CelebrationUser[] = ["Laiba", "Seemab", "Labeba"];
 const KINDS: CelebrationKind[] = [
   "birthday",
   "anniversary",
@@ -33,10 +31,6 @@ function validDate(value: string): boolean {
   if (!DATE_RE.test(value)) return false;
   const parsed = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
-}
-
-function validUser(value: unknown): value is CelebrationUser {
-  return USERS.includes(value as CelebrationUser);
 }
 
 export async function GET(request: NextRequest) {
@@ -68,9 +62,6 @@ export async function POST(request: NextRequest) {
 
   const date = String(body.date ?? "").trim();
   const time = body.time == null ? null : String(body.time).trim();
-  if (!validUser(body.createdBy)) {
-    return NextResponse.json({ error: "createdBy must be Laiba, Seemab, or Labeba" }, { status: 400 });
-  }
   if (!KINDS.includes(body.kind as CelebrationKind)) {
     return NextResponse.json({ error: "Invalid celebration kind" }, { status: 400 });
   }
@@ -105,7 +96,7 @@ export async function POST(request: NextRequest) {
       status: STATUSES.includes(body.status as CelebrationStatus)
         ? (body.status as CelebrationStatus)
         : "planned",
-      createdBy: body.createdBy,
+      createdBy: "Team",
     });
     return NextResponse.json({ ok: true, ...result }, { status: 201 });
   } catch (error) {
@@ -125,9 +116,6 @@ export async function PATCH(request: NextRequest) {
   }
   const id = String(body.id ?? "").trim();
   if (!id) return NextResponse.json({ error: "id is required" }, { status: 400 });
-  if (!validUser(body.updatedBy)) {
-    return NextResponse.json({ error: "updatedBy must be Laiba, Seemab, or Labeba" }, { status: 400 });
-  }
   if (body.date !== undefined && !validDate(String(body.date))) {
     return NextResponse.json({ error: "Invalid date" }, { status: 400 });
   }
@@ -156,7 +144,7 @@ export async function PATCH(request: NextRequest) {
       categoryId: typeof body.categoryId === "string" ? body.categoryId : undefined,
       categoryLabel: typeof body.categoryLabel === "string" ? body.categoryLabel : undefined,
       registryIds,
-      updatedBy: body.updatedBy,
+      updatedBy: "Team",
     });
     if (!result) return NextResponse.json({ error: "Event not found" }, { status: 404 });
     return NextResponse.json({ ok: true, ...result });
@@ -170,10 +158,6 @@ export async function PATCH(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   const id = request.nextUrl.searchParams.get("id")?.trim() ?? "";
-  const user = request.nextUrl.searchParams.get("user");
-  if (!validUser(user)) {
-    return NextResponse.json({ error: "user must be Laiba, Seemab, or Labeba" }, { status: 400 });
-  }
   if (!id.startsWith("celebration_")) {
     return NextResponse.json(
       { error: "Generated celebrations cannot be deleted" },

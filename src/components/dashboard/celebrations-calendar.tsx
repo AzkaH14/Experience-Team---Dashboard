@@ -11,12 +11,10 @@ import type {
   CelebrationKind,
   CelebrationRecurrence,
   CelebrationStatus,
-  CelebrationUser,
   CelebrationsMonthPayload,
 } from "@/lib/types/celebrations-calendar";
 
 const CITIES = ["all", "Islamabad", "Karachi", "Lahore"] as const;
-const USERS: CelebrationUser[] = ["Laiba", "Seemab", "Labeba"];
 const KINDS: Array<{ id: CelebrationKind; label: string }> = [
   { id: "birthday", label: "Birthday" },
   { id: "anniversary", label: "Anniversary" },
@@ -113,7 +111,6 @@ export function CelebrationsCalendar({
   const [data, setData] = useState(initial);
   const [month, setMonth] = useState(initial.month);
   const [city, setCity] = useState<CityFilter>("all");
-  const [actingAs, setActingAs] = useState<CelebrationUser | "">("");
   const [form, setForm] = useState<FormState | null>(null);
   const [loading, setLoading] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -146,11 +143,6 @@ export function CelebrationsCalendar({
   }, []);
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("mohsyn.celebrations.actingAs");
-    if (USERS.includes(saved as CelebrationUser)) setActingAs(saved as CelebrationUser);
-  }, []);
-
-  useEffect(() => {
     activeMonth.current = month;
     const hit = cache.current.get(month);
     if (hit) setData(hit);
@@ -158,12 +150,6 @@ export function CelebrationsCalendar({
     void fetchMonth(monthShift(month, -1));
     void fetchMonth(monthShift(month, 1));
   }, [fetchMonth, month]);
-
-  function chooseUser(user: CelebrationUser | "") {
-    setActingAs(user);
-    if (user) window.localStorage.setItem("mohsyn.celebrations.actingAs", user);
-    else window.localStorage.removeItem("mohsyn.celebrations.actingAs");
-  }
 
   const visibleEvents = useMemo(
     () =>
@@ -212,10 +198,7 @@ export function CelebrationsCalendar({
   }
 
   async function save() {
-    if (!form || !actingAs) {
-      setMessage("Select who you are before saving.");
-      return;
-    }
+    if (!form) return;
     if (form.categoryId === "__new" && !form.customCategoryLabel.trim()) {
       setMessage("Enter a custom category label.");
       return;
@@ -232,7 +215,6 @@ export function CelebrationsCalendar({
           isEdit
             ? {
                 id: form.event!.id,
-                updatedBy: actingAs,
                 date: form.date,
                 notes: form.notes,
                 ...(generated
@@ -269,7 +251,6 @@ export function CelebrationsCalendar({
                 recurrence: form.recurrence,
                 registryIds: form.registryIds,
                 notes: form.notes,
-                createdBy: actingAs,
               }
         ),
       });
@@ -291,10 +272,10 @@ export function CelebrationsCalendar({
   }
 
   async function remove() {
-    if (!form?.event || form.event.source !== "manual" || !actingAs) return;
+    if (!form?.event || form.event.source !== "manual") return;
     if (!window.confirm(`Delete "${form.event.title}"?`)) return;
     const response = await fetch(
-      `/api/celebrations-calendar?id=${encodeURIComponent(form.event.id)}&user=${actingAs}`,
+      `/api/celebrations-calendar?id=${encodeURIComponent(form.event.id)}`,
       { method: "DELETE" }
     );
     if (!response.ok) {
@@ -310,28 +291,15 @@ export function CelebrationsCalendar({
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant={data.storageMode === "sheet" ? "secondary" : "outline"}>
-            {data.storageMode === "sheet"
-              ? "Google Sheet storage"
-              : "Local JSON fallback (not durable on Vercel)"}
-          </Badge>
-          <Badge variant={data.hubspotEnabled ? "secondary" : "outline"}>
-            {data.hubspotEnabled ? "HubSpot tickets enabled" : "HubSpot tickets off"}
-          </Badge>
-        </div>
-        <label className="flex items-center gap-2 text-sm">
-          <span className="text-muted-foreground">Acting as</span>
-          <select
-            value={actingAs}
-            onChange={(event) => chooseUser(event.target.value as CelebrationUser | "")}
-            className="rounded-md border bg-background px-2 py-1.5"
-          >
-            <option value="">Select...</option>
-            {USERS.map((user) => <option key={user}>{user}</option>)}
-          </select>
-        </label>
+      <div className="flex flex-wrap items-center gap-2">
+        <Badge variant={data.storageMode === "sheet" ? "secondary" : "outline"}>
+          {data.storageMode === "sheet"
+            ? "Google Sheet storage"
+            : "Local JSON fallback (not durable on Vercel)"}
+        </Badge>
+        <Badge variant={data.hubspotEnabled ? "secondary" : "outline"}>
+          {data.hubspotEnabled ? "HubSpot tickets enabled" : "HubSpot tickets off"}
+        </Badge>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -435,7 +403,6 @@ export function CelebrationsCalendar({
           form={form}
           setForm={setForm}
           data={data}
-          actingAs={actingAs}
           saving={saving}
           message={message}
           onSave={save}
@@ -482,7 +449,6 @@ function EventDialog({
   form,
   setForm,
   data,
-  actingAs,
   saving,
   message,
   onSave,
@@ -492,7 +458,6 @@ function EventDialog({
   form: FormState;
   setForm: (form: FormState) => void;
   data: CelebrationsMonthPayload;
-  actingAs: CelebrationUser | "";
   saving: boolean;
   message: string | null;
   onSave: () => void;
@@ -635,18 +600,17 @@ function EventDialog({
             )}
           </div>
 
-          {!actingAs && <p className="text-xs text-destructive">Select &quot;Acting as&quot; before saving.</p>}
           {message && <p className="text-xs text-muted-foreground">{message}</p>}
           <div className="flex justify-between gap-2">
             <div>
               {form.event?.source === "manual" && (
-                <Button variant="destructive" size="sm" onClick={onDelete} disabled={saving || !actingAs}>Delete</Button>
+                <Button variant="destructive" size="sm" onClick={onDelete} disabled={saving}>Delete</Button>
               )}
             </div>
             <div className="flex gap-2">
               <Button variant="outline" size="sm" onClick={onClose}>Close</Button>
               {!holiday && (
-                <Button size="sm" onClick={onSave} disabled={saving || !actingAs}>
+                <Button size="sm" onClick={onSave} disabled={saving}>
                   {saving ? "Saving..." : "Save"}
                 </Button>
               )}

@@ -1,7 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   HeartPulse,
@@ -32,6 +33,13 @@ interface AppSidebarProps {
 
 export function AppSidebar({ period, syncSource, lastSyncedAt }: AppSidebarProps) {
   const pathname = usePathname();
+  const router = useRouter();
+
+  useEffect(() => {
+    for (const item of navItems) {
+      if (item.href !== pathname) router.prefetch(item.href);
+    }
+  }, [pathname, router]);
 
   return (
     <aside className="flex h-screen w-60 shrink-0 flex-col border-r bg-card">
@@ -49,7 +57,8 @@ export function AppSidebar({ period, syncSource, lastSyncedAt }: AppSidebarProps
             <Link
               key={item.href}
               href={item.href}
-              prefetch={false}
+              prefetch
+              onMouseEnter={() => router.prefetch(item.href)}
               className={cn(
                 "flex items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
                 active

@@ -8,7 +8,8 @@ export type CelebrationKind =
 export type CelebrationRecurrence = "none" | "annual";
 export type CelebrationStatus = "planned" | "completed" | "cancelled";
 export type CelebrationCity = "Islamabad" | "Karachi" | "Lahore";
-export type CelebrationUser = "Laiba" | "Seemab" | "Labeba";
+/** Legacy coordinator names kept for existing sheet rows; new events use "Team". */
+export type CelebrationUser = "Team" | "Laiba" | "Seemab" | "Labeba";
 
 export interface CelebrationCategory {
   id: string;

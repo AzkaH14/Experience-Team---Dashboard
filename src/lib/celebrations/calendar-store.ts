@@ -363,11 +363,12 @@ function categoryList(events: CelebrationEvent[]): CelebrationCategory[] {
   return [...categories.values()];
 }
 
-function celebrationOwnerId(createdBy: CelebrationEvent["createdBy"]): string | undefined {
+function celebrationOwnerId(event: CelebrationEvent): string | undefined {
+  const city = event.cities[0];
   const configured =
-    createdBy === "Seemab"
+    city === "Lahore"
       ? process.env.HUBSPOT_OWNER_SEEMAB
-      : createdBy === "Labeba"
+      : city === "Karachi"
         ? process.env.HUBSPOT_OWNER_LABEBA
         : process.env.HUBSPOT_OWNER_LAIBA;
   return configured?.trim() || process.env.HUBSPOT_OWNER_LAIBA?.trim() || undefined;
@@ -523,7 +524,7 @@ async function addMissingTickets(
             category: "Engagement Call",
             subCategory: "Engagement Call",
             city: resolveScheduleCity(record),
-            ownerId: celebrationOwnerId(event.createdBy),
+            ownerId: celebrationOwnerId(event),
           },
           record
         );
@@ -645,7 +646,7 @@ export async function updateCelebrationEvent(
           categoryLabel: patch.categoryLabel,
           title: existing.title,
           date: existing.date,
-          createdBy: existing.createdBy === "system" ? "Laiba" : existing.createdBy,
+          createdBy: existing.createdBy === "system" ? "Team" : existing.createdBy,
         })
       : { id: existing.categoryId, label: existing.categoryLabel };
   const updated: CelebrationEvent = {
