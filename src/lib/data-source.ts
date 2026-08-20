@@ -3,11 +3,12 @@ import analyticsJson from "@/data/analytics.json";
 import ticketsJson from "@/data/tickets.json";
 import type { AnalyticsData } from "./analytics-data";
 import { getRegistryVersion } from "./client-registry/store";
-import { isBundledHubSpotAnalytics } from "./analytics-build";
+import { isBundledHubSpotAnalytics, buildAnalyticsFromTickets } from "./analytics-build";
 import {
   isHubSpotConfigured,
   syncHubSpotData,
 } from "./integrations/hubspot-sync";
+import { syncAllTickets } from "./integrations/unified-sync";
 import {
   isHubSpotBirthdaysConfigured,
   syncHubSpotBirthdays,
@@ -107,8 +108,23 @@ function invalidateMergedTicketsCache(): void {
   mergedTicketsCache = null;
 }
 
+/**
+ * MOHSYN_DATA_SOURCE=unified serves Odoo + the frozen historical sheet
+ * instead of live HubSpot. Default is "hubspot" — flip only after the
+ * acceptance tests in odoo_instruct.md §9 pass. Read only here.
+ */
+function useUnifiedSource(): boolean {
+  return process.env.MOHSYN_DATA_SOURCE?.trim() === "unified";
+}
+
+/** Unified mode has no external "is it configured" gate — the historical
+ * sheet is a bundled file and Odoo degrades to empty when unconfigured. */
+function isSourceConfigured(): boolean {
+  return useUnifiedSource() ? true : isHubSpotConfigured();
+}
+
 function hasLiveCache(): boolean {
-  return Boolean(store.cache && isHubSpotConfigured());
+  return Boolean(store.cache && isSourceConfigured());
 }
 
 function cachedTickets(): Ticket[] {
@@ -205,7 +221,7 @@ export async function warmSession(
     return getDataSyncMeta();
   }
 
-  if (!isHubSpotConfigured()) {
+  if (!isSourceConfigured()) {
     const state = getStaticFallback();
     ensureDerived(state);
     return getDataSyncMeta();
@@ -249,7 +265,18 @@ export async function warmSession(
         }
       }
 
-      const { tickets, analytics } = await syncHubSpotData();
+      const { tickets, analytics } = useUnifiedSource()
+        ? await (async () => {
+            const unifiedTickets = await syncAllTickets();
+            return {
+              tickets: unifiedTickets,
+              analytics: {
+                ...buildAnalyticsFromTickets(unifiedTickets),
+                exportedAt: new Date().toISOString(),
+              },
+            };
+          })()
+        : await syncHubSpotData();
       if (isUnderutilisingSheetConfigured()) {
         try {
           await refreshUnderutilisingSheetCache();

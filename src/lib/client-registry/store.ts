@@ -39,11 +39,26 @@ export function setSacredRegistryCache(
   runtimeVersion = `live:${new Date().toISOString()}:${runtimeRegistry.length}:bl${REGISTRY_BLOCKLIST_VERSION}`;
 }
 
+// applyRegistrySupplement + filterSacredRegistryClients re-derive the same
+// result from an unchanging input on every call (fuzzy-matching the
+// supplement file per client). At small ticket counts nobody noticed; called
+// once per ticket during queue enrichment against a large ticket set it
+// becomes the dominant cost. Cache on the input reference — it only changes
+// when setSacredRegistryCache() assigns a new runtimeRegistry array.
+let processedRegistryCacheSource: ClientRegistryRecord[] | null = null;
+let processedRegistryCacheResult: ClientRegistryRecord[] | null = null;
+
 /** Full sacred list including cancelled (for status checks / ticket matching). */
 export function getSacredRegistryIncludingCancelled(): ClientRegistryRecord[] {
   const raw =
     runtimeRegistry ?? (registryJson as RegistryFile).clients;
-  return filterSacredRegistryClients(applyRegistrySupplement(raw));
+  if (processedRegistryCacheSource === raw && processedRegistryCacheResult) {
+    return processedRegistryCacheResult;
+  }
+  const processed = filterSacredRegistryClients(applyRegistrySupplement(raw));
+  processedRegistryCacheSource = raw;
+  processedRegistryCacheResult = processed;
+  return processed;
 }
 
 /** Active portfolio only — cancelled families are hidden from dashboard lists. */

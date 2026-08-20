@@ -23,6 +23,7 @@ import {
 } from "./hubspot-ticket-notes-sync";
 import { setTicketInsightNotesCache } from "../ticket-insight-notes";
 import { stripEmptyHubSpotFormFields } from "../hubspot-description";
+import { formatDisplayDate, formatMonth } from "../date-format";
 
 const HUBSPOT_API = "https://api.hubapi.com";
 const TICKETS_JSON_PATH = join(process.cwd(), "src/data/tickets.json");
@@ -74,35 +75,6 @@ interface HubSpotTicketRow {
 
 function getToken(): string | undefined {
   return process.env.HUBSPOT_ACCESS_TOKEN?.trim() || undefined;
-}
-
-function formatDisplayDate(iso: string): string {
-  if (!iso) return "";
-  try {
-    const dt = new Date(iso);
-    return dt.toLocaleDateString("en-GB", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-      timeZone: "Asia/Karachi",
-    });
-  } catch {
-    return iso;
-  }
-}
-
-function formatMonth(iso: string): string {
-  if (!iso) return "";
-  try {
-    const dt = new Date(iso);
-    return dt.toLocaleDateString("en-GB", {
-      month: "short",
-      year: "numeric",
-      timeZone: "Asia/Karachi",
-    });
-  } catch {
-    return "";
-  }
 }
 
 function normalizeClientName(name: string): string {
